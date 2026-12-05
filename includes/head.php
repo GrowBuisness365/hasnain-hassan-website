@@ -1,3 +1,4 @@
+php
 <?php
 /**
  * Shared <head> block.
@@ -47,6 +48,7 @@ foreach (array('schema_headline', 'schema_image', 'schema_date', 'schema_modifie
         $meta[$k] = $$k;
     }
 }
+
 if (!isset($meta['schema_image'])) {
     $seoImages = array(
         'about' => 'assets/images/hero/architecture.svg',
@@ -60,11 +62,13 @@ if (!isset($meta['schema_image'])) {
         'team' => 'assets/images/hero/community.svg',
         'team-detail' => 'assets/images/hero/community.svg',
     );
+
     $meta['schema_image'] = isset($seoImages[$pageKey]) ? $seoImages[$pageKey] : OG_IMAGE;
 }
 
 // Article metadata is derived after page overrides have been merged.
 $articleOg = array();
+
 if ($pageKey === 'blog-detail') {
     $articleOg['article:published_time'] = isset($meta['schema_date']) ? $meta['schema_date'] . 'T00:00:00+00:00' : '';
     $articleOg['article:modified_time'] = isset($meta['schema_modified']) ? $meta['schema_modified'] . 'T00:00:00+00:00' : '';
@@ -83,6 +87,7 @@ if ($pageKey === 'blog-detail') {
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+
 <meta charset="utf-8">
 
 <!-- Google Search Console Verification -->
@@ -121,18 +126,22 @@ if ($pageKey === 'blog-detail') {
 <!-- Structured data -->
 <?php echo render_schema($pageKey, $meta, $crumbs); ?>
 
-<!-- Load the stylesheets directly to avoid the theme's serial @import chain. -->
+<!-- Minified stylesheets -->
 <link href="<?php echo SITE_URL; ?>/assets/css/bootstrap.css" rel="stylesheet">
-<link href="<?php echo SITE_URL; ?>/assets/css/global.css" rel="stylesheet">
+<link href="<?php echo SITE_URL; ?>/assets/css/global.min.css" rel="stylesheet">
+
 <!-- Keep footer and icon stylesheets from blocking the first render. -->
-<link href="<?php echo SITE_URL; ?>/assets/css/footer.css" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="<?php echo SITE_URL; ?>/assets/css/footer.css" rel="stylesheet"></noscript>
-<link href="<?php echo SITE_URL; ?>/assets/css/font-awesome.css" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="<?php echo SITE_URL; ?>/assets/css/font-awesome.css" rel="stylesheet"></noscript>
-<link href="<?php echo SITE_URL; ?>/assets/css/flaticon_palace-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="<?php echo SITE_URL; ?>/assets/css/flaticon_palace-icons.css" rel="stylesheet"></noscript>
-<link href="<?php echo SITE_URL; ?>/assets/css/style.css?v=20261202-about-services-hero-8" rel="stylesheet">
-<link href="<?php echo SITE_URL; ?>/assets/css/responsive.css" rel="stylesheet">
+<link href="<?php echo SITE_URL; ?>/assets/css/footer.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="<?php echo SITE_URL; ?>/assets/css/footer.min.css" rel="stylesheet"></noscript>
+
+<link href="<?php echo SITE_URL; ?>/assets/css/font-awesome.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="<?php echo SITE_URL; ?>/assets/css/font-awesome.min.css" rel="stylesheet"></noscript>
+
+<link href="<?php echo SITE_URL; ?>/assets/css/flaticon_palace-icons.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="<?php echo SITE_URL; ?>/assets/css/flaticon_palace-icons.min.css" rel="stylesheet"></noscript>
+
+<link href="<?php echo SITE_URL; ?>/assets/css/style.min.css?v=20261205-minified-1" rel="stylesheet">
+<link href="<?php echo SITE_URL; ?>/assets/css/responsive.min.css" rel="stylesheet">
 
 <!-- Favicons -->
 <link rel="icon" href="<?php echo SITE_URL; ?>/assets/images/<?php echo FAVICON; ?>?v=webgrowth-1" type="image/svg+xml">
@@ -140,4 +149,5 @@ if ($pageKey === 'blog-detail') {
 <!-- Responsive -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
+
 <body<?php echo $bodyClass !== '' ? ' class="' . htmlspecialchars($bodyClass, ENT_QUOTES, 'UTF-8') . '"' : ''; ?>><div class="page-wrapper">
