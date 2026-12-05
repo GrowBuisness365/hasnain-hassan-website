@@ -69,6 +69,7 @@ $schema_author   = $post['author'];
 $schema_image    = $post['image'];
 $canonical = SITE_URL . '/blog-detail?slug=' . rawurlencode($post['slug']);
 $updatedDate = isset($post['updated']) ? $post['updated'] : $post['date'];
+$schema_modified = $updatedDate;
 
 require __DIR__ . '/bootstrap.php';
 ?>
@@ -77,6 +78,7 @@ require __DIR__ . '/bootstrap.php';
 	<?php include __DIR__ . '/components/page-title.php'; ?>
     <!-- End Page Title -->
 	
+<main class="he-page-theme he-editorial-page">
 <!-- Sidebar Page Container -->
 <div class="sidebar-page-container">
 <div class="auto-container">
@@ -100,12 +102,9 @@ require __DIR__ . '/bootstrap.php';
 <ul class="blog-detail-meta d-flex align-items-center flex-wrap">
 <li><span class="icon fa-regular fa-calendar fa-fw"></span>Published <?php echo date('j M, Y', strtotime($post['date'])); ?></li>
 <?php if ($updatedDate !== $post['date']): ?><li><span class="icon fa-regular fa-pen fa-fw"></span>Updated <?php echo date('j M, Y', strtotime($updatedDate)); ?></li><?php endif; ?>
-<li><span class="icon fa-regular fa-comment-dots fa-fw"></span><?php echo htmlspecialchars($post['read'], ENT_QUOTES, 'UTF-8'); ?></li>
+<li><span class="icon fa-regular fa-clock fa-fw"></span>Read time: <?php echo htmlspecialchars($post['read'], ENT_QUOTES, 'UTF-8'); ?></li>
 </ul>
 </div>
-<h1 class="blog-detail_heading"><?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
-<p><?php echo htmlspecialchars($post['excerpt'], ENT_QUOTES, 'UTF-8'); ?></p>
-<p><?php echo htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8'); ?> · <?php echo htmlspecialchars($post['read'], ENT_QUOTES, 'UTF-8'); ?></p>
 
 <?php if (!empty($post['body']) && is_array($post['body'])): ?>
 <?php
@@ -243,5 +242,7 @@ endforeach;
 </div>
 </div>
 </div>
+<?php include __DIR__ . '/components/page-cta.php'; ?>
 <?php include __DIR__ . '/components/technology-slider.php'; ?>
+</main>
 <?php require __DIR__ . '/page-footer.php'; ?>

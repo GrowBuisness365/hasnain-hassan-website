@@ -30,6 +30,11 @@ function schema_site_graph()
 {
     global $social;
 
+    $sameAs = array_values(array_filter((array) $social, function ($url) {
+        $profilePath = parse_url($url, PHP_URL_PATH);
+        return is_string($profilePath) && trim($profilePath, '/') !== '';
+    }));
+
     $organization = array(
         '@type'           => 'Organization',
         '@id'             => SITE_URL . '/#organization',
@@ -39,14 +44,23 @@ function schema_site_graph()
         'description'     => SITE_DESCRIPTION,
         'email'           => CONTACT_EMAIL,
         'telephone'       => CONTACT_PHONE,
+        'contactPoint'     => array(
+            '@type'              => 'ContactPoint',
+            'contactType'        => 'customer service',
+            'email'              => CONTACT_EMAIL,
+            'telephone'          => CONTACT_PHONE,
+            'availableLanguage'  => SITE_LANG,
+        ),
         'address'         => array(
             '@type'       => 'PostalAddress',
-            'streetAddress' => '1426 StreetBend, 7702',
-            'addressLocality' => 'California',
-            'addressCountry' => 'USA',
+            'addressLocality' => 'Peshawar',
+            'addressRegion' => 'Khyber Pakhtunkhwa',
+            'addressCountry' => 'Pakistan',
         ),
-        'sameAs'          => array_values(array_filter((array) $social)),
     );
+    if (!empty($sameAs)) {
+        $organization['sameAs'] = $sameAs;
+    }
 
     $website = array(
         '@type'           => 'WebSite',
@@ -67,7 +81,7 @@ function schema_site_graph()
 }
 
 /** Emits the breadcrumb trail as a BreadcrumbList. */
-function schema_breadcrumb($crumbs)
+function schema_breadcrumb($crumbs, $pageUrl)
 {
     if (empty($crumbs)) {
         return null;
@@ -98,7 +112,7 @@ function schema_breadcrumb($crumbs)
 
     return array(
         '@type'           => 'BreadcrumbList',
-        '@id'             => SITE_URL . '/#breadcrumb',
+        '@id'             => $pageUrl . '#breadcrumb',
         'itemListElement' => $items,
     );
 }
@@ -118,9 +132,10 @@ function schema_for_page($key, $meta)
                 'description'      => $meta['pageDesc'],
                 'image'            => SITE_URL . '/' . ($meta['schema_image'] ?? OG_IMAGE),
                 'datePublished'    => $meta['schema_date'],
+                'dateModified'     => isset($meta['schema_modified']) ? $meta['schema_modified'] : $meta['schema_date'],
                 'author'           => array(
                     '@type' => 'Person',
-                    'name'  => $meta['schema_author'] ?? 'Hassan Raza',
+                    'name'  => $meta['schema_author'] ?? 'Webgrowth Editorial Team',
                 ),
                 'mainEntityOfPage' => $url,
                 'keywords'         => $meta['pageKeywords'],
@@ -202,7 +217,7 @@ function schema_for_page($key, $meta)
                     return array(
                         '@type'    => 'ListItem',
                         'position' => $i + 1,
-                        'url'      => $url,
+                        'url'      => SITE_URL . '/team-detail?author=' . rawurlencode($p['name']),
                         'item'     => $p,
                     );
                 }, $people, array_keys($people)),
@@ -292,7 +307,6 @@ function schema_for_page($key, $meta)
             );
 
         case 'services':
-        case 'service-detail':
             return array(
                 '@type'      => 'WebPage',
                 '@id'        => $url . '#webpage',
@@ -301,6 +315,19 @@ function schema_for_page($key, $meta)
                 'description' => $meta['pageDesc'],
                 'isPartOf'   => array('@id' => $base . '#website'),
                 'inLanguage' => SITE_LANG,
+            );
+
+        case 'service-detail':
+            return array(
+                '@type'        => 'Service',
+                '@id'          => $url . '#service',
+                'url'          => $url,
+                'name'         => $meta['pageTitle'],
+                'description'  => $meta['pageDesc'],
+                'serviceType'  => isset($meta['schema_service_type']) ? $meta['schema_service_type'] : $meta['pageTitle'],
+                'provider'     => array('@id' => $base . '#organization'),
+                'image'        => SITE_URL . '/' . ($meta['schema_image'] ?? OG_IMAGE),
+                'inLanguage'   => SITE_LANG,
             );
 
         case 'not-found':
@@ -329,7 +356,7 @@ function render_schema($key, $meta, $crumbs)
         $graph[] = $page;
     }
 
-    $breadcrumb = schema_breadcrumb($crumbs);
+    $breadcrumb = schema_breadcrumb($crumbs, isset($meta['canonical']) ? $meta['canonical'] : SITE_URL . '/');
     if ($breadcrumb) {
         $graph[] = $breadcrumb;
     }

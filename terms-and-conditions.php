@@ -14,7 +14,11 @@ require __DIR__ . '/bootstrap.php';
     font-weight: 600 !important;
   }
 
-  .he-page-theme h2 .he-h2-accent,
+  .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+  }
+
   .he-page-theme .he-green-link {
     color: #0B3828 !important;
     font-weight: 600 !important;
@@ -40,8 +44,8 @@ require __DIR__ . '/bootstrap.php';
   }
 
   .he-page-theme .he-pill-button:hover {
-    background-color: #0B3828 !important;
-    border-color: #0B3828 !important;
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
     color: #ffffff !important;
   }
 
@@ -67,7 +71,7 @@ require __DIR__ . '/bootstrap.php';
 
   .he-legal-content h3 {
     font-size: 18px;
-    color: #0B3828 !important;
+    color: #1A2A43 !important;
     margin-top: 20px;
   }
 
@@ -88,18 +92,20 @@ require __DIR__ . '/bootstrap.php';
   }
 </style>
 
+<?php include __DIR__ . '/components/page-title.php'; ?>
+
 <main class="he-page-theme">
 	<section class="he-about-intro">
 		<div class="auto-container he-legal-content">
 			<p class="he-overline">TERMS AND CONDITIONS</p>
-			<h1>Terms and Conditions</h1>
-			<p>These terms and conditions govern your use of the HassanEngine website. By accessing or using this site, you agree to these terms.</p>
+			<h2>Using This Website</h2>
+			<p>These terms and conditions govern your use of the Webgrowth website. By accessing or using this site, you agree to these terms.</p>
 
 			<h2>Use of the Website</h2>
 			<p>You may use this website for lawful purposes only. You may not use the site to post or transmit any unlawful, harmful, or objectionable content.</p>
 
 			<h2>Content and Intellectual Property</h2>
-			<p>All content on this website, including articles, code examples, and design elements, is owned by HassanEngine or its contributors. You may view and print content for personal, non-commercial use. You may not reproduce or distribute content without permission.</p>
+			<p>All content on this website, including articles, code examples, and design elements, is owned by Webgrowth or its contributors. You may view and print content for personal, non-commercial use. You may not reproduce or distribute content without permission.</p>
 
 			<h2>Code Examples</h2>
 			<p>Code examples provided on this site are for reading and experimentation. Where a full project exists, it is linked from the relevant article with setup instructions. Use code examples at your own risk.</p>
@@ -108,15 +114,15 @@ require __DIR__ . '/bootstrap.php';
 			<p>The information on this website is provided "as is" without warranty of any kind, either express or implied. We do not guarantee that the website will be error-free or uninterrupted.</p>
 
 			<h2>Limitation of Liability</h2>
-			<p>HassanEngine is not liable for any damages arising from your use of this website or reliance on its content.</p>
+			<p>Webgrowth is not liable for any damages arising from your use of this website or reliance on its content.</p>
 
 			<h2>Governing Law</h2>
-			<p>These terms are governed by the laws of the jurisdiction in which HassanEngine operates.</p>
+			<p>These terms are governed by the laws of the jurisdiction in which Webgrowth operates.</p>
 
 			<h2>Contact</h2>
 			<p>Questions about these terms may be sent to <?php echo htmlspecialchars(CONTACT_EMAIL, ENT_QUOTES, 'UTF-8'); ?>.</p>
 
-			<a class="he-green-link" href="contact.php">Contact us <span aria-hidden="true">&#8594;</span></a>
+			<a class="he-green-link" href="<?php echo SITE_URL; ?>/contact">Contact us <span aria-hidden="true">&#8594;</span></a>
 		</div>
 	</section>
 </main>

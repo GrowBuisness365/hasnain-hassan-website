@@ -2,261 +2,199 @@
 $pageKey = 'about';
 $crumbs = array(array('label' => 'About'));
 require __DIR__ . '/bootstrap.php';
+
+$aboutCapabilities = array(
+    array(
+        'number' => '01',
+        'title' => 'Web Development',
+        'text' => 'Responsive websites planned around your business, customers, and the work your site needs to do.',
+        'href' => service_url($services[0]),
+    ),
+    array(
+        'number' => '02',
+        'title' => 'WordPress',
+        'text' => 'Flexible WordPress builds, custom themes, and practical improvements that are easier to manage.',
+        'href' => service_url($services[1]),
+    ),
+    array(
+        'number' => '03',
+        'title' => 'PHP Development',
+        'text' => 'Custom PHP functionality and integrations built with care for security, performance, and maintainability.',
+        'href' => service_url($services[2]),
+    ),
+    array(
+        'number' => '04',
+        'title' => 'SEO',
+        'text' => 'Technical and on-page foundations that help search engines understand your website and its content.',
+        'href' => service_url($services[3]),
+    ),
+    array(
+        'number' => '05',
+        'title' => 'Digital Marketing',
+        'text' => 'Search-led content and practical digital strategy to help your business reach the right audience online.',
+        'href' => 'seo.php',
+    ),
+);
+
+$aboutProjects = array();
+foreach ($projects as $project) {
+    if (!empty($project['featured'])) {
+        $aboutProjects[] = $project;
+    }
+    if (count($aboutProjects) >= 3) {
+        break;
+    }
+}
 ?>
-<style>
-  .he-page-theme h1,
-  .he-page-theme h2,
-  .he-page-theme h3,
-  .he-page-theme h4,
-  .he-page-theme h5,
-  .he-page-theme h6 {
-    color: #145C3D !important;
-    font-weight: 600 !important;
-  }
+<?php include __DIR__ . '/components/page-title.php'; ?>
 
-  .he-page-theme h2 .he-h2-accent,
-  .he-page-theme .he-green-link {
-    color: #0B3828 !important;
-    font-weight: 600 !important;
-  }
+<main class="he-page-theme he-about-page">
+    <section class="he-about-who" aria-labelledby="about-who-title">
+        <div class="auto-container he-about-split">
+            <div class="he-about-who_image" role="img" aria-label="A calm workspace for thoughtful digital work"></div>
+            <div class="he-about-section-copy">
+                <p class="he-about-eyebrow">WHO WE ARE</p>
+                <h2 id="about-who-title">A focused partner for <span>your digital work.</span></h2>
+                <p>Webgrowth works with businesses to plan, build, and improve useful websites. We combine development, search foundations, and clear communication so every project has a purposeful direction.</p>
+                <p>From a new WordPress site to custom PHP development or an SEO review, our aim is to make the work understandable, dependable, and shaped around real business needs.</p>
+                <a class="he-about-inline-link" href="services.php">Explore our services <span aria-hidden="true">&#8594;</span></a>
+            </div>
+        </div>
+    </section>
 
-  .he-page-theme .he-pill-button {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    padding: 13px 26px !important;
-    border: 1px solid #298D47 !important;
-    border-radius: 999px !important;
-    background-color: #298D47 !important;
-    background-image: none !important;
-    color: #ffffff !important;
-    font-size: 15px !important;
-    font-weight: 600 !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-    text-decoration: none !important;
-    transition: background-color 0.25s ease, border-color 0.25s ease !important;
-  }
+    <section class="he-about-mission" aria-labelledby="about-mission-title">
+        <div class="auto-container">
+            <div class="he-about-section-heading">
+                <p class="he-about-eyebrow">OUR MISSION &amp; VISION</p>
+                <h2 id="about-mission-title">Good digital work starts <span>with purpose.</span></h2>
+            </div>
+            <div class="he-about-mission_grid">
+                <article class="he-about-value-card">
+                    <span class="he-about-card-number">01</span>
+                    <h3>Our Mission</h3>
+                    <p>Help businesses create accessible, useful websites and strengthen their online visibility through considered development and practical SEO.</p>
+                </article>
+                <article class="he-about-value-card">
+                    <span class="he-about-card-number">02</span>
+                    <h3>Our Vision</h3>
+                    <p>A web where organizations of every size can give people a clear, reliable digital experience and be found by the audiences they serve.</p>
+                </article>
+                <article class="he-about-value-card">
+                    <span class="he-about-card-number">03</span>
+                    <h3>Our Values</h3>
+                    <p>Thoughtful quality, honest communication, continuous learning, and a commitment to solutions that make sense beyond launch day.</p>
+                </article>
+            </div>
+        </div>
+    </section>
 
-  .he-page-theme .he-pill-button:hover {
-    background-color: #0B3828 !important;
-    border-color: #0B3828 !important;
-    color: #ffffff !important;
-  }
+    <section class="he-about-services" aria-labelledby="about-services-title">
+        <div class="auto-container">
+            <div class="he-about-section-heading he-about-section-heading_split">
+                <div>
+                    <p class="he-about-eyebrow">WHAT WE DO</p>
+                    <h2 id="about-services-title">The right expertise for <span>your next step.</span></h2>
+                </div>
+                <p>From the foundations of your website to the way people find it, we bring connected digital services under one roof.</p>
+            </div>
+            <div class="he-about-services_grid">
+                <?php foreach ($aboutCapabilities as $capability): ?>
+                <article class="he-about-service-card">
+                    <span class="he-about-card-number"><?php echo htmlspecialchars($capability['number'], ENT_QUOTES, 'UTF-8'); ?></span>
+                    <h3><?php echo htmlspecialchars($capability['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                    <p><?php echo htmlspecialchars($capability['text'], ENT_QUOTES, 'UTF-8'); ?></p>
+                    <a href="<?php echo htmlspecialchars($capability['href'], ENT_QUOTES, 'UTF-8'); ?>" aria-label="Explore <?php echo htmlspecialchars($capability['title'], ENT_QUOTES, 'UTF-8'); ?>">Explore <span aria-hidden="true">&#8594;</span></a>
+                </article>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
 
-  .he-page-theme .he-green-link {
-    transition: color 0.25s ease !important;
-  }
+    <section class="he-about-founder" aria-labelledby="about-founder-title">
+        <div class="auto-container he-about-founder_panel">
+            <div class="he-about-founder_mark" aria-hidden="true">WG</div>
+            <div class="he-about-founder_copy">
+                <p class="he-about-eyebrow">MEET THE TEAM</p>
+                <h2 id="about-founder-title">Webgrowth Team</h2>
+                <p class="he-about-founder_role">Website Development &amp; SEO</p>
+                <p>Our team brings together practical expertise across website development, WordPress, PHP, and search optimization to help businesses strengthen their digital presence.</p>
+                <p>We value careful implementation and clear communication, so clients understand what is being built and why.</p>
+                <a class="he-about-inline-link" href="team.php">Meet the team <span aria-hidden="true">&#8594;</span></a>
+            </div>
+        </div>
+    </section>
 
-  .he-page-theme .he-green-link:hover {
-    color: #0B3828 !important;
-  }
+    <section class="he-about-benefits" aria-labelledby="about-benefits-title">
+        <div class="auto-container">
+            <div class="he-about-section-heading">
+                <p class="he-about-eyebrow">WHY CHOOSE US</p>
+                <h2 id="about-benefits-title">A thoughtful approach, <span>from first call to launch.</span></h2>
+            </div>
+            <div class="he-about-benefits_grid">
+                <article>
+                    <span class="he-about-benefit_icon" aria-hidden="true">01</span>
+                    <h3>Quality with purpose</h3>
+                    <p>We focus on reliable, responsive work that serves your customers and supports your goals.</p>
+                </article>
+                <article>
+                    <span class="he-about-benefit_icon" aria-hidden="true">02</span>
+                    <h3>Clear communication</h3>
+                    <p>Scope, priorities, and progress stay understandable, with decisions discussed along the way.</p>
+                </article>
+                <article>
+                    <span class="he-about-benefit_icon" aria-hidden="true">03</span>
+                    <h3>Connected expertise</h3>
+                    <p>Development and SEO are considered together, from site structure through content and performance.</p>
+                </article>
+                <article>
+                    <span class="he-about-benefit_icon" aria-hidden="true">04</span>
+                    <h3>Support that continues</h3>
+                    <p>We make room for questions, review, and practical next steps after the initial work is delivered.</p>
+                </article>
+            </div>
+        </div>
+    </section>
 
-  .he-author-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px;
-    margin-top: 24px;
-  }
+    <section class="he-about-projects" id="about-projects" aria-labelledby="about-projects-title">
+        <div class="auto-container">
+            <div class="he-about-section-heading he-about-section-heading_split">
+                <div>
+                    <p class="he-about-eyebrow">OUR PROJECTS &amp; EXPERIENCE</p>
+                    <h2 id="about-projects-title">Experience made visible <span>through the work.</span></h2>
+                </div>
+                <a class="he-about-inline-link" href="property.php">View all projects <span aria-hidden="true">&#8594;</span></a>
+            </div>
+            <div class="he-about-projects_grid">
+                <?php foreach ($aboutProjects as $project): ?>
+                <article class="he-about-project-card">
+                    <a class="he-about-project-image" href="<?php echo htmlspecialchars(project_url($project), ENT_QUOTES, 'UTF-8'); ?>">
+                        <img src="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($project['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="" loading="lazy" decoding="async">
+                    </a>
+                    <div class="he-about-project-copy">
+                        <p class="he-about-project-stack"><?php echo htmlspecialchars($project['stack'], ENT_QUOTES, 'UTF-8'); ?></p>
+                        <h3><a href="<?php echo htmlspecialchars(project_url($project), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?></a></h3>
+                        <p><?php echo htmlspecialchars($project['text'], ENT_QUOTES, 'UTF-8'); ?></p>
+                        <a class="he-about-inline-link" href="<?php echo htmlspecialchars(project_url($project), ENT_QUOTES, 'UTF-8'); ?>">View project <span aria-hidden="true">&#8594;</span></a>
+                    </div>
+                </article>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
 
-  .he-author-card {
-    border: 1px solid #EAF5EF;
-    border-radius: 8px;
-    padding: 24px;
-    background: #ffffff;
-    text-align: center;
-  }
-
-  .he-author-card img {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin: 0 auto 16px auto;
-    display: block;
-  }
-
-  .he-author-card h3 {
-    font-size: 18px;
-    margin: 0 0 4px 0;
-    color: #0B3828 !important;
-  }
-
-  .he-author-card p {
-    font-size: 14px;
-    color: #6B8E79 !important;
-    margin: 4px 0 0 0;
-  }
-
-  .he-two-col {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 32px;
-    align-items: start;
-  }
-
-  .he-mission-card,
-  .he-vision-card {
-    padding: 24px;
-    border-radius: 8px;
-    background: #EAF5EF;
-    border: 1px solid #EAF5EF;
-  }
-
-  .he-mission-card h3,
-  .he-vision-card h3 {
-    font-size: 18px;
-    margin: 0 0 12px 0;
-    color: #145C3D !important;
-  }
-
-  .he-mission-card p,
-  .he-vision-card p {
-    font-size: 15px;
-    color: #0B3828 !important;
-    line-height: 1.6;
-    margin: 0;
-  }
-</style>
-
-<main class="he-page-theme">
-	<section class="he-about-intro">
-		<div class="auto-container he-about-intro_grid">
-			<div class="he-about-photo">
-				<img src="<?php echo SITE_URL; ?>/assets/images/resource/story-3.optimized.jpg" width="294" height="392" alt="Professional planning a project" fetchpriority="high" decoding="async">
-				<span>Code with purpose.<br>Optimize for people.</span>
-			</div>
-			<div class="he-about-copy">
-				<p class="he-overline">ABOUT HASSANENGINE</p>
-				<h2>About HassanEngine <span class="he-h2-accent">from day one.</span></h2>
-				<p>HassanEngine is a web development and SEO platform built to help businesses create fast, search-friendly websites. The site shares practical development knowledge and SEO strategies drawn from real project work.</p>
-				<p>My work spans WordPress, custom PHP, HTML, CSS, Bootstrap, Tailwind CSS, React, and Next.js, alongside technical, on-page, off-page, local, traditional, and semantic SEO.</p>
-				<a class="he-green-link" href="contact.php">Discuss your project <span aria-hidden="true">&#8594;</span></a>
-			</div>
-		</div>
-	</section>
-
-	<?php include __DIR__ . '/components/technology-slider.php'; ?>
-
-	<section class="he-about-intro">
-		<div class="auto-container he-about-intro_grid">
-			<div class="he-about-copy">
-				<p class="he-overline">OUR MISSION</p>
-				<h2>Helping websites <span class="he-h2-accent">grow through</span> thoughtful development.</h2>
-				<div class="he-two-col">
-					<div class="he-mission-card">
-						<h3>Mission</h3>
-						<p>To provide clear, practical web development and SEO guidance that helps businesses build websites people can find and use.</p>
-					</div>
-					<div class="he-vision-card">
-						<h3>Vision</h3>
-						<p>A web where every site is fast, well-structured, and easy to discover—regardless of the team or budget behind it.</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<?php include __DIR__ . '/components/technology-slider.php'; ?>
-
-	<section class="he-service-catalog">
-		<div class="auto-container">
-			<div class="he-catalog-heading">
-				<div>
-					<p class="he-overline">WHAT THE PLATFORM COVERS</p>
-					<h2>Development and <span class="he-h2-accent">SEO knowledge</span> in one place.</h2>
-				</div>
-				<p>HassanEngine covers web development, search engine optimization, and the practical intersection of both.</p>
-			</div>
-			<div class="he-catalog-grid">
-				<article class="he-catalog-card">
-					<span class="he-catalog_icon fa fa-code" aria-hidden="true"></span>
-					<p class="he-card-step">01</p>
-					<h3>Web Development</h3>
-					<p>PHP, WordPress, HTML, CSS, Bootstrap, Tailwind CSS, React, and Next.js development for responsive websites.</p>
-					<a href="web-development.php">Explore <span aria-hidden="true">&#8594;</span></a>
-				</article>
-				<article class="he-catalog-card">
-					<span class="he-catalog_icon fa fa-search" aria-hidden="true"></span>
-					<p class="he-card-step">02</p>
-					<h3>Search Engine Optimization</h3>
-					<p>Technical, on-page, off-page, local, and semantic SEO for better search visibility.</p>
-					<a href="seo.php">Explore <span aria-hidden="true">&#8594;</span></a>
-				</article>
-				<article class="he-catalog-card">
-					<span class="he-catalog_icon fa fa-book" aria-hidden="true"></span>
-					<p class="he-card-step">03</p>
-					<h3>Blog and Tutorials</h3>
-					<p>Practical articles on software development, architecture, testing, and developer workflows.</p>
-					<a href="blog.php">Explore <span aria-hidden="true">&#8594;</span></a>
-				</article>
-				<article class="he-catalog-card">
-					<span class="he-catalog_icon fa fa-list" aria-hidden="true"></span>
-					<p class="he-card-step">04</p>
-					<h3>Resources</h3>
-					<p>Checklists, guides, and code examples for developers and SEO practitioners.</p>
-					<a href="resources.php">Explore <span aria-hidden="true">&#8594;</span></a>
-				</article>
-			</div>
-		</div>
-	</section>
-
-	<?php include __DIR__ . '/components/technology-slider.php'; ?>
-
-	<section class="he-about-intro">
-		<div class="auto-container he-about-intro_grid">
-			<div class="he-about-copy">
-				<p class="he-overline">LEARNING APPROACH</p>
-				<h2>Development and <span class="he-h2-accent">SEO taught</span> practically.</h2>
-				<div class="he-two-col">
-					<div class="he-mission-card">
-						<h3>Web development approach</h3>
-						<p>Guides cover PHP, WordPress, frontend development, responsive design, security, and performance—written from production experience rather than theory alone.</p>
-					</div>
-					<div class="he-vision-card">
-						<h3>SEO knowledge</h3>
-						<p>Technical audits, on-page optimization, off-page strategy, local SEO, and content SEO explained with implementation choices and trade-offs named up front.</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<?php include __DIR__ . '/components/technology-slider.php'; ?>
-
-	<section class="he-home-faq" aria-labelledby="author-title">
-		<div class="auto-container he-home-faq_grid">
-			<div>
-				<p class="he-overline">AUTHOR INTRODUCTION</p>
-				<h2 id="author-title">Meet <span class="he-h2-accent">the person</span> behind HassanEngine.</h2>
-			</div>
-			<div class="he-author-grid">
-				<?php foreach ($team as $member): ?>
-				<article class="he-author-card">
-					<img src="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($member['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="Portrait of <?php echo htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8'); ?>" loading="lazy" decoding="async">
-					<h3><?php echo htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8'); ?></h3>
-					<p><?php echo htmlspecialchars($member['role'], ENT_QUOTES, 'UTF-8'); ?></p>
-					<p style="font-size: 13px; margin-top: 8px;"><?php echo htmlspecialchars($member['bio'], ENT_QUOTES, 'UTF-8'); ?></p>
-				</article>
-				<?php endforeach; ?>
-			</div>
-		</div>
-	</section>
-
-	<section class="he-final-cta">
-		<div class="auto-container">
-			<p class="he-overline">LET'S WORK TOGETHER</p>
-			<h2>Have a website or <span class="he-h2-accent">SEO project</span> in mind?</h2>
-			<p>Send a note with a little about your goals.</p>
-			<a class="he-pill-button" href="contact.php">
-				<span>Get in touch</span>
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<line x1="5" y1="12" x2="19" y2="12"></line>
-					<polyline points="12 5 19 12 12 19"></polyline>
-				</svg>
-			</a>
-		</div>
-	</section>
+    <section class="he-final-cta" aria-labelledby="about-cta-title">
+        <div class="auto-container">
+            <p class="he-overline">YOUR NEXT STEP STARTS HERE</p>
+            <h2 id="about-cta-title">Ready to <span class="he-h2-accent">grow your</span> business online?</h2>
+            <p>Share your goals and we'll help you identify a practical place to begin.</p>
+            <a class="he-pill-button" href="/contact#contact-form">
+                <span>Book a consultation</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+        </div>
+    </section>
 </main>
 <?php require __DIR__ . '/page-footer.php'; ?>

@@ -4,51 +4,32 @@ $crumbs = array(array('label' => 'FAQ'));
 require __DIR__ . '/bootstrap.php';
 ?>
 <?php include __DIR__ . '/components/page-title.php'; ?>
-	
-<!-- Faq Two -->
-<section class="faq-two">
-<div class="auto-container">
-<div class="row clearfix">
-
-<!-- Title Column -->
-<div class="faq-two_title-column col-lg-5 col-md-12 col-sm-12">
-<div class="faq-two_title-outer">
-<!-- Sec Title -->
-<div class="sec-title">
-<div class="sec-title_title">FAQ</div>
-<h2 class="sec-title_heading">Frequently Asked Questions</h2>
-<div class="sec-title_text">What the blog covers, how the articles are written, and how to reach the team.</div>
+<main class="he-page-theme">
+<section class="he-home-faq" aria-labelledby="faq-title">
+<div class="auto-container he-home-faq_grid">
+<div>
+<p class="he-overline">PROJECT QUESTIONS</p>
+<h2 id="faq-title">Plan your next <span class="he-h2-accent">website step.</span></h2>
+<p>Find practical answers about website projects, SEO support, and getting started with Webgrowth.</p>
+<a href="<?php echo SITE_URL; ?>/contact" class="he-green-link">Contact us <span aria-hidden="true">&#8594;</span></a>
 </div>
-<!-- Button Box -->
-<div class="faq-two_button">
-<a href="contact.php" class="theme-btn btn-style-one">
-<span class="btn-wrap">
-<span class="text-one">Contact us</span>
-<span class="text-two">Contact us</span>
-</span>
-</a>
-</div>
-</div>
-</div>
-
-<!-- Accordion Column -->
-<div class="faq-two_accordion-column col-lg-7 col-md-12 col-sm-12">
-<div class="faq-two_accordion-outer">
-<!-- Accordion Box -->
 <div class="hassan-faq-list">
 <?php foreach ($faqs as $i => $entry): ?>
 <details class="hassan-faq-item"<?php echo $i === 0 ? ' open' : ''; ?>>
-<summary><?php echo htmlspecialchars($entry['q'], ENT_QUOTES, 'UTF-8'); ?><span aria-hidden="true">+</span></summary>
+<summary><?php echo htmlspecialchars($entry['q'], ENT_QUOTES, 'UTF-8'); ?></summary>
 <p><?php echo htmlspecialchars($entry['a'], ENT_QUOTES, 'UTF-8'); ?></p>
 </details>
 <?php endforeach; ?>
 </div>
 </div>
-</div>
-
-</div>
+</section>
+<section class="he-final-cta" aria-labelledby="faq-contact-title">
+<div class="auto-container">
+<p class="he-overline">NEED MORE INFORMATION?</p>
+<h2 id="faq-contact-title">Let's discuss <span class="he-h2-accent">your project.</span></h2>
+<p>Share your goals and we can talk through a practical next step.</p>
+<a class="he-pill-button" href="/contact#contact-form">Contact us <span aria-hidden="true">&#8594;</span></a>
 </div>
 </section>
-<!-- End Faq Two -->
-<?php include __DIR__ . '/components/technology-slider.php'; ?>
+</main>
 <?php require __DIR__ . '/page-footer.php'; ?>

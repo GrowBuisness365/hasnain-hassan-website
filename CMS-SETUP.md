@@ -5,7 +5,7 @@ The dashboard is available at `/admin`. It stores editable content in Supabase P
 ## Configure Supabase
 
 1. Create a Supabase project, or connect Supabase through the Vercel Marketplace integration.
-2. In the Supabase SQL Editor, run [`database/supabase-schema.sql`](database/supabase-schema.sql).
+2. In the Supabase SQL Editor, run [`database/supabase-schema.sql`](database/supabase-schema.sql), then run [`supabase/migrations/20261125104400_cms_tables.sql`](supabase/migrations/20261125104400_cms_tables.sql) to create the private contact-message table.
 3. Add these environment variables to the Vercel project for each environment that should use the dashboard:
    - `SUPABASE_URL`: the project URL, such as `https://your-project.supabase.co`.
    - `SUPABASE_SECRET_KEY`: the Supabase secret key (or legacy `service_role` key). Keep it server-side; never put it in browser JavaScript or a public `NEXT_PUBLIC_` variable.
@@ -19,6 +19,10 @@ php -r 'echo password_hash(readline("Admin password: "), PASSWORD_DEFAULT), PHP_
 ```
 
 Copy the resulting hash into `CMS_ADMIN_PASSWORD_HASH`; do not put the plain password in the environment variable. Store the Supabase secret in Vercel's server environment settings, not in this repository.
+
+## Contact form email
+
+Contact submissions are saved to the admin dashboard and emailed to the address configured by `CONTACT_EMAIL_TO` in `includes/config.php`. The current SMTP setup uses Gmail, which requires a Google App Password (with 2-Step Verification enabled). For local XAMPP, put the App Password on the first line of the git-ignored `includes/.mail-pass` file. For deployment, set `MAIL_SMTP_PASS` as a server-side environment variable and redeploy. Do not commit the password. If SMTP is unavailable, the submission remains in the dashboard and the contact page reports that email delivery failed.
 
 ## Editing content
 

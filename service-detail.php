@@ -28,7 +28,8 @@ if ($service === null) {
 $pageKey   = 'service-detail';
 $pageTitle = $service['title'];
 $pageDesc  = $service['text'];
-$canonical = SITE_URL . '/' . service_url($service);
+$schema_service_type = $service['title'];
+$canonical = service_url($service);
 $schema_image = $service['image'];
 $crumbs = array(
     array('label' => 'Services', 'file' => 'services.php'),
@@ -42,80 +43,72 @@ require __DIR__ . '/bootstrap.php';
 	<?php include __DIR__ . '/components/page-title.php'; ?>
     <!-- End Page Title -->
 	
-<!-- Sidebar Page Container -->
-<div class="sidebar-page-container">
-<div class="auto-container">
-<div class="row clearfix">
+<?php
+$serviceFeatures = $service['category'] === 'SEO'
+	? array(
+		'Review crawlability, indexability, and page structure.',
+		'Improve titles, headings, internal links, and content alignment.',
+		'Prioritize search improvements around your audience and goals.',
+	)
+	: array(
+		'Plan pages and features around your audience and requirements.',
+		'Build a responsive experience with an appropriate web stack.',
+		'Review content, functionality, and layouts before launch.',
+	);
+?>
+<main class="he-page-theme">
+	<section class="he-about-intro">
+		<div class="auto-container he-about-intro_grid">
+			<div class="he-service-detail_visual">
+				<img src="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($service['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="" fetchpriority="high" decoding="async">
+			</div>
+			<div class="he-about-copy">
+				<p class="he-overline"><?php echo $service['category'] === 'SEO' ? 'SEO SERVICE' : 'WEB DEVELOPMENT SERVICE'; ?></p>
+				<h2>Practical support for <span class="he-h2-accent">your next step.</span></h2>
+				<p><?php echo htmlspecialchars($service['text'], ENT_QUOTES, 'UTF-8'); ?></p>
+				<a class="he-green-link" href="/contact#contact-form">Discuss this service <span aria-hidden="true">&#8594;</span></a>
+			</div>
+		</div>
+	</section>
 
-<!-- Content Side -->
-<div class="content-side col-lg-8 col-md-12 col-sm-12">
-<!-- Service Detail -->
-<div class="service-detail">
-<div class="service-detail_inner">
-<div class="service-detail_image">
-<img fetchpriority="high" decoding="async" src="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($service['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8'); ?>">
-</div>
-<div class="service-detail_content">
-<ul class="service-detail_meta d-flex align-items-center flex-wrap">
-<li><span class="icon fa-regular fa-folder fa-fw"></span><?php echo htmlspecialchars($service['category'], ENT_QUOTES, 'UTF-8'); ?></li>
-</ul>
-<h3 class="service-detail_heading"><?php echo htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
-<p><?php echo htmlspecialchars($service['text'], ENT_QUOTES, 'UTF-8'); ?></p>
+	<section class="he-service-catalog" aria-labelledby="service-includes-title">
+		<div class="auto-container">
+			<div class="he-catalog-heading">
+				<div>
+					<p class="he-overline">WHAT TO EXPECT</p>
+					<h2 id="service-includes-title">A clear scope and <span class="he-h2-accent">useful deliverables.</span></h2>
+				</div>
+				<p>We shape the work around your requirements and agree on priorities before implementation begins.</p>
+			</div>
+			<div class="he-catalog-grid">
+				<?php foreach ($serviceFeatures as $index => $feature): ?>
+				<article class="he-catalog-card">
+					<p class="he-card-step"><?php echo sprintf('%02d', $index + 1); ?></p>
+					<h3><?php echo array('Understand your needs', 'Plan the work', 'Review the outcome')[$index]; ?></h3>
+					<p><?php echo htmlspecialchars($feature, ENT_QUOTES, 'UTF-8'); ?></p>
+				</article>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
 
-<h4 class="service-detail_subheading">What it covers</h4>
-<div class="service-detail_checks">
-<div class="row clearfix">
-<!-- Column -->
-<div class="column col-lg-6 col-md-12 col-sm-12">
-<ul class="service-detail_checklist">
-<li><i class="flaticon-checked" aria-hidden="true"></i>Hands-on implementation guidance.</li>
-<li><i class="flaticon-checked" aria-hidden="true"></i>Trade-offs and failure modes named up front.</li>
-<li><i class="flaticon-checked" aria-hidden="true"></i>Examples drawn from production work.</li>
-</ul>
-</div>
-<!-- Column -->
-<div class="column col-lg-6 col-md-12 col-sm-12">
-<ul class="service-detail_checklist">
-<li><i class="flaticon-checked" aria-hidden="true"></i>Stack-agnostic principles that transfer.</li>
-<li><i class="flaticon-checked" aria-hidden="true"></i>Linked articles for deeper dives.</li>
-<li><i class="flaticon-checked" aria-hidden="true"></i>A clear starting point for your project.</li>
-</ul>
-</div>
-</div>
-</div>
-
-<p><a href="services.php">Browse all services</a></p>
-
-<!-- Comment Form -->
-<div class="comment-form_outer">
-<div class="group-title">
-<h3>LEAVE A COMMENT</h3>
-</div>
-<!-- Comment Form -->
-<div class="comment-form">
-<?php include __DIR__ . '/components/comment-form.php'; ?>
-<!-- End Comment Form -->
-</div>
-<!--End Comment Form -->
-
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- Sidebar Side -->
-<div class="sidebar-side col-lg-4 col-md-12 col-sm-12">
-<aside class="sidebar">
-<div class="sidebar-inner">
-<?php include __DIR__ . '/components/sidebar-widgets.php'; ?>
-</div>
-</aside>
-</div>
-
-</div>
-</div>
-</div>
-<?php include __DIR__ . '/components/technology-slider.php'; ?>
+	<section class="he-approach-band" aria-labelledby="service-process-title">
+		<div class="auto-container">
+			<div class="he-band-heading">
+				<div>
+					<p class="he-overline">HOW WE WORK</p>
+					<h2 id="service-process-title">From first conversation <span class="he-h2-accent">to clear next steps.</span></h2>
+				</div>
+				<p>Each stage keeps the work focused and expectations clear.</p>
+			</div>
+			<div class="he-approach-grid">
+				<article><span>01</span><h3>Discuss</h3><p>Share your goals, audience, current site, and requirements.</p></article>
+				<article><span>02</span><h3>Define</h3><p>Agree on scope, priorities, and a practical plan.</p></article>
+				<article><span>03</span><h3>Deliver</h3><p>Complete the agreed development or SEO work.</p></article>
+				<article><span>04</span><h3>Review</h3><p>Check the result and discuss any follow-up needs.</p></article>
+			</div>
+		</div>
+	</section>
+	<?php include __DIR__ . '/components/page-cta.php'; ?>
+</main>
 <?php require __DIR__ . '/page-footer.php'; ?>

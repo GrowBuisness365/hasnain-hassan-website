@@ -52,7 +52,7 @@ Implementation date: 2026-11-18
 
 1. Review factual content and supply article bodies.
 2. Verify the two crawler endpoints and a valid/invalid article URL on the protected deployed domain.
-3. Run PageSpeed Insights and submit `https://hasnain-hassan.vercel.app/sitemap.xml` in Search Console.
+3. Run PageSpeed Insights and submit `https://webgrowth-digital.vercel.app/sitemap.xml` in Search Console.
 
 ## Performance follow-up
 

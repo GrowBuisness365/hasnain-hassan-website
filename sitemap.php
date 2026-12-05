@@ -14,7 +14,11 @@ require __DIR__ . '/bootstrap.php';
     font-weight: 600 !important;
   }
 
-  .he-page-theme h2 .he-h2-accent,
+  .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+  }
+
   .he-page-theme .he-green-link {
     color: #0B3828 !important;
     font-weight: 600 !important;
@@ -40,8 +44,8 @@ require __DIR__ . '/bootstrap.php';
   }
 
   .he-page-theme .he-pill-button:hover {
-    background-color: #0B3828 !important;
-    border-color: #0B3828 !important;
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
     color: #ffffff !important;
   }
 
@@ -54,12 +58,26 @@ require __DIR__ . '/bootstrap.php';
   }
 
   .he-sitemap-content {
-    max-width: 800px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1120px;
     margin: 0 auto;
   }
 
   .he-sitemap-section {
-    margin-bottom: 32px;
+    margin: 0;
+    padding: 24px;
+    border: 1px solid #EAF5EF;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(21, 67, 45, 0.04);
+  }
+
+  .he-sitemap-content > .he-overline,
+  .he-sitemap-content > h2,
+  .he-sitemap-content > p:not(.he-overline) {
+    grid-column: 1 / -1;
   }
 
   .he-sitemap-section h2 {
@@ -113,12 +131,14 @@ require __DIR__ . '/bootstrap.php';
   }
 </style>
 
+<?php include __DIR__ . '/components/page-title.php'; ?>
+
 <main class="he-page-theme">
 	<section class="he-about-intro">
 		<div class="auto-container he-sitemap-content">
-			<p class="he-override">SITEMAP</p>
-			<h1>Sitemap</h1>
-			<p>A complete overview of all pages on HassanEngine.</p>
+			<p class="he-overline">EXPLORE THE WEBSITE</p>
+			<h2>Find the right <span class="he-h2-accent">page or resource.</span></h2>
+			<p>Browse Webgrowth services, learning resources, projects, and policies.</p>
 
 			<div class="he-sitemap-section">
 				<h2>Main Pages</h2>
@@ -130,70 +150,66 @@ require __DIR__ . '/bootstrap.php';
 					<li><a href="seo.php">SEO</a></li>
 					<li><a href="blog.php">Blog</a></li>
 					<li><a href="resources.php">Resources</a></li>
-					<li><a href="contact.php">Contact</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/contact">Contact</a></li>
 					<li><a href="faq.php">FAQ</a></li>
+					<li><a href="team.php">Our Team</a></li>
 				</ul>
 			</div>
 
 			<div class="he-sitemap-section">
 				<h2>Services</h2>
 				<ul>
-					<li><a href="services.php?service=website-development">Website Development</a></li>
-					<li><a href="services.php?service=wordpress-development">WordPress Development</a></li>
-					<li><a href="services.php?service=php-development">PHP Development</a></li>
-					<li><a href="services.php?service=seo">Search Engine Optimization</a></li>
-					<li><a href="services.php?service=technical-seo">Technical SEO</a></li>
-					<li><a href="services.php?service=on-page-seo">On-Page SEO</a></li>
-					<li><a href="services.php?service=off-page-seo">Off-Page SEO</a></li>
-					<li><a href="services.php?service=website-speed-optimization">Website Speed Optimization</a></li>
+					<?php foreach ($services as $service): ?>
+					<li><a href="<?php echo htmlspecialchars(service_url($service), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8'); ?></a></li>
+					<?php endforeach; ?>
 				</ul>
 			</div>
 
 			<div class="he-sitemap-section">
 				<h2>Web Development Topics</h2>
 				<ul>
-					<li><a href="web-development.php?section=php">PHP Development</a></li>
-					<li><a href="web-development.php?section=wordpress">WordPress Development</a></li>
-					<li><a href="web-development.php?section=html-css">HTML & CSS</a></li>
-					<li><a href="web-development.php?section=javascript">JavaScript Development</a></li>
-					<li><a href="web-development.php?section=frontend">Frontend Development</a></li>
-					<li><a href="web-development.php?section=responsive-design">Responsive Web Design</a></li>
-					<li><a href="web-development.php?section=website-security">Website Security</a></li>
-					<li><a href="web-development.php?section=performance">Website Performance</a></li>
+					<li><a href="<?php echo web_development_url('php'); ?>">PHP Development</a></li>
+					<li><a href="<?php echo web_development_url('wordpress'); ?>">WordPress Development</a></li>
+					<li><a href="<?php echo web_development_url('html-css'); ?>">HTML & CSS</a></li>
+					<li><a href="<?php echo web_development_url('javascript'); ?>">JavaScript Development</a></li>
+					<li><a href="<?php echo web_development_url('frontend'); ?>">Frontend Development</a></li>
+					<li><a href="<?php echo web_development_url('responsive-design'); ?>">Responsive Web Design</a></li>
+					<li><a href="<?php echo web_development_url('website-security'); ?>">Website Security</a></li>
+					<li><a href="<?php echo web_development_url('performance'); ?>">Website Performance</a></li>
 				</ul>
 			</div>
 
 			<div class="he-sitemap-section">
 				<h2>SEO Topics</h2>
 				<ul>
-					<li><a href="seo.php?section=seo-fundamentals">SEO Fundamentals</a></li>
-					<li><a href="seo.php?section=keyword-research">Keyword Research</a></li>
-					<li><a href="seo.php?section=on-page-seo">On-Page SEO</a></li>
-					<li><a href="seo.php?section=off-page-seo">Off-Page SEO</a></li>
-					<li><a href="seo.php?section=technical-seo">Technical SEO</a></li>
-					<li><a href="seo.php?section=local-seo">Local SEO</a></li>
-					<li><a href="seo.php?section=content-seo">Content SEO</a></li>
-					<li><a href="seo.php?section=link-building">Link Building</a></li>
-					<li><a href="seo.php?section=google-search-console">Google Search Console</a></li>
-					<li><a href="seo.php?section=website-audit">Website Audits</a></li>
-					<li><a href="seo.php?section=seo-tools">SEO Tools</a></li>
-					<li><a href="seo.php?section=google-indexing">Google Indexing</a></li>
+					<li><a href="<?php echo seo_url('seo-fundamentals'); ?>">SEO Fundamentals</a></li>
+					<li><a href="<?php echo seo_url('keyword-research'); ?>">Keyword Research</a></li>
+					<li><a href="<?php echo seo_url('on-page-seo'); ?>">On-Page SEO</a></li>
+					<li><a href="<?php echo seo_url('off-page-seo'); ?>">Off-Page SEO</a></li>
+					<li><a href="<?php echo seo_url('technical-seo'); ?>">Technical SEO</a></li>
+					<li><a href="<?php echo seo_url('local-seo'); ?>">Local SEO</a></li>
+					<li><a href="<?php echo seo_url('content-seo'); ?>">Content SEO</a></li>
+					<li><a href="<?php echo seo_url('link-building'); ?>">Link Building</a></li>
+					<li><a href="<?php echo seo_url('google-search-console'); ?>">Google Search Console</a></li>
+					<li><a href="<?php echo seo_url('website-audit'); ?>">Website Audits</a></li>
+					<li><a href="<?php echo seo_url('seo-tools'); ?>">SEO Tools</a></li>
+					<li><a href="<?php echo seo_url('google-indexing'); ?>">Google Indexing</a></li>
 				</ul>
 			</div>
 
 			<div class="he-sitemap-section">
 				<h2>Resources</h2>
 				<ul>
-					<li><a href="resources.php?type=seo-checklists">SEO Checklists</a></li>
-					<li><a href="resources.php?type=web-development-guides">Website Development Guides</a></li>
-					<li><a href="resources.php?type=wordpress-resources">WordPress Resources</a></li>
-					<li><a href="resources.php?type=php-code-examples">PHP Code Examples</a></li>
-					<li><a href="resources.php?type=launch-checklist">Website Launch Checklist</a></li>
-					<li><a href="resources.php?type=technical-seo-checklist">Technical SEO Checklist</a></li>
-					<li><a href="resources.php?type=gsc-guides">Google Search Console Guides</a></li>
-					<li><a href="resources.php?type=performance-guides">Website Performance Guides</a></li>
-					<li><a href="resources.php?type=dev-tools">Recommended Development Tools</a></li>
-					<li><a href="resources.php?type=seo-tools">Recommended SEO Tools</a></li>
+					<li><a href="<?php echo resource_url('seo-checklists'); ?>">SEO Checklists</a></li>
+					<li><a href="<?php echo resource_url('web-development-guides'); ?>">Website Development Guides</a></li>
+					<li><a href="<?php echo resource_url('wordpress-resources'); ?>">WordPress Resources</a></li>
+					<li><a href="<?php echo resource_url('php-code-examples'); ?>">PHP Code Examples</a></li>
+					<li><a href="<?php echo resource_url('launch-checklist'); ?>">Website Launch Checklist</a></li>
+					<li><a href="<?php echo resource_url('technical-seo-checklist'); ?>">Technical SEO Checklist</a></li>
+					<li><a href="<?php echo resource_url('gsc-guides'); ?>">Google Search Console Guides</a></li>
+					<li><a href="<?php echo resource_url('performance-guides'); ?>">Website Performance Guides</a></li>
+					<li><a href="<?php echo resource_url('dev-tools'); ?>">Recommended Development Tools</a></li>
+					<li><a href="<?php echo resource_url('seo-tools'); ?>">Recommended SEO Tools</a></li>
 				</ul>
 			</div>
 
@@ -234,5 +250,6 @@ require __DIR__ . '/bootstrap.php';
 			</div>
 		</div>
 	</section>
+	<?php include __DIR__ . '/components/page-cta.php'; ?>
 </main>
 <?php require __DIR__ . '/page-footer.php'; ?>

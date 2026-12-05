@@ -1,8 +1,10 @@
 <?php
+require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/data/content.php';
+
 $pageKey = 'resources';
 $section = isset($_GET['type']) ? trim((string) $_GET['type']) : '';
 $crumbs = array(array('label' => 'Resources', 'file' => 'resources.php'));
-require __DIR__ . '/bootstrap.php';
 
 $resourceTypes = array(
     'seo-checklists' => array(
@@ -110,13 +112,15 @@ if ($section !== '' && isset($resourceTypes[$section])) {
     $typeData = $resourceTypes[$section];
     $pageTitle = $typeData['title'];
     $pageDesc = $typeData['description'];
-    $canonical = SITE_URL . '/resources.php?type=' . $section;
+    $canonical = resource_url($section);
 } else {
     $section = '';
     $pageTitle = 'Resource Library';
     $pageDesc = 'Practical resources for developers, SEO practitioners, and website owners: checklists, guides, code examples, and tool recommendations.';
     $canonical = SITE_URL . '/resources.php';
 }
+
+require __DIR__ . '/bootstrap.php';
 ?>
 <style>
   .he-page-theme h1,
@@ -129,7 +133,11 @@ if ($section !== '' && isset($resourceTypes[$section])) {
     font-weight: 600 !important;
   }
 
-  .he-page-theme h2 .he-h2-accent,
+  .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+  }
+
   .he-page-theme .he-green-link {
     color: #0B3828 !important;
     font-weight: 600 !important;
@@ -155,8 +163,8 @@ if ($section !== '' && isset($resourceTypes[$section])) {
   }
 
   .he-page-theme .he-pill-button:hover {
-    background-color: #0B3828 !important;
-    border-color: #0B3828 !important;
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
     color: #ffffff !important;
   }
 
@@ -232,6 +240,8 @@ if ($section !== '' && isset($resourceTypes[$section])) {
   }
 </style>
 
+<?php include __DIR__ . '/components/page-title.php'; ?>
+
 <main class="he-page-theme">
 	<?php if ($section === ''): ?>
 	<!-- Hub page -->
@@ -249,7 +259,7 @@ if ($section !== '' && isset($resourceTypes[$section])) {
 				<article class="he-type-card">
 					<h3><?php echo htmlspecialchars($data['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
 					<p><?php echo htmlspecialchars($data['description'], ENT_QUOTES, 'UTF-8'); ?></p>
-					<a class="he-green-link" href="resources.php?type=<?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?>">Browse <span aria-hidden="true">&#8594;</span></a>
+					<a class="he-green-link" href="<?php echo htmlspecialchars(resource_url($key), ENT_QUOTES, 'UTF-8'); ?>">Browse <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<?php endforeach; ?>
 			</div>
@@ -260,7 +270,7 @@ if ($section !== '' && isset($resourceTypes[$section])) {
 	<section class="he-about-intro">
 		<div class="auto-container">
 			<p class="he-overline"><?php echo htmlspecialchars($typeData['title'], ENT_QUOTES, 'UTF-8'); ?></p>
-			<h1><?php echo htmlspecialchars($typeData['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
+			<h2>Explore this <span class="he-h2-accent">resource collection.</span></h2>
 			<p><?php echo htmlspecialchars($typeData['description'], ENT_QUOTES, 'UTF-8'); ?></p>
 
 			<div class="he-item-grid">
@@ -282,5 +292,6 @@ if ($section !== '' && isset($resourceTypes[$section])) {
 		</div>
 	</section>
 	<?php endif; ?>
+	<?php if ($section === ''): include __DIR__ . '/components/page-cta.php'; endif; ?>
 </main>
 <?php require __DIR__ . '/page-footer.php'; ?>

@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * HassanEngine Admin Panel & CMS.
+ * Webgrowth Admin Panel & CMS.
  *
  * Dashboard, blog post management, contact message management, and settings.
  * Posts are stored via content_store.php (Supabase with local JSON fallback).
@@ -24,12 +24,13 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 
 $adminUrl    = rtrim(SITE_URL, '/') . '/admin';
+$adminLogoUrl = rtrim(SITE_URL, '/') . '/assets/images/' . rawurlencode(LOGO_FOOTER);
 $storageDir  = __DIR__ . '/../storage';
 $postsPath   = $storageDir . '/content.json';
-$messagesPath = $storageDir . '/messages.json';
 $auditPath   = $storageDir . '/audit.json';
 $message     = '';
 $error       = '';
+$confirmDeleteMessageId = '';
 $page        = isset($_GET['page']) ? (string) $_GET['page'] : 'dashboard';
 $perPage     = 10;
 
@@ -92,35 +93,13 @@ function cms_posts_write(array $posts)
 
 function cms_messages_read()
 {
-    global $messagesPath;
-    if (content_store_configured()) {
-        $rows = content_store_request('GET', '?select=*&order=created_at.desc', null);
-        if (is_array($rows)) {
-            return $rows;
-        }
-    }
-    if (!is_file($messagesPath)) {
-        return array();
-    }
-    $data = json_decode((string) @file_get_contents($messagesPath), true);
-    return is_array($data) ? $data : array();
-}
-
-function cms_messages_write(array $messages)
-{
-    global $messagesPath;
-    if (content_store_configured()) {
-        return true;
-    }
-    $dir = dirname($messagesPath);
-    if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
-        return false;
-    }
-    return (bool) @file_put_contents($messagesPath, json_encode($messages, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), LOCK_EX);
+    return content_store_messages_read();
 }
 
 function cms_audit_log(string $action, string $targetType, ?string $targetId = null, array $details = array())
 {
+    global $auditPath;
+
     if (session_status() === PHP_SESSION_NONE) {
         @session_start();
     }
@@ -226,7 +205,7 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']
         $title    = trim((string) ($_POST['title'] ?? ''));
         $excerpt  = trim((string) ($_POST['excerpt'] ?? ''));
         $category = trim((string) ($_POST['category'] ?? ''));
-        $author   = trim((string) ($_POST['author'] ?? 'Hassan Raza'));
+        $author   = trim((string) ($_POST['author'] ?? 'Webgrowth Editorial Team'));
         $date     = trim((string) ($_POST['date'] ?? date('Y-m-d')));
         $read     = trim((string) ($_POST['read'] ?? '5 min read'));
         $image    = trim((string) ($_POST['image'] ?? 'assets/images/hero/code.svg'));
@@ -277,7 +256,7 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']
         $title    = trim((string) ($_POST['title'] ?? ''));
         $excerpt  = trim((string) ($_POST['excerpt'] ?? ''));
         $category = trim((string) ($_POST['category'] ?? ''));
-        $author   = trim((string) ($_POST['author'] ?? 'Hassan Raza'));
+        $author   = trim((string) ($_POST['author'] ?? 'Webgrowth Editorial Team'));
         $date     = trim((string) ($_POST['date'] ?? date('Y-m-d')));
         $read     = trim((string) ($_POST['read'] ?? '5 min read'));
         $image    = trim((string) ($_POST['image'] ?? 'assets/images/hero/code.svg'));
@@ -378,27 +357,33 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']
             $msgId    = trim((string) ($_POST['message_id'] ?? ''));
             $newStatus = trim((string) ($_POST['status'] ?? 'read'));
             $messages = cms_messages_read();
-            $found = false;
-            foreach ($messages as $i => $m) {
-                if (isset($m['id']) && $m['id'] === $msgId) {
-                    $messages[$i]['status'] = $newStatus;
-                    if ($newStatus === 'read' && empty($m['read_at'])) {
-                        $messages[$i]['read_at'] = gmdate('Y-m-d H:i:s');
-                    }
-                    if ($newStatus === 'replied' && empty($m['replied_at'])) {
-                        $messages[$i]['replied_at'] = gmdate('Y-m-d H:i:s');
-                    }
-                    $found = true;
-                    break;
-                }
-            }
-            if (!$found) {
-                $error = 'Message not found.';
-            } elseif (cms_messages_write($messages)) {
-                cms_audit_log('update_message', 'message', $msgId, array('status' => $newStatus));
-                $message = 'Message status updated.';
+            if (!is_array($messages)) {
+                $error = 'Contact messages could not be loaded.';
+            } elseif (!in_array($newStatus, array('new', 'read', 'replied', 'archived'), true)) {
+                $error = 'Invalid message status.';
             } else {
-                $error = 'Failed to update message.';
+                $found = false;
+                $fields = array('status' => $newStatus);
+                foreach ($messages as $m) {
+                    if (isset($m['id']) && $m['id'] === $msgId) {
+                        if ($newStatus === 'read' && empty($m['read_at'])) {
+                            $fields['read_at'] = gmdate('Y-m-d H:i:s');
+                        }
+                        if ($newStatus === 'replied' && empty($m['replied_at'])) {
+                            $fields['replied_at'] = gmdate('Y-m-d H:i:s');
+                        }
+                        $found = true;
+                        break;
+                    }
+                }
+                if (!$found) {
+                    $error = 'Message not found.';
+                } elseif (content_store_message_update($msgId, $fields)) {
+                    cms_audit_log('update_message', 'message', $msgId, array('status' => $newStatus));
+                    $message = 'Message status updated.';
+                } else {
+                    $error = 'Failed to update message.';
+                }
             }
         }
     } elseif ($action === 'delete_message') {
@@ -407,22 +392,24 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']
         } else {
             $msgId = trim((string) ($_POST['message_id'] ?? ''));
             $messages = cms_messages_read();
-            $filtered = array();
             $found = false;
-            foreach ($messages as $m) {
-                if (isset($m['id']) && $m['id'] === $msgId) {
-                    $found = true;
-                    continue;
-                }
-                $filtered[] = $m;
-            }
-            if (!$found) {
-                $error = 'Message not found.';
-            } elseif (cms_messages_write($filtered)) {
-                cms_audit_log('delete_message', 'message', $msgId);
-                $message = 'Message deleted.';
+            if (!is_array($messages)) {
+                $error = 'Contact messages could not be loaded.';
             } else {
-                $error = 'Failed to delete message.';
+                foreach ($messages as $m) {
+                    if (isset($m['id']) && $m['id'] === $msgId) {
+                        $found = true;
+                        break;
+                    }
+                }
+                if (!$found) {
+                    $error = 'Message not found.';
+                } elseif (content_store_message_delete($msgId)) {
+                    cms_audit_log('delete_message', 'message', $msgId);
+                    $message = 'Message deleted.';
+                } else {
+                    $error = 'Failed to delete message.';
+                }
             }
         }
     }
@@ -464,32 +451,23 @@ if ($loggedIn && isset($_GET['delete_post'])) {
 
 if ($loggedIn && isset($_GET['delete_message'])) {
     $msgId = (string) $_GET['delete_message'];
-    $confirm = isset($_GET['confirm']) && $_GET['confirm'] === '1';
-    if (!$confirm) {
-        $error = 'Are you sure you want to delete this message? <a href="' . $adminUrl . '?page=messages&delete_message=' . rawurlencode($msgId) . '&confirm=1" class="a-btn-danger">Yes, delete</a> <a href="' . $adminUrl . '?page=messages" class="a-btn-ghost">Cancel</a>';
+    $messages = cms_messages_read();
+    if (!is_array($messages)) {
+        $error = 'Contact messages could not be loaded.';
     } else {
-        if (!csrf_verify()) {
-            $error = 'Session expired.';
+        $found = false;
+        foreach ($messages as $m) {
+            if (isset($m['id']) && $m['id'] === $msgId) {
+                $found = true;
+                break;
+            }
+        }
+        if (!$found) {
+            $error = 'Message not found.';
         } else {
-            $messages = cms_messages_read();
-            $filtered = array();
-            $found = false;
-            foreach ($messages as $m) {
-                if (isset($m['id']) && $m['id'] === $msgId) {
-                    $found = true;
-                    continue;
-                }
-                $filtered[] = $m;
-            }
-            if (!$found) {
-                $error = 'Message not found.';
-            } elseif (cms_messages_write($filtered)) {
-                cms_audit_log('delete_message', 'message', $msgId);
-                $message = 'Message deleted.';
-                $page = 'messages';
-            } else {
-                $error = 'Failed to delete message.';
-            }
+            $confirmDeleteMessageId = $msgId;
+            $error = 'Are you sure you want to delete this message?';
+            $page = 'messages';
         }
     }
 }
@@ -502,6 +480,10 @@ usort($allPosts, function ($a, $b) {
 });
 
 $allMessages = cms_messages_read();
+if (!is_array($allMessages)) {
+    $error = $error ?: 'Contact messages could not be loaded. Check the message store connection.';
+    $allMessages = array();
+}
 usort($allMessages, function ($a, $b) {
     return strcmp((string) ($b['created_at'] ?? ''), (string) ($a['created_at'] ?? ''));
 });
@@ -551,7 +533,7 @@ if ($loggedIn && $page === 'posts' && isset($_GET['edit'])) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>HassanEngine Admin</title>
+<title>Webgrowth Admin</title>
 <style>
 * { box-sizing: border-box; }
 body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; font-size: 14px; }
@@ -612,43 +594,204 @@ input:checked + .toggle-slider:before { transform: translateX(20px); }
 .search-bar input[type="text"] { flex: 1; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .tag-list span { background: #e2e8f0; color: #334155; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+:root { --admin-navy: #1A2A43; --admin-navy-dark: #0B3828; --admin-primary: #145C3D; --admin-accent: #38A169; --admin-ink: #1c2d45; --admin-muted: #78869a; --admin-line: #e7ebf1; }
+body { background: #f7f9f7; color: var(--admin-ink); }
+.a-shell { min-height: 100vh; }
+.a-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 20; display: flex; flex-direction: column; width: 258px; padding: 26px 18px 18px; color: #fff; background: var(--admin-navy-dark); }
+.a-sidebar-brand, .a-brand { display: flex; align-items: center; gap: 11px; color: #fff; text-decoration: none; }
+.a-admin-logo { display: block; width: 192px; max-width: 100%; height: auto; }
+.a-brand-mark { display: grid; width: 42px; height: 42px; place-items: center; flex: 0 0 auto; border-radius: 13px; color: var(--admin-navy-dark); background: var(--admin-accent); font-size: 13px; font-weight: 800; letter-spacing: -.05em; }
+.a-sidebar-brand strong, .a-brand strong { display: block; font-size: 16px; line-height: 1.2; letter-spacing: -.02em; }
+.a-sidebar-brand small, .a-brand small { display: block; margin-top: 4px; color: rgba(255,255,255,.55); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+.a-sidebar-label { margin: 42px 12px 12px; color: rgba(255,255,255,.45); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.a-nav { display: grid; gap: 6px; }
+.a-nav a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 10px 12px; border: 0; border-radius: 10px; color: rgba(255,255,255,.72); font-size: 13px; font-weight: 600; text-decoration: none; transition: background .18s ease, color .18s ease; }
+.a-nav a svg, .a-sidebar-logout svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.a-nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.a-nav a.active { border: 0; color: #fff; background: rgba(56,161,105,.18); box-shadow: inset 3px 0 var(--admin-accent); }
+.a-nav-count { display: inline-grid; min-width: 22px; height: 22px; place-items: center; margin-left: auto; padding: 0 5px; border-radius: 99px; color: var(--admin-navy-dark); background: var(--admin-accent); font-size: 11px; font-weight: 800; }
+.a-sidebar-footer { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); }
+.a-sidebar-user { display: flex; align-items: center; gap: 10px; padding: 4px 4px 16px; }
+.a-user-avatar { display: grid; width: 36px; height: 36px; place-items: center; flex: 0 0 auto; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; color: #fff; background: rgba(255,255,255,.1); font-size: 11px; font-weight: 800; }
+.a-sidebar-user strong { display: block; color: #fff; font-size: 12px; }
+.a-sidebar-user small { display: block; margin-top: 3px; color: rgba(255,255,255,.52); font-size: 11px; }
+.a-sidebar-logout { display: flex; align-items: center; gap: 10px; padding: 10px 8px; color: rgba(255,255,255,.68); font-size: 12px; text-decoration: none; }
+.a-sidebar-logout:hover { color: #fff; }
+.a-main { min-height: 100vh; margin-left: 258px; }
+.a-wrap { max-width: 1440px; padding: 34px 40px 48px; }
+.a-top { align-items: center; padding-bottom: 23px; border-bottom: 1px solid var(--admin-line); }
+.a-top h1 { margin: 0; color: var(--admin-ink); font-size: 27px; font-weight: 750; letter-spacing: -.035em; }
+.a-kicker { margin: 0 0 7px; color: var(--admin-muted); font-size: 10px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.a-top-meta { display: flex; align-items: center; gap: 10px; color: #53647b; font-size: 12px; font-weight: 600; }
+.a-top-meta .a-user-avatar { width: 38px; height: 38px; border-color: #cbe8d5; color: var(--admin-primary); background: #eaf5ef; }
+.a-card, .a-stat { border-color: var(--admin-line); border-radius: 13px; box-shadow: 0 5px 20px rgba(27,48,76,.035); }
+.a-card { padding: 22px; }
+.a-card h2 { color: var(--admin-ink); font-size: 16px; font-weight: 700; }
+.a-stat { padding: 18px 20px; }
+.a-stat .n { color: var(--admin-navy); font-size: 28px; font-weight: 750; }
+.a-stat .l { color: var(--admin-muted); font-size: 11px; font-weight: 600; }
+.a-btn { border-radius: 8px; color: #fff; background: var(--admin-primary); font-weight: 700; }
+.a-btn:hover { background: #1c7650; }
+.a-btn-ghost { border-radius: 8px; color: var(--admin-navy); background: #fff; }
+.a-btn-ghost:hover { border-color: #c4cfdd; background: #f7f9fc; }
+.a-btn-danger { border-radius: 7px; }
+.a-message-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.a-message-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 5px 10px; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], textarea, select { min-height: 40px; border-color: #dce2ea; border-radius: 8px; color: var(--admin-ink); }
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="date"]:focus, textarea:focus, select:focus { border-color: var(--admin-accent); box-shadow: 0 0 0 3px rgba(56,161,105,.14); }
+label { color: #40516a; }
+th { color: #586980; background: #f7f9fc; }
+th, td { border-bottom-color: #edf0f4; }
+tr:hover { background: #fafbfd; }
+.msg { border-radius: 9px; }
+.a-login-screen { display: grid; grid-template-columns: 1fr 1fr; width: min(1060px, calc(100% - 48px)); min-height: 620px; margin: max(32px, calc((100vh - 620px) / 2)) auto; overflow: hidden; border: 1px solid rgba(20,46,79,.08); border-radius: 22px; background: #fff; box-shadow: 0 24px 80px rgba(18,43,73,.14); }
+.a-login-brand { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 38px 42px; color: #fff; background: radial-gradient(circle at 88% 82%, rgba(56,161,105,.2), transparent 28%), linear-gradient(145deg, #1A2A43, #0B3828 72%); }
+.a-login-brand::after { position: absolute; right: -120px; bottom: -180px; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; content: ""; box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 70px rgba(255,255,255,.02); }
+.a-login-brand-copy { position: relative; z-index: 1; max-width: 390px; margin: auto 0; padding: 44px 0; }
+.a-login-brand-copy .a-eyebrow { color: #75d69a; }
+.a-login-brand-copy h1 { margin: 15px 0 14px; color: #fff; font-size: clamp(34px, 4vw, 46px); line-height: 1.08; letter-spacing: -.045em; }
+.a-login-brand-copy p { max-width: 350px; margin: 0; color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.7; }
+.a-login-brand-note { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.72); font-size: 12px; }
+.a-login-brand-note span:first-child { width: 8px; height: 8px; border-radius: 50%; background: var(--admin-accent); box-shadow: 0 0 0 5px rgba(56,161,105,.16); }
+.a-login-panel { display: flex; flex-direction: column; justify-content: center; padding: 54px clamp(32px, 6vw, 68px); }
+.a-login-panel .a-eyebrow { color: var(--admin-primary); font-size: 10px; font-weight: 800; letter-spacing: .15em; }
+.a-login-panel h2 { margin: 10px 0 8px; color: var(--admin-ink); font-size: 28px; letter-spacing: -.04em; }
+.a-login-panel .a-login-subtitle { margin: 0 0 27px; color: var(--admin-muted); font-size: 13px; line-height: 1.6; }
+.a-login-form label { margin: 0 0 8px; color: #3a4b62; font-size: 12px; }
+.a-login-form input[type="password"] { height: 46px; padding: 10px 13px; }
+.a-login-form .a-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 46px; margin-top: 18px; padding: 0 16px; }
+.a-login-hint { margin: 18px 0 0; color: #8994a4; font-size: 11px; line-height: 1.6; }
+.a-login-hint code { color: #53647b; }
+.a-login-back { display: inline-flex; align-items: center; gap: 7px; margin-top: 30px; color: #64748b; font-size: 12px; font-weight: 600; text-decoration: none; }
+.a-login-back:hover { color: var(--admin-navy); }
+@media (max-width: 860px) {
+  .a-sidebar { position: relative; width: 100%; padding: 16px 20px 12px; }
+  .a-sidebar-label { margin: 20px 4px 8px; }
+  .a-nav { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+  .a-nav a { flex: 0 0 auto; min-height: 40px; padding: 9px 10px; }
+  .a-sidebar-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 10px; }
+  .a-sidebar-user { padding: 0; }
+  .a-sidebar-logout { padding: 8px; }
+  .a-main { margin-left: 0; }
+  .a-wrap { padding: 24px 22px 40px; }
+}
+@media (max-width: 620px) {
+  .a-login-screen { grid-template-columns: 1fr; width: min(480px, calc(100% - 28px)); min-height: 0; margin: 14px auto; border-radius: 17px; }
+  .a-login-brand { min-height: 235px; padding: 23px 25px; }
+  .a-admin-logo { width: 176px; }
+  .a-login-brand-copy { margin: auto 0 0; padding: 25px 0 0; }
+  .a-login-brand-copy h1 { max-width: 320px; margin: 10px 0 7px; font-size: 30px; }
+  .a-login-brand-copy p { font-size: 13px; }
+  .a-login-brand-note { display: none; }
+  .a-login-panel { padding: 29px 25px 27px; }
+  .a-login-panel h2 { font-size: 24px; }
+  .a-wrap { padding: 20px 14px 32px; }
+  .a-top { align-items: flex-start; }
+  .a-top h1 { font-size: 23px; }
+  .a-top-meta { font-size: 0; }
+  .a-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .a-stat { min-width: 0; padding: 13px 14px; }
+  .a-stat .n { font-size: 24px; }
+  .a-card { padding: 16px; overflow-x: auto; }
+  .a-card table { min-width: 680px; }
+  .search-bar form { width: 100%; flex-wrap: wrap; }
+}
 </style>
 </head>
 <body>
-<div class="a-wrap">
 
 <?php if ($page === 'login'): ?>
-<div class="a-login">
-<h2>Admin Sign In</h2>
+<main class="a-login-screen">
+<section class="a-login-brand">
+<a class="a-brand" href="<?php echo htmlspecialchars(SITE_URL, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Webgrowth home">
+<img class="a-admin-logo" src="<?php echo htmlspecialchars($adminLogoUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="Webgrowth Digital Agency">
+</a>
+<div class="a-login-brand-copy">
+<span class="a-eyebrow">WEBGROWTH DIGITAL</span>
+<h1>Make good work happen.</h1>
+<p>Manage your website content, publish new ideas, and keep customer conversations moving.</p>
+</div>
+<div class="a-login-brand-note"><span aria-hidden="true"></span><span>One workspace for your website</span></div>
+</section>
+<section class="a-login-panel" aria-labelledby="admin-login-title">
+<div class="a-login-heading">
+<span class="a-eyebrow">WELCOME BACK</span>
+<h2 id="admin-login-title">Sign in to your account</h2>
+<p class="a-login-subtitle">Enter your administrator password to continue.</p>
+</div>
 <?php if ($error): ?><div class="msg err"><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
 <?php if (cms_login_locked()): ?><div class="msg err">Too many failed login attempts. Please try again later.</div><?php endif; ?>
-<form method="post">
+<form class="a-login-form" method="post">
 <input type="hidden" name="action" value="login"><?php csrf_field(); ?>
-<label>Password</label>
-<input type="password" name="password" required>
-<button class="a-btn" type="submit">Sign In</button>
+<label for="admin-password">Password</label>
+<input id="admin-password" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+<button class="a-btn" type="submit"><span>Sign in securely</span><span aria-hidden="true">→</span></button>
 </form>
-<p style="text-align:center;margin-top:16px;font-size:13px;color:#6b7280;">
+<p class="a-login-hint">
 Set <code>CMS_ADMIN_PASSWORD_HASH</code> environment variable to enable login.
 </p>
-</div>
+<a class="a-login-back" href="<?php echo htmlspecialchars(SITE_URL, ENT_QUOTES, 'UTF-8'); ?>"><span aria-hidden="true">←</span> Back to Webgrowth</a>
+</section>
+</main>
 
 <?php else: ?>
+<div class="a-shell">
+<aside class="a-sidebar">
+<a class="a-sidebar-brand" href="<?php echo htmlspecialchars($adminUrl, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Webgrowth dashboard">
+<img class="a-admin-logo" src="<?php echo htmlspecialchars($adminLogoUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="Webgrowth Digital Agency">
+</a>
+<div class="a-sidebar-label">WORKSPACE</div>
+<nav class="a-nav" aria-label="Admin navigation">
+<a href="<?php echo $adminUrl; ?>?page=dashboard" class="<?php echo $page === 'dashboard' ? 'active' : ''; ?>">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg>
+<span>Overview</span>
+</a>
+<a href="<?php echo $adminUrl; ?>?page=posts" class="<?php echo $page === 'posts' ? 'active' : ''; ?>">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7l4.25 4.5V20a1.25 1.25 0 0 1-1.25 1.25H7A1.25 1.25 0 0 1 5.75 20V5A1.25 1.25 0 0 1 7 3.75Z"></path><path d="M14 4v5h4M8.5 13h7M8.5 16.5h7"></path></svg>
+<span>Posts</span>
+</a>
+<a href="<?php echo $adminUrl; ?>?page=messages" class="<?php echo $page === 'messages' ? 'active' : ''; ?>">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.25 5.75A2.25 2.25 0 0 1 6.5 3.5h11A2.25 2.25 0 0 1 19.75 5.75v8.5A2.25 2.25 0 0 1 17.5 16.5h-7l-4.25 4v-4.2a2.25 2.25 0 0 1-2-2.25Z"></path><path d="m7.5 7.5 4.5 3.5 4.5-3.5"></path></svg>
+<span>Messages</span>
+<?php if ($unreadCount > 0): ?><span class="a-nav-count"><?php echo (int) $unreadCount; ?></span><?php endif; ?>
+</a>
+<a href="<?php echo $adminUrl; ?>?page=settings" class="<?php echo $page === 'settings' ? 'active' : ''; ?>">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h9M17 6.5h3M4 17.5h3M11 17.5h9"></path><circle cx="15" cy="6.5" r="2"></circle><circle cx="9" cy="17.5" r="2"></circle></svg>
+<span>Settings</span>
+</a>
+</nav>
+<div class="a-sidebar-footer">
+<div class="a-sidebar-user"><span class="a-user-avatar" aria-hidden="true">WG</span><span><strong>Administrator</strong><small>Content manager</small></span></div>
+<a class="a-sidebar-logout" href="<?php echo $adminUrl; ?>?logout">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.5H6.75A1.75 1.75 0 0 0 5 6.25v11.5a1.75 1.75 0 0 0 1.75 1.75H10M14 8l4 4-4 4M18 12H9"></path></svg>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<main class="a-main">
+<div class="a-wrap">
 <div class="a-top">
 <div>
-<h1>HassanEngine Admin</h1>
-<a class="a-logout" href="<?php echo $adminUrl; ?>?logout">Sign Out</a>
+<p class="a-kicker">CONTENT MANAGEMENT</p>
+<h1><?php echo htmlspecialchars(ucfirst($page), ENT_QUOTES, 'UTF-8'); ?></h1>
 </div>
-<div class="a-nav">
-<a href="<?php echo $adminUrl; ?>?page=dashboard" class="<?php echo $page === 'dashboard' ? 'active' : ''; ?>">Dashboard</a>
-<a href="<?php echo $adminUrl; ?>?page=posts" class="<?php echo $page === 'posts' ? 'active' : ''; ?>">Posts</a>
-<a href="<?php echo $adminUrl; ?>?page=messages" class="<?php echo $page === 'messages' ? 'active' : ''; ?>">Messages</a>
-<a href="<?php echo $adminUrl; ?>?page=settings" class="<?php echo $page === 'settings' ? 'active' : ''; ?>">Settings</a>
+<div class="a-top-meta">
+<span class="a-user-avatar" aria-hidden="true">WG</span>
+<span>Administrator</span>
 </div>
 </div>
 
 <?php if ($message): ?><div class="msg ok"><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
 <?php if ($error): ?><div class="msg err"><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
+<?php if ($confirmDeleteMessageId !== ''): ?>
+<form method="post" action="<?php echo htmlspecialchars(rtrim($adminUrl, '/') . '/?page=messages', ENT_QUOTES, 'UTF-8'); ?>" class="a-actions" style="margin:0 0 16px;">
+<input type="hidden" name="action" value="delete_message">
+<input type="hidden" name="message_id" value="<?php echo htmlspecialchars($confirmDeleteMessageId, ENT_QUOTES, 'UTF-8'); ?>">
+<?php csrf_field(); ?>
+<button type="submit" class="a-btn-danger">Yes, delete message</button>
+<a href="<?php echo htmlspecialchars($adminUrl . '?page=messages', ENT_QUOTES, 'UTF-8'); ?>" class="a-btn-ghost">Cancel</a>
+</form>
+<?php endif; ?>
 
 <?php if ($page === 'dashboard'): ?>
 <div class="a-stats">
@@ -787,7 +930,7 @@ Set <code>CMS_ADMIN_PASSWORD_HASH</code> environment variable to enable login.
 </div>
 <div>
 <label>Author</label>
-<input type="text" name="author" value="Hassan Raza">
+<input type="text" name="author" value="Webgrowth Editorial Team">
 </div>
 <div>
 <label>Date</label>
@@ -840,7 +983,7 @@ Second paragraph..."></textarea>
 </div>
 <div>
 <label>Author</label>
-<input type="text" name="author" value="<?php echo htmlspecialchars($editPost['author'] ?? 'Hassan Raza', ENT_QUOTES, 'UTF-8'); ?>">
+<input type="text" name="author" value="<?php echo htmlspecialchars($editPost['author'] ?? 'Webgrowth Editorial Team', ENT_QUOTES, 'UTF-8'); ?>">
 </div>
 <div>
 <label>Date</label>
@@ -881,7 +1024,7 @@ Second paragraph..."></textarea>
 <span style="font-size:12px;color:#64748b;"><?php echo $messageCount; ?> total &bull; <?php echo $unreadCount; ?> unread</span>
 </div>
 <table>
-<thead><tr><th style="width:20%">Name</th><th style="width:24%">Email</th><th style="width:14%">Phone</th><th style="width:16%">Topic</th><th style="width:14%">Status</th><th style="width:14%">Date</th><th style="width:12%">Actions</th></tr></thead>
+<thead><tr><th style="width:15%">Name</th><th style="width:18%">Email</th><th style="width:11%">Phone</th><th style="width:13%">Topic</th><th style="width:16%">Message</th><th style="width:12%">Status</th><th style="width:12%">Date</th><th style="width:13%">Actions</th></tr></thead>
 <tbody>
 <?php foreach ($allMessages as $m): ?>
 <tr>
@@ -889,6 +1032,7 @@ Second paragraph..."></textarea>
 <td><?php echo htmlspecialchars($m['email'] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
 <td><?php echo htmlspecialchars($m['phone'] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
 <td><?php echo htmlspecialchars($m['topic'] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
+<td><details><summary>View message</summary><p><?php echo nl2br(htmlspecialchars($m['message'] ?? '', ENT_QUOTES, 'UTF-8')); ?></p></details></td>
 <td>
 <form method="post" style="display:inline;" onsubmit="return confirm('Change status?');">
 <input type="hidden" name="action" value="mark_message">
@@ -904,13 +1048,15 @@ Second paragraph..."></textarea>
 </td>
 <td><?php echo htmlspecialchars($m['created_at'] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
 <td>
-<a href="mailto:<?php echo htmlspecialchars($m['email'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" class="a-btn-ghost" style="padding:4px 8px;">Reply</a>
-<a href="<?php echo $adminUrl; ?>?page=messages&delete_message=<?php echo rawurlencode($m['id'] ?? ''); ?>" class="a-btn-danger" style="float:none;padding:4px 8px;">Delete</a>
+<div class="a-message-actions">
+<a href="mailto:<?php echo htmlspecialchars($m['email'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" class="a-btn-ghost">Reply</a>
+<a href="<?php echo htmlspecialchars($adminUrl, ENT_QUOTES, 'UTF-8'); ?>?page=messages&amp;delete_message=<?php echo rawurlencode($m['id'] ?? ''); ?>" class="a-btn-danger">Delete</a>
+</div>
 </td>
 </tr>
 <?php endforeach; ?>
 <?php if (count($allMessages) === 0): ?>
-<tr><td colspan="7" style="text-align:center;color:#6b7280;">No messages yet.</td></tr>
+<tr><td colspan="8" style="text-align:center;color:#6b7280;">No messages yet.</td></tr>
 <?php endif; ?>
 </tbody>
 </table>
@@ -938,13 +1084,15 @@ Second paragraph..."></textarea>
 </div>
 </div>
 <div class="a-actions" style="margin-top:16px;">
-<a href="https://hasnain-hassan.vercel.app" class="a-btn" target="_blank">Visit Live Site</a>
+<a href="<?php echo htmlspecialchars(rtrim(SITE_URL, '/'), ENT_QUOTES, 'UTF-8'); ?>" class="a-btn" target="_blank" rel="noopener noreferrer">Visit Live Site</a>
 <a href="<?php echo $adminUrl; ?>?page=posts" class="a-btn-ghost">Back to Posts</a>
 </div>
 </div>
 <?php endif; ?>
 
-<?php endif; ?>
 </div>
+</main>
+</div>
+<?php endif; ?>
 </body>
 </html>

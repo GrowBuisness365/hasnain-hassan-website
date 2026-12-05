@@ -11,6 +11,7 @@
 
 	@font-face {
 		font-family: "flaticon_palace-icons";
+		font-display: swap;
 		src: url("../fonts/flaticon_palace-icons.woff2") format("woff2"),
 		url("../fonts/flaticon_palace-icons.woff") format("woff"),
 		url("../fonts/flaticon_palace-icons.eot#iefix") format("embedded-opentype"),

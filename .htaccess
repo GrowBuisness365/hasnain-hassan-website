@@ -1,17 +1,29 @@
+
 Options -Indexes
 DirectoryIndex index.php
-ErrorDocument 404 /hasnainHassan/not-found.php
+ErrorDocument 404 /webgrowth/not-found.php
 
 # Local development admin password hash.
 # Set CMS_ADMIN_PASSWORD_HASH so the admin panel can verify logins.
-SetEnv CMS_ADMIN_PASSWORD_HASH "$2y$12$txINEWWBnQ65p3kfkSI1D.BAJmdG1wQi6/rNzK017yyvZrccrkuna"
+SetEnv CMS_ADMIN_PASSWORD_HASH "$2y$12$FKsrf7bgbi4M1SHNZLJYUONU7iIZRaD1anNoVSKI6u89budQPi/M2"
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /hasnainHassan/
+    RewriteBase /webgrowth/
 
-    # Sitemap and robots: /sitemap.xml and /robots.txt
-RewriteRule ^sitemap\.xml$ xml-sitemap.php [L]
+    # Contact messages and other CMS records are private.
+    RewriteRule ^storage/ - [F,L]
+
+    # Service detail routes: /services/service-<slug>
+    RewriteRule ^services/(?:service-)?([^/]+)/?$ service-detail.php?slug=$1 [L,QSA]
+
+    # Topic and resource detail routes.
+    RewriteRule ^web-development/(?:web-development-)?([^/]+)/?$ web-development.php?section=$1 [L,QSA]
+    RewriteRule ^seo/(?:seo-)?([^/]+)/?$ seo.php?section=$1 [L,QSA]
+    RewriteRule ^resources/(?:resource-)?([^/]+)/?$ resources.php?type=$1 [L,QSA]
+
+    # Sitemap and robots
+    RewriteRule ^sitemap\.xml$ xml-sitemap.php [L]
 
     # Pretty extensionless URLs: /about -> /about.php
     RewriteCond %{REQUEST_FILENAME} !-f

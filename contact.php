@@ -61,9 +61,9 @@ require __DIR__ . '/bootstrap.php';
 	<!-- Page Title -->
 <?php include __DIR__ . '/components/page-title.php'; ?>
 	<!-- End Page Title -->
-
+<main class="he-page-theme he-contact-page">
 	<!-- Contact Form -->
 	<?php include __DIR__ . '/components/contact-form.php'; ?>
 	<!-- End Contact Form -->
-
+</main>
 <?php require __DIR__ . '/page-footer.php'; ?>

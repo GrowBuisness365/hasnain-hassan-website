@@ -11,7 +11,7 @@ function content_store_configured()
     return (bool) (getenv('SUPABASE_URL') && getenv('SUPABASE_SECRET_KEY') && function_exists('curl_init'));
 }
 
-function content_store_request($method, $query = '', $payload = null)
+function content_store_request($method, $query = '', $payload = null, $table = 'site_content')
 {
     if (!content_store_configured()) {
         return false;
@@ -22,7 +22,11 @@ function content_store_request($method, $query = '', $payload = null)
         return false;
     }
 
-    $url = $baseUrl . '/rest/v1/site_content' . $query;
+    if (!in_array($table, array('site_content', 'contact_messages'), true)) {
+        return false;
+    }
+
+    $url = $baseUrl . '/rest/v1/' . $table . $query;
     $headers = array(
         'apikey: ' . getenv('SUPABASE_SECRET_KEY'),
         'Authorization: Bearer ' . getenv('SUPABASE_SECRET_KEY'),
@@ -31,6 +35,8 @@ function content_store_request($method, $query = '', $payload = null)
     );
     if ($method === 'POST') {
         $headers[] = 'Prefer: resolution=merge-duplicates,return=representation';
+    } elseif ($method === 'PATCH' || $method === 'DELETE') {
+        $headers[] = 'Prefer: return=representation';
     }
 
     $curl = curl_init($url);
@@ -51,7 +57,7 @@ function content_store_request($method, $query = '', $payload = null)
     $status = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
     $failed = $body === false || $status < 200 || $status >= 300;
     if ($failed) {
-        error_log('HassanEngine content store request failed (HTTP ' . $status . ').');
+        error_log('Webgrowth content store request failed (HTTP ' . $status . ').');
         return false;
     }
 
@@ -206,11 +212,31 @@ function content_store_defaults()
     );
 }
 
+function content_store_rebrand_value($value)
+{
+    if (is_string($value)) {
+        return str_replace(
+            array('HassanWeb', 'Hassan Raza'),
+            array(SITE_NAME, 'Webgrowth Editorial Team'),
+            $value
+        );
+    }
+
+    if (is_array($value)) {
+        foreach ($value as $key => $item) {
+            $value[$key] = content_store_rebrand_value($item);
+        }
+    }
+
+    return $value;
+}
+
 function content_store_apply()
 {
     global $seo_pages, $managed_sections;
     $defaults = content_store_defaults();
     $managed = content_store_load_all();
+    $managed = content_store_rebrand_value($managed);
 
     foreach (content_store_groups() as $group) {
         if (!isset($managed[$group]) || !is_array($managed[$group])) {
@@ -261,6 +287,117 @@ function content_store_save_group($group, $payload)
     }
     $content[$group] = $payload;
     return content_store_local_write($content);
+}
+
+function content_store_messages_path()
+{
+    return __DIR__ . '/../storage/messages.json';
+}
+
+function content_store_messages_read()
+{
+    if (content_store_configured()) {
+        return content_store_request('GET', '?select=*&order=created_at.desc', null, 'contact_messages');
+    }
+
+    $path = content_store_messages_path();
+    if (!is_file($path)) {
+        return array();
+    }
+    if (!is_readable($path)) {
+        return false;
+    }
+
+    $messages = json_decode((string) file_get_contents($path), true);
+    return is_array($messages) ? $messages : false;
+}
+
+function content_store_messages_write_local(array $messages)
+{
+    $path = content_store_messages_path();
+    $dir = dirname($path);
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
+        return false;
+    }
+
+    $payload = json_encode($messages, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    return $payload !== false && @file_put_contents($path, $payload, LOCK_EX) !== false;
+}
+
+function content_store_message_create(array $message)
+{
+    if (content_store_configured()) {
+        $rows = content_store_request('POST', '', $message, 'contact_messages');
+        return is_array($rows) && isset($rows[0]) && is_array($rows[0]) ? $rows[0] : false;
+    }
+
+    $messages = content_store_messages_read();
+    if (!is_array($messages)) {
+        return false;
+    }
+
+    $message['id'] = bin2hex(random_bytes(8));
+    array_unshift($messages, $message);
+    $messages = array_slice($messages, 0, 500);
+
+    return content_store_messages_write_local($messages) ? $message : false;
+}
+
+function content_store_message_update($id, array $fields)
+{
+    if (content_store_configured()) {
+        $rows = content_store_request(
+            'PATCH',
+            '?id=eq.' . rawurlencode((string) $id),
+            $fields,
+            'contact_messages'
+        );
+        return is_array($rows) && count($rows) > 0;
+    }
+
+    $messages = content_store_messages_read();
+    if (!is_array($messages)) {
+        return false;
+    }
+
+    foreach ($messages as $index => $message) {
+        if (isset($message['id']) && (string) $message['id'] === (string) $id) {
+            $messages[$index] = array_merge($message, $fields);
+            return content_store_messages_write_local($messages);
+        }
+    }
+
+    return false;
+}
+
+function content_store_message_delete($id)
+{
+    if (content_store_configured()) {
+        $rows = content_store_request(
+            'DELETE',
+            '?id=eq.' . rawurlencode((string) $id),
+            null,
+            'contact_messages'
+        );
+        return is_array($rows) && count($rows) > 0;
+    }
+
+    $messages = content_store_messages_read();
+    if (!is_array($messages)) {
+        return false;
+    }
+
+    $filtered = array();
+    $found = false;
+    foreach ($messages as $message) {
+        if (isset($message['id']) && (string) $message['id'] === (string) $id) {
+            $found = true;
+            continue;
+        }
+        $filtered[] = $message;
+    }
+
+    return $found && content_store_messages_write_local($filtered);
 }
 
 /** Reads an optional editable section string, with a safe template fallback. */

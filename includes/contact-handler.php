@@ -13,6 +13,7 @@
 
 require_once __DIR__ . '/form-security.php';
 require_once __DIR__ . '/mailer.php';
+require_once __DIR__ . '/content-store.php';
 
 $contactErrors = array();
 $contactData = array(
@@ -154,33 +155,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST'
         redirect_to(contact_return_url());
     }
 
-    // Archive every accepted enquiry so nothing is lost if the mail server is
-    // unreachable at that moment.
-    $logFile = __DIR__ . '/../assets/storage/enquiries.log';
-    @file_put_contents(
-        $logFile,
-        "---- " . gmdate('Y-m-d H:i:s') . " ----\n"
-        . 'Name:    ' . $contactData['username'] . "\n"
-        . 'Email:   ' . $contactData['email'] . "\n"
-        . 'Phone:   ' . $contactData['phone'] . "\n"
-        . 'Subject: ' . $contactData['topic'] . "\n"
-        . 'Message: ' . $contactData['message'] . "\n\n"
-        . 'Submitted: ' . date('Y-m-d H:i:s') . "\n\n"
-        . 'Archive timestamp: ' . gmdate('Y-m-d H:i:s') . "\n",
-        FILE_APPEND | LOCK_EX
-    );
-
-    // Also store in the CMS messages file so the admin panel can display it.
-    $messagesPath = __DIR__ . '/../storage/messages.json';
-    $messages = array();
-    if (is_file($messagesPath)) {
-        $existing = json_decode((string) @file_get_contents($messagesPath), true);
-        if (is_array($existing)) {
-            $messages = $existing;
-        }
-    }
-    $messages[] = array(
-        'id'          => bin2hex(random_bytes(8)),
+    $savedMessage = content_store_message_create(array(
         'name'        => $contactData['username'],
         'email'       => $contactData['email'],
         'phone'       => $contactData['phone'],
@@ -190,13 +165,15 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST'
         'created_at'  => gmdate('Y-m-d H:i:s'),
         'ip_address'  => isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '',
         'user_agent'  => isset($_SERVER['HTTP_USER_AGENT']) ? (string) $_SERVER['HTTP_USER_AGENT'] : '',
-    );
-    $messages = array_slice($messages, -500);
-    $dir = dirname($messagesPath);
-    if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
-        // continue; mail still attempted below
-    } else {
-        @file_put_contents($messagesPath, json_encode($messages, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), LOCK_EX);
+    ));
+
+    if (!is_array($savedMessage)) {
+        $_SESSION['contact_errors'] = array(
+            'form' => 'We could not save your message. Please try again or email us directly at '
+                . MAIL_TO_ADDRESS . '.',
+        );
+        $_SESSION['contact_data'] = $contactData;
+        redirect_to(contact_return_url());
     }
 
     $subject = '[' . SITE_NAME . '] Enquiry from ' . $contactData['username'];

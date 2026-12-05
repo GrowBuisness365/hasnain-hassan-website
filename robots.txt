@@ -12,4 +12,4 @@ Allow: /assets/css/
 Allow: /assets/js/
 Allow: /assets/images/
 
-Sitemap: https://hasnain-hassan.vercel.app/sitemap.xml
+Sitemap: https://webgrowth-digital.vercel.app/sitemap.xml

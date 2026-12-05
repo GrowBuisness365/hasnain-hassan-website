@@ -53,7 +53,7 @@ $popular_tags = array_slice(array_keys($tag_counts), 0, 10);
 	<div class="widget-content">
 		<h5 class="sidebar-widget_title">Message for Corrections</h5>
 		<div class="message-form">
-			<form method="get" action="contact.php">
+			<form method="get" action="/contact">
 
 				<!-- Form Group -->
 				<div class="form-group">

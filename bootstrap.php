@@ -26,6 +26,8 @@ if (!isset($pageKey)) {
     $pageKey = 'index';
 }
 
+$crumbsSetByPage = isset($crumbsSetByPage) ? $crumbsSetByPage : isset($crumbs);
+
 if (!isset($crumbs)) {
     $crumbs = array();
 }

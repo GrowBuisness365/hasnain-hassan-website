@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Shared <head> block.
@@ -35,22 +34,6 @@ $robotsMeta = (in_array($pageKey, array('index04b9', 'index-2', 'index-3', 'not-
   ? 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-// Article-specific Open Graph data for blog posts.
-$articleOg = array();
-if ($pageKey === 'blog-detail') {
-    $articleOg['article:published_time'] = isset($meta['schema_date']) ? $meta['schema_date'] . 'T00:00:00+00:00' : '';
-    $articleOg['article:author'] = isset($meta['schema_author']) ? $meta['schema_author'] : SITE_NAME;
-    $articleOg['article:publisher'] = SITE_URL;
-    $articleOg['article:section'] = isset($_GET['category']) ? htmlspecialchars($_GET['category'], ENT_QUOTES, 'UTF-8') : '';
-}
-
-// GA4 measurement ID. Set GA4_ID in the environment to override the fallback.
-$ga4Id = getenv('GA4_ID');
-
-if ($ga4Id === false || $ga4Id === '') {
-    $ga4Id = 'G-8V5W7TFY7N';
-}
-
 $meta = array(
     'pageTitle'    => $pageTitle,
     'pageDesc'     => $pageDesc,
@@ -59,7 +42,7 @@ $meta = array(
 );
 
 // Structured data overrides supplied by the page.
-foreach (array('schema_headline', 'schema_image', 'schema_date', 'schema_author') as $k) {
+foreach (array('schema_headline', 'schema_image', 'schema_date', 'schema_modified', 'schema_author', 'schema_service_type') as $k) {
     if (isset($$k)) {
         $meta[$k] = $$k;
     }
@@ -79,25 +62,31 @@ if (!isset($meta['schema_image'])) {
     );
     $meta['schema_image'] = isset($seoImages[$pageKey]) ? $seoImages[$pageKey] : OG_IMAGE;
 }
+
+// Article metadata is derived after page overrides have been merged.
+$articleOg = array();
+if ($pageKey === 'blog-detail') {
+    $articleOg['article:published_time'] = isset($meta['schema_date']) ? $meta['schema_date'] . 'T00:00:00+00:00' : '';
+    $articleOg['article:modified_time'] = isset($meta['schema_modified']) ? $meta['schema_modified'] . 'T00:00:00+00:00' : '';
+    $articleOg['article:author'] = isset($meta['schema_author']) ? $meta['schema_author'] : SITE_NAME;
+    $articleOg['article:publisher'] = SITE_URL;
+    $articleOg['article:section'] = isset($post['category']) ? $post['category'] : '';
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo SITE_LANG; ?>">
 
 <head>
-<meta charset="utf-8">
-
-<!-- Google Analytics (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo htmlspecialchars($ga4Id, ENT_QUOTES, 'UTF-8'); ?>"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GLLBGCG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', '<?php echo htmlspecialchars($ga4Id, ENT_QUOTES, 'UTF-8'); ?>');
 </script>
-<!-- End Google Analytics (GA4) -->
+<meta charset="utf-8">
 
 <!-- Google Search Console Verification -->
-<meta name="google-site-verification" content="L2Ye5enWqkF_Tr6CNRHkQOXp9fYI7Anxj1hyfql4p38" />
+<meta name="google-site-verification" content="9kiyhkqbNBFMsMyBr_6opZwrHzOnKAYSjE8qGqgMAEI" />
 
 <title><?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?></title>
 
@@ -105,7 +94,7 @@ if (!isset($meta['schema_image'])) {
 <meta name="keywords" content="<?php echo htmlspecialchars($pageKeywords, ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="author" content="<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="robots" content="<?php echo htmlspecialchars($robotsMeta, ENT_QUOTES, 'UTF-8'); ?>">
-<meta name="theme-color" content="#EB2027">
+<meta name="theme-color" content="#1A2A43">
 
 <link rel="canonical" href="<?php echo htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8'); ?>">
 
@@ -127,7 +116,6 @@ if (!isset($meta['schema_image'])) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="twitter:description" content="<?php echo htmlspecialchars($pageDesc, ENT_QUOTES, 'UTF-8'); ?>">
-<meta name="twitter:creator" content="@<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="twitter:image" content="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($meta['schema_image'], ENT_QUOTES, 'UTF-8'); ?>">
 
 <!-- Structured data -->
@@ -136,20 +124,20 @@ if (!isset($meta['schema_image'])) {
 <!-- Load the stylesheets directly to avoid the theme's serial @import chain. -->
 <link href="<?php echo SITE_URL; ?>/assets/css/bootstrap.css" rel="stylesheet">
 <link href="<?php echo SITE_URL; ?>/assets/css/global.css" rel="stylesheet">
-<link href="<?php echo SITE_URL; ?>/assets/css/header.css" rel="stylesheet">
-<link href="<?php echo SITE_URL; ?>/assets/css/footer.css" rel="stylesheet">
-<link href="<?php echo SITE_URL; ?>/assets/css/font-awesome.css" rel="stylesheet">
-<link href="<?php echo SITE_URL; ?>/assets/css/flaticon_palace-icons.css" rel="stylesheet">
-<link href="<?php echo SITE_URL; ?>/assets/css/style.css?v=20261119-finco-style-7" rel="stylesheet">
+<!-- Keep footer and icon stylesheets from blocking the first render. -->
+<link href="<?php echo SITE_URL; ?>/assets/css/footer.css" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="<?php echo SITE_URL; ?>/assets/css/footer.css" rel="stylesheet"></noscript>
+<link href="<?php echo SITE_URL; ?>/assets/css/font-awesome.css" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="<?php echo SITE_URL; ?>/assets/css/font-awesome.css" rel="stylesheet"></noscript>
+<link href="<?php echo SITE_URL; ?>/assets/css/flaticon_palace-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="<?php echo SITE_URL; ?>/assets/css/flaticon_palace-icons.css" rel="stylesheet"></noscript>
+<link href="<?php echo SITE_URL; ?>/assets/css/style.css?v=20261202-about-services-hero-8" rel="stylesheet">
 <link href="<?php echo SITE_URL; ?>/assets/css/responsive.css" rel="stylesheet">
 
 <!-- Favicons -->
-<link rel="icon" href="<?php echo SITE_URL; ?>/assets/images/<?php echo FAVICON; ?>?v=green-1" type="image/svg+xml">
+<link rel="icon" href="<?php echo SITE_URL; ?>/assets/images/<?php echo FAVICON; ?>?v=webgrowth-1" type="image/svg+xml">
 
 <!-- Responsive -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-
-<body<?php echo $bodyClass !== '' ? ' class="' . htmlspecialchars($bodyClass, ENT_QUOTES, 'UTF-8') . '"' : ''; ?>>
-
-<div class="page-wrapper">
+<body<?php echo $bodyClass !== '' ? ' class="' . htmlspecialchars($bodyClass, ENT_QUOTES, 'UTF-8') . '"' : ''; ?>><div class="page-wrapper">

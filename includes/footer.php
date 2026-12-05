@@ -1,5 +1,5 @@
-<?php
-/** Shared HassanEngine footer. */
+﻿<?php
+/** Shared Webgrowth footer. */
 require_once __DIR__ . '/newsletter.php';
 ?>
 <footer class="main-footer hassan-footer">
@@ -7,11 +7,11 @@ require_once __DIR__ . '/newsletter.php';
 		<div class="auto-container">
 			<div class="hassan-footer_grid">
 				<div class="hassan-footer_brand">
-					<a class="footer-logo" href="index.php" aria-label="HassanEngine home">
-						<img src="<?php echo SITE_URL; ?>/assets/images/<?php echo LOGO_FOOTER; ?>?v=green-1" alt="<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
+					<a class="footer-logo" href="<?php echo SITE_URL; ?>/index.php" aria-label="Webgrowth home">
+						<img src="<?php echo SITE_URL; ?>/assets/images/<?php echo rawurlencode(LOGO_FOOTER); ?>?v=webgrowth-footer-1" width="240" height="60" alt="<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 					</a>
 					<p class="footer-text"><?php echo htmlspecialchars(content_section('footer.about', $footer_about), ENT_QUOTES, 'UTF-8'); ?></p>
-					<a class="hassan-footer_email" href="mailto:<?php echo htmlspecialchars(CONTACT_EMAIL, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Email HassanEngine">
+					<a class="hassan-footer_email" href="mailto:<?php echo htmlspecialchars(CONTACT_EMAIL, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Email Webgrowth">
 						<img src="<?php echo SITE_URL; ?>/assets/images/icons/email.svg" width="22" height="22" alt="">
 						<?php echo htmlspecialchars(CONTACT_EMAIL, ENT_QUOTES, 'UTF-8'); ?>
 					</a>
@@ -57,8 +57,12 @@ require_once __DIR__ . '/newsletter.php';
 	<div class="footer-bottom hassan-footer_bottom">
 		<div class="auto-container">
 			<div class="hassan-footer_copyright">
-				<span>© <?php echo (int) $footer_start_year; ?>-<?php echo date('Y'); ?> <?php echo htmlspecialchars($copyright_name, ENT_QUOTES, 'UTF-8'); ?></span>
-					<span>Web development &amp; SEO, made practical.</span>
+				<span>&copy; <?php echo (int) $footer_start_year; ?>-<?php echo date('Y'); ?> <?php echo htmlspecialchars($copyright_name, ENT_QUOTES, 'UTF-8'); ?></span>
+				<nav class="hassan-footer_legal" aria-label="Legal">
+					<?php foreach ($footer_bottom_links as $label => $href): ?>
+					<a href="<?php echo htmlspecialchars($href, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></a>
+					<?php endforeach; ?>
+				</nav>
 			</div>
 		</div>
 	</div>

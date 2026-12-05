@@ -80,6 +80,13 @@
 	margin-bottom: 30px;
 }
 
+.footer-logo img{
+	display: block;
+	width: 220px;
+	max-width: 100%;
+	height: auto;
+}
+
 .footer-text{
 	position:relative;
 	opacity:0.70;
@@ -215,7 +222,7 @@
 
 .newsletter-box .form-group button:hover{
 	color: var(--white-color);
-	background-color:var(--main-color);
+	background-color:#1A2A43;
 }
 
 .footer-contact_list{
@@ -424,7 +431,7 @@
 
 .newsletter-box_two .form-group button:hover{
 	color: var(--white-color);
-	background-color:var(--main-color);
+	background-color:#1A2A43;
 }
 
 

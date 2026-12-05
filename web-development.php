@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/data/content.php';
+
 $pageKey = 'web-development';
 $section = isset($_GET['section']) ? trim((string) $_GET['section']) : '';
 $crumbs = array(array('label' => 'Web Development', 'file' => 'web-development.php'));
@@ -78,20 +81,20 @@ $webDevSections = array(
     ),
 );
 
-require __DIR__ . '/bootstrap.php';
-
 // If a section is requested, render the subpage; otherwise render the hub.
 if ($section !== '' && isset($webDevSections[$section])) {
     $sectionData = $webDevSections[$section];
     $pageTitle = $sectionData['title'];
     $pageDesc = $sectionData['intro'];
-    $canonical = SITE_URL . '/web-development/' . $section;
+    $canonical = web_development_url($section);
 } else {
     $section = '';
-    $pageTitle = 'Web Development';
-    $pageDesc = 'Learn web development with HassanEngine: PHP, WordPress, HTML & CSS, JavaScript, frontend development, responsive design, website security, and performance optimization.';
+    $pageTitle = 'Web Development Guides';
+    $pageDesc = 'Explore web development guides on PHP, WordPress, frontend design, responsive layouts, website security, and performance optimization.';
     $canonical = SITE_URL . '/web-development';
 }
+
+require __DIR__ . '/bootstrap.php';
 ?>
 <style>
   .he-page-theme h1,
@@ -104,7 +107,11 @@ if ($section !== '' && isset($webDevSections[$section])) {
     font-weight: 600 !important;
   }
 
-  .he-page-theme h2 .he-h2-accent,
+  .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+  }
+
   .he-page-theme .he-green-link {
     color: #0B3828 !important;
     font-weight: 600 !important;
@@ -130,8 +137,8 @@ if ($section !== '' && isset($webDevSections[$section])) {
   }
 
   .he-page-theme .he-pill-button:hover {
-    background-color: #0B3828 !important;
-    border-color: #0B3828 !important;
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
     color: #ffffff !important;
   }
 
@@ -240,6 +247,8 @@ if ($section !== '' && isset($webDevSections[$section])) {
   }
 </style>
 
+<?php include __DIR__ . '/components/page-title.php'; ?>
+
 <main class="he-page-theme">
 	<?php if ($section === ''): ?>
 	<!-- Hub page -->
@@ -248,7 +257,7 @@ if ($section !== '' && isset($webDevSections[$section])) {
 			<div class="he-catalog-heading">
 				<div>
 					<p class="he-overline">WEB DEVELOPMENT</p>
-					<h2 id="webdev-hub-title">Learn <span class="he-h2-accent">web development</span> with HassanEngine.</h2>
+					<h2 id="webdev-hub-title">Learn <span class="he-h2-accent">web development</span> with Webgrowth.</h2>
 				</div>
 				<p>Practical guides and tutorials across the full web development stack, from server-side PHP to frontend performance.</p>
 			</div>
@@ -257,7 +266,7 @@ if ($section !== '' && isset($webDevSections[$section])) {
 				<article class="he-section-card">
 					<h3><?php echo htmlspecialchars($data['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
 					<p><?php echo htmlspecialchars($data['intro'], ENT_QUOTES, 'UTF-8'); ?></p>
-					<a class="he-green-link" href="web-development.php?section=<?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?>">Read guide <span aria-hidden="true">&#8594;</span></a>
+					<a class="he-green-link" href="<?php echo htmlspecialchars(web_development_url($key), ENT_QUOTES, 'UTF-8'); ?>">Read guide <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<?php endforeach; ?>
 			</div>
@@ -267,8 +276,8 @@ if ($section !== '' && isset($webDevSections[$section])) {
 	<!-- Subpage -->
 	<section class="he-about-intro">
 		<div class="auto-container he-subpage-content">
-			<p class="he-overline"><?php echo htmlspecialchars($sectionData['title'], ENT_QUOTES, 'UTF-8'); ?></p>
-			<h1><?php echo htmlspecialchars($sectionData['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
+			<p class="he-overline">GUIDE OVERVIEW</p>
+			<h2>What this guide <span class="he-h2-accent">covers.</span></h2>
 			<p><?php echo htmlspecialchars($sectionData['intro'], ENT_QUOTES, 'UTF-8'); ?></p>
 
 			<h3>Problems this addresses</h3>
@@ -278,7 +287,7 @@ if ($section !== '' && isset($webDevSections[$section])) {
 			<p><?php echo htmlspecialchars($sectionData['details'], ENT_QUOTES, 'UTF-8'); ?></p>
 
 			<h3>Process</h3>
-			<ul>
+			<ul class="he-process-steps">
 				<?php foreach (explode(' → ', $sectionData['process']) as $step): ?>
 				<li><?php echo htmlspecialchars(trim($step), ENT_QUOTES, 'UTF-8'); ?></li>
 				<?php endforeach; ?>
@@ -309,7 +318,7 @@ if ($section !== '' && isset($webDevSections[$section])) {
 			</div>
 			<?php endif; ?>
 
-			<a class="he-pill-button" href="contact.php">
+			<a class="he-pill-button" href="<?php echo SITE_URL; ?>/contact">
 				<span>Discuss your project</span>
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<line x1="5" y1="12" x2="19" y2="12"></line>
@@ -319,5 +328,6 @@ if ($section !== '' && isset($webDevSections[$section])) {
 		</div>
 	</section>
 	<?php endif; ?>
+	<?php if ($section === ''): include __DIR__ . '/components/page-cta.php'; endif; ?>
 </main>
 <?php require __DIR__ . '/page-footer.php'; ?>

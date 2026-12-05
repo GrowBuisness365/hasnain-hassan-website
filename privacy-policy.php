@@ -14,7 +14,11 @@ require __DIR__ . '/bootstrap.php';
     font-weight: 600 !important;
   }
 
-  .he-page-theme h2 .he-h2-accent,
+  .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+  }
+
   .he-page-theme .he-green-link {
     color: #0B3828 !important;
     font-weight: 600 !important;
@@ -40,8 +44,8 @@ require __DIR__ . '/bootstrap.php';
   }
 
   .he-page-theme .he-pill-button:hover {
-    background-color: #0B3828 !important;
-    border-color: #0B3828 !important;
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
     color: #ffffff !important;
   }
 
@@ -67,7 +71,7 @@ require __DIR__ . '/bootstrap.php';
 
   .he-legal-content h3 {
     font-size: 18px;
-    color: #0B3828 !important;
+    color: #1A2A43 !important;
     margin-top: 20px;
   }
 
@@ -88,12 +92,14 @@ require __DIR__ . '/bootstrap.php';
   }
 </style>
 
+<?php include __DIR__ . '/components/page-title.php'; ?>
+
 <main class="he-page-theme">
 	<section class="he-about-intro">
 		<div class="auto-container he-legal-content">
 			<p class="he-overline">PRIVACY POLICY</p>
-			<h1>Privacy Policy</h1>
-			<p>This privacy policy explains how HassanEngine collects, uses, and protects information when you visit our website or contact us.</p>
+			<h2>How We Handle Information</h2>
+			<p>This privacy policy explains how Webgrowth collects, uses, and protects information when you visit our website or contact us.</p>
 
 			<h2>Information We Collect</h2>
 			<p>We may collect personal information such as your name and email address when you submit our contact form or subscribe to our newsletter. We do not collect personal information through passive means such as cookies unless you explicitly provide it.</p>
@@ -116,7 +122,7 @@ require __DIR__ . '/bootstrap.php';
 			<h2>Changes to This Policy</h2>
 			<p>We may update this privacy policy from time to time. Changes will be posted on this page with an updated date.</p>
 
-			<a class="he-green-link" href="contact.php">Contact us <span aria-hidden="true">&#8594;</span></a>
+			<a class="he-green-link" href="<?php echo SITE_URL; ?>/contact">Contact us <span aria-hidden="true">&#8594;</span></a>
 		</div>
 	</section>
 </main>

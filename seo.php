@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/data/content.php';
+
 $pageKey = 'seo';
 $section = isset($_GET['section']) ? trim((string) $_GET['section']) : '';
 $crumbs = array(array('label' => 'SEO', 'file' => 'seo.php'));
@@ -114,19 +117,19 @@ $seoSections = array(
     ),
 );
 
-require __DIR__ . '/bootstrap.php';
-
 if ($section !== '' && isset($seoSections[$section])) {
     $sectionData = $seoSections[$section];
     $pageTitle = $sectionData['title'];
     $pageDesc = $sectionData['intro'];
-    $canonical = SITE_URL . '/seo/' . $section;
+    $canonical = seo_url($section);
 } else {
     $section = '';
-    $pageTitle = 'SEO Knowledge Hub';
-    $pageDesc = 'Learn search engine optimization with HassanEngine: SEO fundamentals, keyword research, on-page SEO, off-page SEO, technical SEO, local SEO, content SEO, link building, Google Search Console, website audits, SEO tools, and Google indexing.';
+    $pageTitle = 'SEO Guides and Optimization';
+    $pageDesc = 'Explore practical SEO guides on keyword research, technical SEO, on-page optimization, local search, content strategy, and indexing.';
     $canonical = SITE_URL . '/seo';
 }
+
+require __DIR__ . '/bootstrap.php';
 ?>
 <style>
   .he-page-theme h1,
@@ -139,7 +142,11 @@ if ($section !== '' && isset($seoSections[$section])) {
     font-weight: 600 !important;
   }
 
-  .he-page-theme h2 .he-h2-accent,
+  .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+  }
+
   .he-page-theme .he-green-link {
     color: #0B3828 !important;
     font-weight: 600 !important;
@@ -165,8 +172,8 @@ if ($section !== '' && isset($seoSections[$section])) {
   }
 
   .he-page-theme .he-pill-button:hover {
-    background-color: #0B3828 !important;
-    border-color: #0B3828 !important;
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
     color: #ffffff !important;
   }
 
@@ -275,6 +282,8 @@ if ($section !== '' && isset($seoSections[$section])) {
   }
 </style>
 
+<?php include __DIR__ . '/components/page-title.php'; ?>
+
 <main class="he-page-theme">
 	<?php if ($section === ''): ?>
 	<!-- Hub page -->
@@ -292,7 +301,7 @@ if ($section !== '' && isset($seoSections[$section])) {
 				<article class="he-section-card">
 					<h3><?php echo htmlspecialchars($data['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
 					<p><?php echo htmlspecialchars($data['intro'], ENT_QUOTES, 'UTF-8'); ?></p>
-					<a class="he-green-link" href="seo.php?section=<?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?>">Read guide <span aria-hidden="true">&#8594;</span></a>
+					<a class="he-green-link" href="<?php echo htmlspecialchars(seo_url($key), ENT_QUOTES, 'UTF-8'); ?>">Read guide <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<?php endforeach; ?>
 			</div>
@@ -302,8 +311,8 @@ if ($section !== '' && isset($seoSections[$section])) {
 	<!-- Subpage -->
 	<section class="he-about-intro">
 		<div class="auto-container he-subpage-content">
-			<p class="he-overline"><?php echo htmlspecialchars($sectionData['title'], ENT_QUOTES, 'UTF-8'); ?></p>
-			<h1><?php echo htmlspecialchars($sectionData['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
+			<p class="he-overline">SEO GUIDE OVERVIEW</p>
+			<h2>What this guide <span class="he-h2-accent">covers.</span></h2>
 			<p><?php echo htmlspecialchars($sectionData['intro'], ENT_QUOTES, 'UTF-8'); ?></p>
 
 			<h3>Problems this addresses</h3>
@@ -313,7 +322,7 @@ if ($section !== '' && isset($seoSections[$section])) {
 			<p><?php echo htmlspecialchars($sectionData['details'], ENT_QUOTES, 'UTF-8'); ?></p>
 
 			<h3>Process</h3>
-			<ul>
+			<ul class="he-process-steps">
 				<?php foreach (explode(' → ', $sectionData['process']) as $step): ?>
 				<li><?php echo htmlspecialchars(trim($step), ENT_QUOTES, 'UTF-8'); ?></li>
 				<?php endforeach; ?>
@@ -344,7 +353,7 @@ if ($section !== '' && isset($seoSections[$section])) {
 			</div>
 			<?php endif; ?>
 
-			<a class="he-pill-button" href="contact.php">
+			<a class="he-pill-button" href="<?php echo SITE_URL; ?>/contact">
 				<span>Discuss your SEO needs</span>
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<line x1="5" y1="12" x2="19" y2="12"></line>
@@ -354,5 +363,6 @@ if ($section !== '' && isset($seoSections[$section])) {
 		</div>
 	</section>
 	<?php endif; ?>
+	<?php if ($section === ''): include __DIR__ . '/components/page-cta.php'; endif; ?>
 </main>
 <?php require __DIR__ . '/page-footer.php'; ?>

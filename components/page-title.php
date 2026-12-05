@@ -3,43 +3,61 @@
 $crumbs = isset($crumbs) && is_array($crumbs) ? $crumbs : array();
 $lastCrumb = count($crumbs) - 1;
 $heroLabels = array(
-    'about' => 'About HassanEngine', 'blog' => 'Development insights',
+    'about' => 'About Webgrowth', 'blog' => 'Web development and SEO articles',
     'blog-classic' => 'Development insights', 'blog-sidebar' => 'Development insights',
-    'blog-detail' => 'Engineering notes', 'contact' => 'Project enquiries',
-    'disclaimer' => 'HassanEngine disclaimer', 'faq' => 'Common questions',
-    'privacy-policy' => 'Privacy policy', 'property' => 'Project notes',
-    'property-detail' => 'Project notes', 'resources' => 'Resource library',
-    'seo' => 'SEO knowledge hub', 'service-detail' => 'Topic guide',
-    'services' => 'Web development and SEO', 'sitemap' => 'Site map',
-    'team' => 'Contributors', 'team-detail' => 'Author profile',
+    'blog-detail' => 'Article', 'contact' => 'Website and SEO enquiries',
+    'disclaimer' => 'Webgrowth disclaimer', 'faq' => 'Common questions',
+    'privacy-policy' => 'Privacy policy', 'property' => 'Selected projects',
+    'property-detail' => 'Project details', 'resources' => 'Resource library',
+    'seo' => 'SEO knowledge hub', 'service-detail' => 'Our services',
+    'services' => 'Website development services', 'sitemap' => 'Site map',
+    'team' => 'Our team', 'team-detail' => 'Team member profile',
     'terms-and-conditions' => 'Terms and conditions', 'web-development' => 'Web development hub',
-    'not-found' => 'HassanEngine journal',
+    'not-found' => 'Webgrowth',
+);
+$heroTitles = array(
+    'about' => 'Websites built for lasting growth',
+    'services' => 'Professional Website Development Services',
+    'web-development' => 'Web development guides',
+    'seo' => 'Search engine optimization',
+    'resources' => 'Practical resources',
+    'disclaimer' => 'Disclaimer',
+    'privacy-policy' => 'Privacy policy',
+    'sitemap' => 'Explore the site',
+    'terms-and-conditions' => 'Terms and conditions',
 );
 $heroImages = array(
-    'about' => 'story-3.optimized.jpg',
-    'blog' => 'story-2.optimized.jpg',
-    'blog-classic' => 'story-2.optimized.jpg',
-    'blog-sidebar' => 'story-2.optimized.jpg',
-    'blog-detail' => 'story-2.optimized.jpg',
-    'contact' => 'contact.optimized.jpg',
-    'disclaimer' => 'story-2.optimized.jpg',
+    'about' => 'contact.optimized.webp',
+    'blog' => 'story-2.optimized.webp',
+    'blog-classic' => 'story-2.optimized.webp',
+    'blog-sidebar' => 'story-2.optimized.webp',
+    'blog-detail' => 'story-2.optimized.webp',
+    'contact' => 'contact.optimized.webp',
+    'disclaimer' => 'story-2.optimized.webp',
     'faq' => 'faq.optimized.jpg',
-    'privacy-policy' => 'story-2.optimized.jpg',
-    'property' => 'story-2.optimized.jpg',
-    'property-detail' => 'story-2.optimized.jpg',
+    'privacy-policy' => 'story-2.optimized.webp',
+    'property' => 'story-2.optimized.webp',
+    'property-detail' => 'story-2.optimized.webp',
     'resources' => 'news-1.optimized.jpg',
     'seo' => 'database.svg',
     'service-detail' => 'code.svg',
-    'services' => 'services.optimized.jpg',
-    'sitemap' => 'story-2.optimized.jpg',
-    'team' => 'story-2.optimized.jpg',
-    'team-detail' => 'story-2.optimized.jpg',
-    'terms-and-conditions' => 'story-2.optimized.jpg',
+    'services' => 'contact.optimized.webp',
+    'sitemap' => 'story-2.optimized.webp',
+    'team' => 'story-2.optimized.webp',
+    'team-detail' => 'story-2.optimized.webp',
+    'terms-and-conditions' => 'story-2.optimized.webp',
     'web-development' => 'code.svg',
-    'not-found' => 'story-2.optimized.jpg',
+    'not-found' => 'story-2.optimized.webp',
 );
-$heroImage = isset($heroImages[$pageKey]) ? $heroImages[$pageKey] : 'story-2.optimized.jpg';
-$heroLabel = isset($heroLabels[$pageKey]) ? $heroLabels[$pageKey] : 'HassanEngine journal';
+$heroImage = isset($heroImages[$pageKey]) ? $heroImages[$pageKey] : 'story-2.optimized.webp';
+$heroLabel = isset($heroLabels[$pageKey]) ? $heroLabels[$pageKey] : 'Webgrowth';
+$heroTitle = isset($heroTitles[$pageKey]) ? $heroTitles[$pageKey] : $pageTitle;
+if (in_array($pageKey, array('web-development', 'seo', 'resources'), true) && isset($section) && $section !== '') {
+    $heroTitle = $pageTitle;
+}
+if ($pageKey === 'blog-detail' && isset($post['title'])) {
+    $heroTitle = $post['title'];
+}
 $heroDescription = isset($pageDesc) && is_string($pageDesc) ? $pageDesc : '';
 if ($pageKey === 'blog-detail' && isset($post['excerpt'])) {
     $heroDescription = $post['excerpt'];
@@ -53,21 +71,27 @@ if (function_exists('content_section')) {
 $heroImageUrl = SITE_URL . '/assets/images/resource/' . $heroImage;
 $heroBgStyle = in_array(pathinfo($heroImage, PATHINFO_EXTENSION), array('svg')) ? 'contain' : 'cover';
 ?>
-<section class="page-title hassan-page-hero" aria-labelledby="page-hero-title" style="background-image: url('<?php echo htmlspecialchars($heroImageUrl, ENT_QUOTES, 'UTF-8'); ?>'); background-size: <?php echo $heroBgStyle; ?>; background-position: center; background-repeat: no-repeat;">
+<section class="page-title hassan-page-hero<?php echo in_array($pageKey, array('about', 'services'), true) ? ' hassan-page-hero_featured' : ''; ?>" aria-labelledby="page-hero-title" style="background-image: url('<?php echo htmlspecialchars($heroImageUrl, ENT_QUOTES, 'UTF-8'); ?>'); background-size: <?php echo $heroBgStyle; ?>; background-position: center; background-repeat: no-repeat;">
 	<div class="auto-container hassan-page-hero_inner">
 		<div class="hassan-page-hero_copy">
 			<p class="hassan-hero_eyebrow"><span></span><?php echo htmlspecialchars($heroLabel, ENT_QUOTES, 'UTF-8'); ?></p>
-			<h1 id="page-hero-title"><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></h1>
+			<h1 id="page-hero-title"><?php echo htmlspecialchars($heroTitle, ENT_QUOTES, 'UTF-8'); ?></h1>
 			<?php if ($heroDescription !== ''): ?><p class="hassan-page-hero_summary"><?php echo htmlspecialchars($heroDescription, ENT_QUOTES, 'UTF-8'); ?></p><?php endif; ?>
+			<?php if ($pageKey === 'about'): ?>
+			<a class="he-service-hero-cta" href="/contact#contact-form">Talk about your goals <span aria-hidden="true">&#8594;</span></a>
+			<?php endif; ?>
+			<?php if ($pageKey === 'services'): ?>
+			<a class="he-service-hero-cta" href="/contact#contact-form">Get a Free Quote <span aria-hidden="true">&#8594;</span></a>
+			<?php endif; ?>
 			<nav aria-label="Breadcrumb">
 				<ol class="bread-crumb clearfix">
-					<li><a href="index.php">Home</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/index.php">Home</a></li>
 					<?php foreach ($crumbs as $i => $crumb): ?>
 					<li>
 						<?php if ($i === $lastCrumb || empty($crumb['file'])): ?>
 							<span aria-current="page"><?php echo htmlspecialchars($crumb['label'], ENT_QUOTES, 'UTF-8'); ?></span>
 						<?php else: ?>
-							<a href="<?php echo htmlspecialchars($crumb['file'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($crumb['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+							<a href="<?php echo htmlspecialchars(SITE_URL . '/' . ltrim($crumb['file'], '/'), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($crumb['label'], ENT_QUOTES, 'UTF-8'); ?></a>
 						<?php endif; ?>
 					</li>
 					<?php endforeach; ?>

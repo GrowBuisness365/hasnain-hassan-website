@@ -8,9 +8,10 @@
  *
  * Nested paths are supported:
  *   /web-development          -> web-development.php
- *   /web-development/php      -> web-development.php?section=php
- *   /seo/technical-seo        -> seo.php?section=technical-seo
- *   /services/website-development -> service-detail.php?slug=website-development
+ *   /web-development/web-development-php -> web-development.php?section=php
+ *   /seo/seo-technical-seo    -> seo.php?section=technical-seo
+ *   /services/service-website-development -> service-detail.php?slug=website-development
+ *   /resources/resource-seo-checklists -> resources.php?type=seo-checklists
  *   /resources                -> resources.php
  */
 
@@ -24,6 +25,12 @@ $path = rawurldecode(trim((string) $path, '/'));
 
 if ($path === '') {
     $path = 'index.php';
+}
+
+if ($path === 'googlee12ddec2cfc133fb.html') {
+    header('Content-Type: text/plain; charset=UTF-8');
+    readfile($root . '/' . $path);
+    exit;
 }
 
 // The crawler files share a PHP endpoint so Vercel returns the right content
@@ -51,17 +58,29 @@ $targetFile = null;
 $queryParams = array();
 
 if ($firstSegment === 'services' && !empty($rest[0])) {
-    // /services/<slug> -> service-detail.php?slug=<slug>
+    // /services/service-<slug> -> service-detail.php?slug=<slug>
     $targetFile = 'service-detail.php';
-    $queryParams['slug'] = $rest[0];
+    $queryParams['slug'] = (strpos($rest[0], 'service-') === 0)
+        ? substr($rest[0], strlen('service-'))
+        : $rest[0];
 } elseif ($firstSegment === 'web-development' && !empty($rest[0])) {
-    // /web-development/<topic> -> web-development.php?section=<topic>
+    // /web-development/web-development-<topic> -> web-development.php?section=<topic>
     $targetFile = 'web-development.php';
-    $queryParams['section'] = $rest[0];
+    $queryParams['section'] = (strpos($rest[0], 'web-development-') === 0)
+        ? substr($rest[0], strlen('web-development-'))
+        : $rest[0];
 } elseif ($firstSegment === 'seo' && !empty($rest[0])) {
-    // /seo/<topic> -> seo.php?section=<topic>
+    // /seo/seo-<topic> -> seo.php?section=<topic>
     $targetFile = 'seo.php';
-    $queryParams['section'] = $rest[0];
+    $queryParams['section'] = (strpos($rest[0], 'seo-') === 0)
+        ? substr($rest[0], strlen('seo-'))
+        : $rest[0];
+} elseif ($firstSegment === 'resources' && !empty($rest[0])) {
+    // /resources/resource-<type> -> resources.php?type=<type>
+    $targetFile = 'resources.php';
+    $queryParams['type'] = (strpos($rest[0], 'resource-') === 0)
+        ? substr($rest[0], strlen('resource-'))
+        : $rest[0];
 } elseif (preg_match('/^[a-zA-Z0-9_-]+(\.php)?$/', $firstSegment)) {
     // Single segment: /about -> about.php, /contact.php -> contact.php
     $targetFile = (substr($firstSegment, -4) === '.php') ? $firstSegment : $firstSegment . '.php';

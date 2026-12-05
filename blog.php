@@ -1,9 +1,21 @@
 <?php
 $pageKey = 'blog';
+
+// Load shared configuration and blog content before using $posts.
+require __DIR__ . '/bootstrap.php';
+
 $requestedTopic = isset($_GET['topic']) ? trim((string) $_GET['topic']) : '';
 $searchQuery = isset($_GET['q']) ? trim((string) $_GET['q']) : '';
-$validTopics = array('Architecture', 'Databases', 'Frontend', 'DevOps', 'Security', 'Testing', 'Career', 'Programming', 'WordPress', 'SEO', 'Web Development', 'HTML & CSS', 'JavaScript', 'Website Design', 'Website Security', 'Website Performance', 'Digital Marketing');
+
+$validTopics = array(
+    'Architecture', 'Databases', 'Frontend', 'DevOps', 'Security',
+    'Testing', 'Career', 'Programming', 'WordPress', 'SEO',
+    'Web Development', 'HTML & CSS', 'JavaScript', 'Website Design',
+    'Website Security', 'Website Performance', 'Digital Marketing'
+);
+
 $topic = '';
+
 foreach ($validTopics as $candidateTopic) {
     if ($requestedTopic !== '' && strcasecmp($requestedTopic, $candidateTopic) === 0) {
         $topic = $candidateTopic;
@@ -11,51 +23,68 @@ foreach ($validTopics as $candidateTopic) {
     }
 }
 
+// Get blog posts safely.
+$posts = isset($posts) && is_array($posts) ? $posts : array();
+
 // Filter posts by topic and/or search.
 $filteredPosts = $posts;
+
 if ($topic !== '') {
     $filteredPosts = array_values(array_filter($filteredPosts, function ($post) use ($topic) {
-        return strcasecmp($post['category'], $topic) === 0;
+        return isset($post['category']) && strcasecmp($post['category'], $topic) === 0;
     }));
 }
+
 if ($searchQuery !== '') {
     $filteredPosts = array_values(array_filter($filteredPosts, function ($post) use ($searchQuery) {
-        $haystack = $post['title'] . ' ' . $post['excerpt'] . ' ' . implode(' ', $post['tags']);
+        $haystack = (isset($post['title']) ? $post['title'] : '') . ' '
+            . (isset($post['excerpt']) ? $post['excerpt'] : '') . ' '
+            . (isset($post['tags']) && is_array($post['tags']) ? implode(' ', $post['tags']) : '');
+
         return stripos($haystack, $searchQuery) !== false;
     }));
 }
 
 // Pagination.
 $postsPerPage = 6;
-$totalPages = max(1, ceil(count($filteredPosts) / $postsPerPage));
+$totalPages = max(1, (int) ceil(count($filteredPosts) / $postsPerPage));
+
 $currentPage = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
+
 if ($currentPage > $totalPages) {
     $currentPage = $totalPages;
 }
+
 $offset = ($currentPage - 1) * $postsPerPage;
 $pagePosts = array_slice($filteredPosts, $offset, $postsPerPage);
 
 if ($topic !== '') {
     $pageTitle = $topic . ' Articles';
-    $pageDesc = 'Browse ' . $topic . ' articles on HassanEngine, with practical software engineering notes and implementation trade-offs.';
+    $pageDesc = 'Browse ' . $topic . ' articles from Webgrowth, with practical guidance, examples, and implementation details.';
     $canonical = SITE_URL . '/blog?topic=' . rawurlencode($topic);
-    $crumbs = array(array('label' => 'Blog', 'file' => 'blog.php'), array('label' => $topic));
+    $crumbs = array(
+        array('label' => 'Blog', 'file' => 'blog.php'),
+        array('label' => $topic)
+    );
 } elseif ($searchQuery !== '') {
     $pageTitle = 'Search Results';
-    $pageDesc = 'Search results for "' . htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8') . '" on HassanEngine.';
+    $pageDesc = 'Search results for "' . $searchQuery . '" on Webgrowth.';
     $canonical = SITE_URL . '/blog?q=' . rawurlencode($searchQuery);
-    $crumbs = array(array('label' => 'Blog', 'file' => 'blog.php'), array('label' => 'Search'));
+    $crumbs = array(
+        array('label' => 'Blog', 'file' => 'blog.php'),
+        array('label' => 'Search')
+    );
 } else {
-    $pageTitle = 'Software Engineering Articles and Tutorials';
-    $pageDesc = 'Read practical articles on software development, architecture, databases, testing, security, and developer workflows.';
+    $pageTitle = 'Web Development and SEO Articles';
+    $pageDesc = 'Explore practical articles on web development, WordPress, PHP, website performance, and SEO for business owners and developers.';
     $canonical = SITE_URL . '/blog';
     $crumbs = array(array('label' => 'Articles'));
 }
-require __DIR__ . '/bootstrap.php';
-$archiveLead = !empty($pagePosts) ? $pagePosts[0] : null;
-$archiveRemainder = array_slice($pagePosts, 1);
+
 ?>
+
 <?php include __DIR__ . '/components/page-title.php'; ?>
+
 <style>
   .page-title h1,
   .page-title h2,
@@ -70,8 +99,7 @@ $archiveRemainder = array_slice($pagePosts, 1);
   .he-blog-page h3,
   .he-blog-page h4,
   .he-blog-page h5,
-  .he-blog-page h6,
-  .he-blog-page p {
+  .he-blog-page h6 {
     font-family: inherit !important;
     font-weight: 600 !important;
   }
@@ -84,8 +112,7 @@ $archiveRemainder = array_slice($pagePosts, 1);
   }
 
   .page-title p:not(.he-overline),
-  .he-page-title p:not(.he-overline),
-  .he-blog-page p:not(.he-overline) {
+  .he-page-title p:not(.he-overline) {
     font-size: 17px !important;
     line-height: 1.75 !important;
   }
@@ -133,8 +160,8 @@ $archiveRemainder = array_slice($pagePosts, 1);
   }
 
   .he-blog-search button:hover {
-    background: #0B3828;
-    border-color: #0B3828;
+    background: #1A2A43;
+    border-color: #1A2A43;
   }
 
   /* Pagination */
@@ -168,28 +195,118 @@ $archiveRemainder = array_slice($pagePosts, 1);
   }
 </style>
 
-<!-- Search -->
-<?php if ($topic === ''): ?>
-<form class="he-blog-search" action="blog.php" method="get" aria-label="Search articles">
-    <input type="search" name="q" value="<?php echo htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8'); ?>" placeholder="Search articles...">
-    <button type="submit">Search</button>
-</form>
-<?php endif; ?>
+<main class="he-page-theme he-blog-page">
+<section class="he-journal-preview he-blog-archive" aria-labelledby="blog-archive-title">
+<div class="auto-container">
 
-<main class="he-blog-page"><section class="he-blog-archive"><div class="auto-container">
-	<nav class="he-blog-topics" aria-label="Filter articles by topic"><a class="<?php echo $topic === '' ? 'is-active' : ''; ?>" href="blog.php">All writing</a><?php foreach ($validTopics as $blogTopic): ?><a class="<?php echo strcasecmp($topic, $blogTopic) === 0 ? 'is-active' : ''; ?>" href="blog.php?topic=<?php echo rawurlencode($blogTopic); ?>"><?php echo htmlspecialchars($blogTopic, ENT_QUOTES, 'UTF-8'); ?></a><?php endforeach; ?></nav>
-	<header class="he-blog-heading"><p class="he-overline"><?php echo $topic !== '' ? htmlspecialchars($topic, ENT_QUOTES, 'UTF-8') . ' NOTES' : ($searchQuery !== '' ? 'SEARCH RESULTS' : 'IDEAS FOR BETTER SOFTWARE'); ?></p><h2><?php echo $topic !== '' ? 'Writing on ' . htmlspecialchars($topic, ENT_QUOTES, 'UTF-8') : ($searchQuery !== '' ? 'Results for "' . htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8') . '"' : 'Practical ideas for building on the web.'); ?></h2><p>Explore clear explanations of software decisions, implementation details, and the trade-offs behind a system.</p></header>
-	<?php if (empty($pagePosts)): ?><p class="he-blog-empty">There are no articles matching your criteria. <a href="blog.php">Browse all writing</a>.</p><?php else: ?>
-	<article class="he-blog-lead"><div><p class="he-blog-meta"><?php echo htmlspecialchars($archiveLead['category'], ENT_QUOTES, 'UTF-8'); ?> <span aria-hidden="true">·</span> <?php echo htmlspecialchars($archiveLead['read'], ENT_QUOTES, 'UTF-8'); ?></p><h3><a href="<?php echo htmlspecialchars(post_url($archiveLead), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($archiveLead['title'], ENT_QUOTES, 'UTF-8'); ?></a></h3><p><?php echo htmlspecialchars($archiveLead['excerpt'], ENT_QUOTES, 'UTF-8'); ?></p><a class="he-pill-button" href="<?php echo htmlspecialchars(post_url($archiveLead), ENT_QUOTES, 'UTF-8'); ?>">Read the article <span aria-hidden="true">&#8594;</span></a></div><span class="he-blog-lead_mark" aria-hidden="true">H.</span></article>
-	<?php if (!empty($archiveRemainder)): ?><div class="he-blog-list" aria-label="More articles"><?php foreach ($archiveRemainder as $index => $post): ?><article><span class="he-blog-list_num"><?php echo str_pad((string) ($index + 2), 2, '0', STR_PAD_LEFT); ?></span><div><p class="he-blog-meta"><?php echo htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8'); ?> <span aria-hidden="true">·</span> <?php echo htmlspecialchars($post['read'], ENT_QUOTES, 'UTF-8'); ?></p><h3><a href="<?php echo htmlspecialchars(post_url($post), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?></a></h3><p><?php echo htmlspecialchars($post['excerpt'], ENT_QUOTES, 'UTF-8'); ?></p></div><a class="he-blog-arrow" href="<?php echo htmlspecialchars(post_url($post), ENT_QUOTES, 'UTF-8'); ?>" aria-label="Read <?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?>">&#8599;</a></article><?php endforeach; ?></div><?php endif; ?>
-	<?php endif; ?>
-	<?php if ($totalPages > 1): ?>
-	<nav class="he-blog-pagination" aria-label="Pagination">
-		<?php if ($currentPage > 1): ?><a href="blog.php<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?>&page=<?php echo $currentPage - 1; ?>">Previous</a><?php endif; ?>
-		<?php for ($p = 1; $p <= $totalPages; $p++): if ($p === $currentPage): ?><span class="current"><?php echo $p; ?></span><?php else: ?><a href="blog.php<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?>&page=<?php echo $p; ?>"><?php echo $p; ?></a><?php endif; endfor; ?>
-		<?php if ($currentPage < $totalPages): ?><a href="blog.php<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?>&page=<?php echo $currentPage + 1; ?>">Next</a><?php endif; ?>
-	</nav>
-	<?php endif; ?>
-</div></section></main>
+    <div class="he-catalog-heading">
+        <div>
+            <p class="he-overline">
+                <?php echo $topic !== ''
+                    ? htmlspecialchars($topic, ENT_QUOTES, 'UTF-8') . ' NOTES'
+                    : ($searchQuery !== '' ? 'SEARCH RESULTS' : 'FROM THE JOURNAL'); ?>
+            </p>
+            <h2 id="blog-archive-title">
+                <?php echo $topic !== ''
+                    ? 'Writing on ' . htmlspecialchars($topic, ENT_QUOTES, 'UTF-8')
+                    : ($searchQuery !== ''
+                        ? 'Results for "' . htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8') . '"'
+                        : 'Practical ideas for building on the web.'); ?>
+            </h2>
+        </div>
+        <p>Explore practical articles about building websites, working with modern web technologies, and improving search visibility.</p>
+    </div>
+
+    <?php if ($topic === ''): ?>
+    <form class="he-blog-search" action="blog.php" method="get" aria-label="Search articles">
+        <input
+            type="search"
+            name="q"
+            value="<?php echo htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8'); ?>"
+            placeholder="Search articles..."
+        >
+        <button type="submit">Search</button>
+    </form>
+    <?php endif; ?>
+
+    <nav class="he-blog-topics" aria-label="Filter articles by topic">
+        <a class="<?php echo $topic === '' ? 'is-active' : ''; ?>" href="blog.php">All writing</a>
+
+        <?php foreach ($validTopics as $blogTopic): ?>
+            <a
+                class="<?php echo strcasecmp($topic, $blogTopic) === 0 ? 'is-active' : ''; ?>"
+                href="blog.php?topic=<?php echo rawurlencode($blogTopic); ?>"
+            ><?php echo htmlspecialchars($blogTopic, ENT_QUOTES, 'UTF-8'); ?></a>
+        <?php endforeach; ?>
+    </nav>
+
+    <?php if (empty($pagePosts)): ?>
+        <p class="he-blog-empty">
+            There are no articles matching your criteria.
+            <a href="blog.php">Browse all writing</a>.
+        </p>
+    <?php else: ?>
+        <div class="he-journal-grid">
+            <?php foreach ($pagePosts as $post): ?>
+            <article>
+                <a class="he-journal-image" href="<?php echo htmlspecialchars(post_url($post), ENT_QUOTES, 'UTF-8'); ?>">
+                    <img
+                        src="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($post['image'], ENT_QUOTES, 'UTF-8'); ?>"
+                        width="480"
+                        height="360"
+                        alt="<?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?>"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <span><?php echo htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8'); ?></span>
+                </a>
+                <div class="he-journal-content">
+                    <p class="he-journal-meta">
+                        <?php echo htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8'); ?>
+                        <span aria-hidden="true">&middot;</span>
+                        <?php echo htmlspecialchars($post['read'], ENT_QUOTES, 'UTF-8'); ?>
+                    </p>
+                    <h3>
+                        <a href="<?php echo htmlspecialchars(post_url($post), ENT_QUOTES, 'UTF-8'); ?>">
+                            <?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?>
+                        </a>
+                    </h3>
+                    <p><?php echo htmlspecialchars($post['excerpt'], ENT_QUOTES, 'UTF-8'); ?></p>
+                    <a class="he-green-link" href="<?php echo htmlspecialchars(post_url($post), ENT_QUOTES, 'UTF-8'); ?>">
+                        Read article <span aria-hidden="true">&#8594;</span>
+                    </a>
+                </div>
+            </article>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($totalPages > 1): ?>
+        <nav class="he-blog-pagination" aria-label="Pagination">
+
+            <?php if ($currentPage > 1): ?>
+                <a href="blog.php<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?><?php echo ($topic !== '' || $searchQuery !== '') ? '&' : '?'; ?>page=<?php echo $currentPage - 1; ?>">Previous</a>
+            <?php endif; ?>
+
+            <?php for ($p = 1; $p <= $totalPages; $p++): ?>
+                <?php if ($p === $currentPage): ?>
+                    <span class="current"><?php echo $p; ?></span>
+                <?php else: ?>
+                    <a href="blog.php<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?><?php echo ($topic !== '' || $searchQuery !== '') ? '&' : '?'; ?>page=<?php echo $p; ?>"><?php echo $p; ?></a>
+                <?php endif; ?>
+            <?php endfor; ?>
+
+            <?php if ($currentPage < $totalPages): ?>
+                <a href="blog.php<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?><?php echo ($topic !== '' || $searchQuery !== '') ? '&' : '?'; ?>page=<?php echo $currentPage + 1; ?>">Next</a>
+            <?php endif; ?>
+
+        </nav>
+    <?php endif; ?>
+
+</div>
+</section>
+<?php include __DIR__ . '/components/page-cta.php'; ?>
+</main>
+
 <?php include __DIR__ . '/components/technology-slider.php'; ?>
 <?php require __DIR__ . '/page-footer.php'; ?>

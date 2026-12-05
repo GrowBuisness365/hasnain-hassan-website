@@ -17,23 +17,18 @@ require __DIR__ . '/bootstrap.php';
 	<?php include __DIR__ . '/components/page-title.php'; ?>
     <!-- End Page Title -->
 	
-	<!-- Error One -->
-	<section class="error-one">
+<main class="he-page-theme he-editorial-page">
+	<section class="he-final-cta he-error-section" aria-labelledby="not-found-title">
 		<div class="auto-container">
-			<h2>404</h2>
-			<h2>Oops! that page can't <br> be found.</h2>
-			<div class="text">We're really sorry but we can't seem to find the page you <br> were looking for.</div>
-			<!-- Button Box -->
-			<div class="button-box text-center">
-				<a href="index.php" class="template-btn btn-style-one">
-					<span class="btn-wrap">
-						<span class="text-one">Go back home now</span>
-						<span class="text-two">Go back home now</span>
-					</span>
-				</a>
+			<p class="he-overline">404 · PAGE NOT FOUND</p>
+			<h2 id="not-found-title">Oops! that page can't be found.</h2>
+			<p>We're really sorry but we can't seem to find the page you were looking for.</p>
+			<div class="he-error-actions">
+				<a href="index.php" class="he-pill-button">Go back home now <span aria-hidden="true">&#8594;</span></a>
+				<a href="blog.php" class="he-green-link">Browse articles <span aria-hidden="true">&#8594;</span></a>
 			</div>
 		</div>
 	</section>
-	<!-- End Error One -->
-<?php include __DIR__ . '/components/technology-slider.php'; ?>
+	<?php include __DIR__ . '/components/technology-slider.php'; ?>
+</main>
 <?php require __DIR__ . '/page-footer.php'; ?>

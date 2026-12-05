@@ -16,7 +16,7 @@ $posts = array(
         'title'    => 'WordPress Theme Development Best Practices',
         'excerpt'  => 'How to build clean, maintainable WordPress themes using template hierarchy, child themes, and the block editor without bloating the frontend.',
         'category' => 'WordPress',
-        'author'   => 'Hassan Raza',
+        'author'   => 'Webgrowth Editorial Team',
         'date'     => '2026-10-15',
         'read'     => '10 min read',
         'image'    => 'assets/images/hero/code.svg',
@@ -52,7 +52,7 @@ $posts = array(
         'title'    => 'On-Page SEO Content Optimization',
         'excerpt'  => 'Aligning page titles, headings, metadata, and internal links with search intent so your content ranks and converts.',
         'category' => 'SEO',
-        'author'   => 'Hassan Raza',
+        'author'   => 'Webgrowth Editorial Team',
         'date'     => '2026-09-20',
         'read'     => '9 min read',
         'image'    => 'assets/images/hero/architecture.svg',
@@ -88,7 +88,7 @@ $posts = array(
         'title'    => 'Semantic HTML for Better SEO',
         'excerpt'  => 'Using landmark elements, headings, and structured markup so search engines and assistive technology understand your pages.',
         'category' => 'Web Development',
-        'author'   => 'Hassan Raza',
+        'author'   => 'Webgrowth Editorial Team',
         'date'     => '2026-08-27',
         'read'     => '8 min read',
         'image'    => 'assets/images/hero/code.svg',
@@ -124,7 +124,7 @@ $posts = array(
         'title'    => 'Responsive Web Design in WordPress',
         'excerpt'  => 'Building mobile-first WordPress themes that adapt cleanly to every screen size without sacrificing performance.',
         'category' => 'Web Development',
-        'author'   => 'Hassan Raza',
+        'author'   => 'Webgrowth Editorial Team',
         'date'     => '2026-08-03',
         'read'     => '9 min read',
         'image'    => 'assets/images/hero/code.svg',
@@ -148,7 +148,7 @@ $posts = array(
         'title'    => 'WordPress Block Theme Development',
         'excerpt'  => 'Moving to block-based themes with theme.json, block patterns, and the site editor for modern WordPress development.',
         'category' => 'WordPress',
-        'author'   => 'Hassan Raza',
+        'author'   => 'Webgrowth Editorial Team',
         'date'     => '2026-07-18',
         'read'     => '10 min read',
         'image'    => 'assets/images/hero/code.svg',
@@ -160,7 +160,7 @@ $posts = array(
         'title'    => 'My First Blog Post',
         'excerpt'  => 'A short summary of what this article is about.',
         'category' => 'Web Development',
-        'author'   => 'Hassan Raza',
+        'author'   => 'Webgrowth Editorial Team',
         'date'     => '2026-11-20',
         'read'     => '8 min read',
         'image'    => 'assets/images/hero/code.svg',
@@ -176,7 +176,7 @@ $posts = array(
 /** Canonical article URL used by listings, related links, and the sitemap. */
 function post_url($post)
 {
-    return 'blog-detail?slug=' . rawurlencode($post['slug']);
+    return '/blog-detail?slug=' . rawurlencode($post['slug']);
 }
 
 /** Stable project path used by project cards, canonical tags and the sitemap. */
@@ -205,10 +205,10 @@ $categories = array(
 /** Contributors. */
 $team = array(
     array(
-        'name'     => 'Hassan Raza',
-        'role'     => 'Founder & Backend Engineer',
+        'name'     => 'Webgrowth Editorial Team',
+        'role'     => 'Editorial Team',
         'image'    => 'assets/images/resource/author-1.jpg',
-        'bio'      => 'Writes about APIs, data models and the parts of backend work that only show up under load.',
+        'bio'      => 'Our editors write about APIs, data models and the parts of backend work that only show up under load.',
         'email'    => CONTACT_EMAIL,
         'location' => 'Remote',
     ),
@@ -301,7 +301,22 @@ $services = array(
 /** Canonical service URL used by listings and detail links. */
 function service_url($service)
 {
-    return 'service-detail?slug=' . rawurlencode((string) $service['slug']);
+    return SITE_URL . '/services/service-' . rawurlencode((string) $service['slug']);
+}
+
+function web_development_url($section)
+{
+    return SITE_URL . '/web-development/web-development-' . rawurlencode((string) $section);
+}
+
+function seo_url($section)
+{
+    return SITE_URL . '/seo/seo-' . rawurlencode((string) $section);
+}
+
+function resource_url($type)
+{
+    return SITE_URL . '/resources/resource-' . rawurlencode((string) $type);
 }
 
 /**
@@ -448,35 +463,35 @@ $testimonials = array(
 /** FAQ entries, also rendered as FAQPage structured data. */
 $faqs = array(
       array(
-          'q' => 'What does HassanEngine cover?',
-          'a' => 'HassanEngine covers software engineering topics such as web development, systems design, databases, DevOps, security, testing and engineering careers. Articles focus on practical explanations, implementation choices and technical trade-offs.',
+          'q' => 'What services does Webgrowth provide?',
+          'a' => 'Webgrowth works on website design and development, WordPress and custom PHP websites, and practical SEO. The right scope depends on your goals and requirements.',
       ),
       array(
-          'q' => 'How often are new articles published on HassanEngine?',
-          'a' => 'There is no fixed publishing schedule. Check the article archive for the latest writing; it lists published articles by date.',
+          'q' => 'How do I get started with a website project?',
+          'a' => 'Use the contact form to share your goals, current website (if you have one), and the features you need. We can then discuss the project scope and a suitable next step.',
       ),
       array(
-          'q' => 'Can I republish or quote a HassanEngine article?',
-          'a' => 'Articles may be quoted with clear attribution and a link to the original. Full republication requires written permission from the author.',
+          'q' => 'How much does a website cost?',
+          'a' => 'The cost depends on the number of pages, required features, platform, content, and integrations. We review the scope and provide a quote before work begins.',
       ),
       array(
-          'q' => 'How do I report an error in an article?',
-          'a' => 'Use the contact page and include the article title and the section containing the mistake. Corrections are made as soon as they are confirmed, and the change is noted at the top of the article.',
+          'q' => 'How long does it take to build a website?',
+          'a' => 'Timing depends on the project scope and how quickly content and feedback are available. Project milestones and a target launch date are discussed before development starts.',
       ),
       array(
-          'q' => 'Does HassanEngine accept guest posts?',
-          'a' => 'Guest posts are considered when the topic is genuinely useful and the writing reflects first-hand experience. Send a proposal through the contact page with an outline and your background.',
+          'q' => 'Can you redesign an existing website?',
+          'a' => 'Yes. We can review your current website, identify what should change, and plan a redesign that improves its structure and experience while preserving important content.',
       ),
       array(
-          'q' => 'Is the code in the articles open source?',
-          'a' => 'Code samples are provided for reading and experimentation. Where a full project exists it is linked from the relevant article, along with setup instructions.',
+          'q' => 'Will my website work on phones and tablets?',
+          'a' => 'Responsive layouts are part of the website build, with checks at common phone, tablet, and desktop sizes.',
       ),
       array(
-          'q' => 'How do I subscribe to HassanEngine updates?',
-          'a' => 'Use the email form in the footer to subscribe to HassanEngine updates. The site will confirm whether your subscription was saved or emailed.',
+          'q' => 'Do you provide SEO services?',
+          'a' => 'SEO support is available for technical foundations, on-page improvements, local visibility, and content strategy. The work is scoped to your website and goals.',
       ),
       array(
-          'q' => 'What topics are best for beginners on HassanEngine?',
-          'a' => 'Start with the web development and systems design series, which explain concepts with diagrams and runnable examples before diving into advanced material.',
+          'q' => 'Can you maintain a website after launch?',
+          'a' => 'Ongoing updates, backups, security checks, and content changes can be discussed and scoped as a separate maintenance arrangement.',
       ),
   );

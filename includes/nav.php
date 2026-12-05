@@ -24,92 +24,94 @@ $activeSections = array(
     'faq' => 'resources',
 );
 $activeSection = $activeSections[$current] ?? $current;
+$currentQuery = array();
+parse_str(isset($_SERVER['QUERY_STRING']) ? $_SERVER['QUERY_STRING'] : '', $currentQuery);
 
 $navItems = array(
     array(
         'label' => 'Home',
-        'file' => 'index.php',
+        'file' => SITE_URL . '/index.php',
         'key' => 'index',
     ),
     array(
         'label' => 'About',
-        'file' => 'about.php',
+        'file' => SITE_URL . '/about.php',
         'key' => 'about',
     ),
     array(
         'label' => 'Services',
-        'file' => 'services.php',
+        'file' => SITE_URL . '/services.php',
         'key' => 'services',
         'dropdown' => array(
-            array('label' => 'Website Development', 'file' => 'services.php?service=website-development'),
-            array('label' => 'WordPress Development', 'file' => 'services.php?service=wordpress-development'),
-            array('label' => 'PHP Development', 'file' => 'services.php?service=php-development'),
-            array('label' => 'Search Engine Optimization', 'file' => 'services.php?service=seo'),
-            array('label' => 'Technical SEO', 'file' => 'services.php?service=technical-seo'),
-            array('label' => 'On-Page SEO', 'file' => 'services.php?service=on-page-seo'),
-            array('label' => 'Off-Page SEO', 'file' => 'services.php?service=off-page-seo'),
-            array('label' => 'Website Speed Optimization', 'file' => 'services.php?service=website-speed-optimization'),
+            array('label' => 'Website Development', 'file' => SITE_URL . '/services/service-website-development', 'icon' => 'fa-solid fa-laptop-code'),
+            array('label' => 'WordPress Development', 'file' => SITE_URL . '/services/service-wordpress-development', 'icon' => 'fa-brands fa-wordpress'),
+            array('label' => 'PHP Development', 'file' => SITE_URL . '/services/service-php-development', 'icon' => 'fa-solid fa-server'),
+            array('label' => 'Search Engine Optimization', 'file' => SITE_URL . '/services/service-seo', 'icon' => 'fa-solid fa-magnifying-glass'),
+            array('label' => 'Technical SEO', 'file' => SITE_URL . '/services/service-technical-seo', 'icon' => 'fa-solid fa-gear'),
+            array('label' => 'On-Page SEO', 'file' => SITE_URL . '/services/service-on-page-seo', 'icon' => 'fa-solid fa-file-lines'),
+            array('label' => 'Off-Page SEO', 'file' => SITE_URL . '/services/service-off-page-seo', 'icon' => 'fa-solid fa-link'),
+            array('label' => 'Website Speed Optimization', 'file' => SITE_URL . '/services/service-website-speed-optimization', 'icon' => 'fa-solid fa-gauge-high'),
         ),
     ),
     array(
         'label' => 'Web Development',
-        'file' => 'web-development.php',
+        'file' => SITE_URL . '/web-development.php',
         'key' => 'web-development',
         'dropdown' => array(
-            array('label' => 'PHP Development', 'file' => 'web-development.php?section=php'),
-            array('label' => 'WordPress Development', 'file' => 'web-development.php?section=wordpress'),
-            array('label' => 'HTML & CSS', 'file' => 'web-development.php?section=html-css'),
-            array('label' => 'JavaScript Development', 'file' => 'web-development.php?section=javascript'),
-            array('label' => 'Frontend Development', 'file' => 'web-development.php?section=frontend'),
-            array('label' => 'Responsive Web Design', 'file' => 'web-development.php?section=responsive-design'),
-            array('label' => 'Website Security', 'file' => 'web-development.php?section=website-security'),
-            array('label' => 'Website Performance', 'file' => 'web-development.php?section=performance'),
+            array('label' => 'PHP Development', 'file' => SITE_URL . '/web-development/web-development-php', 'icon' => 'fa-solid fa-server'),
+            array('label' => 'WordPress Development', 'file' => SITE_URL . '/web-development/web-development-wordpress', 'icon' => 'fa-brands fa-wordpress'),
+            array('label' => 'HTML & CSS', 'file' => SITE_URL . '/web-development/web-development-html-css', 'icon' => 'fa-solid fa-code'),
+            array('label' => 'JavaScript Development', 'file' => SITE_URL . '/web-development/web-development-javascript', 'icon' => 'fa-brands fa-js'),
+            array('label' => 'Frontend Development', 'file' => SITE_URL . '/web-development/web-development-frontend', 'icon' => 'fa-solid fa-window-maximize'),
+            array('label' => 'Responsive Web Design', 'file' => SITE_URL . '/web-development/web-development-responsive-design', 'icon' => 'fa-solid fa-mobile-screen'),
+            array('label' => 'Website Security', 'file' => SITE_URL . '/web-development/web-development-website-security', 'icon' => 'fa-solid fa-shield-halved'),
+            array('label' => 'Website Performance', 'file' => SITE_URL . '/web-development/web-development-performance', 'icon' => 'fa-solid fa-gauge-high'),
         ),
     ),
     array(
         'label' => 'SEO',
-        'file' => 'seo.php',
+        'file' => SITE_URL . '/seo.php',
         'key' => 'seo',
         'dropdown' => array(
-            array('label' => 'SEO Fundamentals', 'file' => 'seo.php?section=seo-fundamentals'),
-            array('label' => 'Keyword Research', 'file' => 'seo.php?section=keyword-research'),
-            array('label' => 'On-Page SEO', 'file' => 'seo.php?section=on-page-seo'),
-            array('label' => 'Off-Page SEO', 'file' => 'seo.php?section=off-page-seo'),
-            array('label' => 'Technical SEO', 'file' => 'seo.php?section=technical-seo'),
-            array('label' => 'Local SEO', 'file' => 'seo.php?section=local-seo'),
-            array('label' => 'Content SEO', 'file' => 'seo.php?section=content-seo'),
-            array('label' => 'Link Building', 'file' => 'seo.php?section=link-building'),
-            array('label' => 'Google Search Console', 'file' => 'seo.php?section=google-search-console'),
-            array('label' => 'Website Audits', 'file' => 'seo.php?section=website-audit'),
-            array('label' => 'SEO Tools', 'file' => 'seo.php?section=seo-tools'),
-            array('label' => 'Google Indexing', 'file' => 'seo.php?section=google-indexing'),
+            array('label' => 'SEO Fundamentals', 'file' => SITE_URL . '/seo/seo-seo-fundamentals', 'icon' => 'fa-solid fa-book-open'),
+            array('label' => 'Keyword Research', 'file' => SITE_URL . '/seo/seo-keyword-research', 'icon' => 'fa-solid fa-key'),
+            array('label' => 'On-Page SEO', 'file' => SITE_URL . '/seo/seo-on-page-seo', 'icon' => 'fa-solid fa-file-lines'),
+            array('label' => 'Off-Page SEO', 'file' => SITE_URL . '/seo/seo-off-page-seo', 'icon' => 'fa-solid fa-link'),
+            array('label' => 'Technical SEO', 'file' => SITE_URL . '/seo/seo-technical-seo', 'icon' => 'fa-solid fa-gear'),
+            array('label' => 'Local SEO', 'file' => SITE_URL . '/seo/seo-local-seo', 'icon' => 'fa-solid fa-location-dot'),
+            array('label' => 'Content SEO', 'file' => SITE_URL . '/seo/seo-content-seo', 'icon' => 'fa-solid fa-pen-to-square'),
+            array('label' => 'Link Building', 'file' => SITE_URL . '/seo/seo-link-building', 'icon' => 'fa-solid fa-link'),
+            array('label' => 'Google Search Console', 'file' => SITE_URL . '/seo/seo-google-search-console', 'icon' => 'fa-solid fa-chart-line'),
+            array('label' => 'Website Audits', 'file' => SITE_URL . '/seo/seo-website-audit', 'icon' => 'fa-solid fa-clipboard-check'),
+            array('label' => 'SEO Tools', 'file' => SITE_URL . '/seo/seo-seo-tools', 'icon' => 'fa-solid fa-screwdriver-wrench'),
+            array('label' => 'Google Indexing', 'file' => SITE_URL . '/seo/seo-google-indexing', 'icon' => 'fa-solid fa-sitemap'),
         ),
     ),
     array(
         'label' => 'Blog',
-        'file' => 'blog.php',
+        'file' => SITE_URL . '/blog.php',
         'key' => 'blog',
     ),
     array(
         'label' => 'Resources',
-        'file' => 'resources.php',
+        'file' => SITE_URL . '/resources.php',
         'key' => 'resources',
         'dropdown' => array(
-            array('label' => 'SEO Checklists', 'file' => 'resources.php?type=seo-checklists'),
-            array('label' => 'Website Development Guides', 'file' => 'resources.php?type=web-development-guides'),
-            array('label' => 'WordPress Resources', 'file' => 'resources.php?type=wordpress-resources'),
-            array('label' => 'PHP Code Examples', 'file' => 'resources.php?type=php-code-examples'),
-            array('label' => 'Website Launch Checklist', 'file' => 'resources.php?type=launch-checklist'),
-            array('label' => 'Technical SEO Checklist', 'file' => 'resources.php?type=technical-seo-checklist'),
-            array('label' => 'Google Search Console Guides', 'file' => 'resources.php?type=gsc-guides'),
-            array('label' => 'Website Performance Guides', 'file' => 'resources.php?type=performance-guides'),
-            array('label' => 'Recommended Development Tools', 'file' => 'resources.php?type=dev-tools'),
-            array('label' => 'Recommended SEO Tools', 'file' => 'resources.php?type=seo-tools'),
+            array('label' => 'SEO Checklists', 'file' => SITE_URL . '/resources/resource-seo-checklists', 'icon' => 'fa-solid fa-list-check'),
+            array('label' => 'Website Development Guides', 'file' => SITE_URL . '/resources/resource-web-development-guides', 'icon' => 'fa-solid fa-book-open'),
+            array('label' => 'WordPress Resources', 'file' => SITE_URL . '/resources/resource-wordpress-resources', 'icon' => 'fa-brands fa-wordpress'),
+            array('label' => 'PHP Code Examples', 'file' => SITE_URL . '/resources/resource-php-code-examples', 'icon' => 'fa-solid fa-file-code'),
+            array('label' => 'Website Launch Checklist', 'file' => SITE_URL . '/resources/resource-launch-checklist', 'icon' => 'fa-solid fa-rocket'),
+            array('label' => 'Technical SEO Checklist', 'file' => SITE_URL . '/resources/resource-technical-seo-checklist', 'icon' => 'fa-solid fa-gear'),
+            array('label' => 'Google Search Console Guides', 'file' => SITE_URL . '/resources/resource-gsc-guides', 'icon' => 'fa-solid fa-chart-line'),
+            array('label' => 'Website Performance Guides', 'file' => SITE_URL . '/resources/resource-performance-guides', 'icon' => 'fa-solid fa-gauge-high'),
+            array('label' => 'Recommended Development Tools', 'file' => SITE_URL . '/resources/resource-dev-tools', 'icon' => 'fa-solid fa-screwdriver-wrench'),
+            array('label' => 'Recommended SEO Tools', 'file' => SITE_URL . '/resources/resource-seo-tools', 'icon' => 'fa-solid fa-magnifying-glass'),
         ),
     ),
     array(
         'label' => 'Contact',
-        'file' => 'contact.php',
+        'file' => SITE_URL . '/contact',
         'key' => 'contact',
     ),
 );
@@ -121,15 +123,33 @@ $navItems = array(
         $hasDropdown = !empty($item['dropdown']);
     ?>
     <li class="<?php echo ($isActive || $isSectionActive) ? 'is-active' : ''; ?><?php echo $hasDropdown ? ' has-dropdown' : ''; ?>">
-        <a<?php echo ($isActive || $isSectionActive) ? ' aria-current="page"' : ''; ?> href="<?php echo htmlspecialchars($item['file'], ENT_QUOTES, 'UTF-8'); ?>"<?php echo $hasDropdown ? ' aria-haspopup="true"' : ''; ?>><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+        <a<?php echo ($isActive || $isSectionActive) ? ' aria-current="page"' : ''; ?> href="<?php echo htmlspecialchars($item['file'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?></a>
         <?php if ($hasDropdown): ?>
-        <ul class="hassan-nav_dropdown">
+        <details class="hassan-nav_submenu">
+            <summary aria-label="<?php echo htmlspecialchars('Toggle ' . $item['label'] . ' submenu', ENT_QUOTES, 'UTF-8'); ?>"><span aria-hidden="true"></span></summary>
+            <ul class="hassan-nav_dropdown">
             <?php foreach ($item['dropdown'] as $child): 
-                $childActive = ($current === basename(parse_url($child['file'], PHP_URL_PATH))) || strpos($current, $child['file']) !== false;
+                $childPath = (string) parse_url($child['file'], PHP_URL_PATH);
+                $childQuery = array();
+                parse_str((string) parse_url($child['file'], PHP_URL_QUERY), $childQuery);
+                $childSegments = explode('/', trim($childPath, '/'));
+                $childParent = $childSegments[0] ?? '';
+                $childSlug = $childSegments[1] ?? '';
+                $prettyChildRoutes = array(
+                    'services' => array('prefix' => 'service-', 'page' => 'service-detail', 'param' => 'slug'),
+                    'web-development' => array('prefix' => 'web-development-', 'page' => 'web-development', 'param' => 'section'),
+                    'seo' => array('prefix' => 'seo-', 'page' => 'seo', 'param' => 'section'),
+                    'resources' => array('prefix' => 'resource-', 'page' => 'resources', 'param' => 'type'),
+                );
+                $route = $prettyChildRoutes[$childParent] ?? null;
+                $childActive = $route !== null && strpos($childSlug, $route['prefix']) === 0
+                    ? ($current === $route['page'] && isset($_GET[$route['param']]) && $_GET[$route['param']] === substr($childSlug, strlen($route['prefix'])))
+                    : (($current === pathinfo($childPath, PATHINFO_FILENAME)) && !array_diff_assoc($childQuery, $currentQuery));
             ?>
-            <li<?php echo $childActive ? ' class="is-active"' : ''; ?>><a<?php echo $childActive ? ' aria-current="page"' : ''; ?> href="<?php echo htmlspecialchars($child['file'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($child['label'], ENT_QUOTES, 'UTF-8'); ?></a></li>
+            <li<?php echo $childActive ? ' class="is-active"' : ''; ?>><a<?php echo $childActive ? ' aria-current="page"' : ''; ?> href="<?php echo htmlspecialchars($child['file'], ENT_QUOTES, 'UTF-8'); ?>"><i class="hassan-nav_icon <?php echo htmlspecialchars($child['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></i><?php echo htmlspecialchars($child['label'], ENT_QUOTES, 'UTF-8'); ?></a></li>
             <?php endforeach; ?>
-        </ul>
+            </ul>
+        </details>
         <?php endif; ?>
     </li>
     <?php endforeach; ?>

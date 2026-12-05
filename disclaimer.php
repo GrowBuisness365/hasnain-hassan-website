@@ -14,7 +14,11 @@ require __DIR__ . '/bootstrap.php';
     font-weight: 600 !important;
   }
 
-  .he-page-theme h2 .he-h2-accent,
+  .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+  }
+
   .he-page-theme .he-green-link {
     color: #0B3828 !important;
     font-weight: 600 !important;
@@ -40,8 +44,8 @@ require __DIR__ . '/bootstrap.php';
   }
 
   .he-page-theme .he-pill-button:hover {
-    background-color: #0B3828 !important;
-    border-color: #0B3828 !important;
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
     color: #ffffff !important;
   }
 
@@ -67,7 +71,7 @@ require __DIR__ . '/bootstrap.php';
 
   .he-legal-content h3 {
     font-size: 18px;
-    color: #0B3828 !important;
+    color: #1A2A43 !important;
     margin-top: 20px;
   }
 
@@ -88,12 +92,14 @@ require __DIR__ . '/bootstrap.php';
   }
 </style>
 
+<?php include __DIR__ . '/components/page-title.php'; ?>
+
 <main class="he-page-theme">
 	<section class="he-about-intro">
 		<div class="auto-container he-legal-content">
 			<p class="he-overline">DISCLAIMER</p>
-			<h1>Disclaimer</h1>
-			<p>The information provided on HassanEngine is for general educational and informational purposes only.</p>
+			<h2>How to Use This Information</h2>
+			<p>The information provided by Webgrowth is for general educational and informational purposes only.</p>
 
 			<h2>Professional Advice</h2>
 			<p>Articles and guides on web development and SEO are based on general knowledge and experience. They do not constitute professional advice. For specific projects, consult with a qualified professional.</p>
@@ -110,7 +116,7 @@ require __DIR__ . '/bootstrap.php';
 			<h2>Changes</h2>
 			<p>We may update or modify content on this website at any time without notice.</p>
 
-			<a class="he-green-link" href="contact.php">Contact us <span aria-hidden="true">&#8594;</span></a>
+			<a class="he-green-link" href="<?php echo SITE_URL; ?>/contact">Contact us <span aria-hidden="true">&#8594;</span></a>
 		</div>
 	</section>
 </main>
