@@ -173,10 +173,10 @@ $posts = array(
     ),
 );
 
-/** Canonical article URL used by listings, related links, and the sitemap. */
+/** Clean, topic-based URL for each article. */
 function post_url($post)
 {
-    return '/blog-detail?slug=' . rawurlencode($post['slug']);
+    return '/blog/' . rawurlencode($post['slug']);
 }
 
 /** Stable project path used by project cards, canonical tags and the sitemap. */

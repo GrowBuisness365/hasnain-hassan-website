@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /** Shared Webgrowth footer. */
 require_once __DIR__ . '/newsletter.php';
 ?>
@@ -40,7 +40,7 @@ require_once __DIR__ . '/newsletter.php';
 					<p class="hassan-footer_note"><?php echo htmlspecialchars(content_section('footer.newsletter_note', 'Occasional web development and SEO notes, delivered by email.'), ENT_QUOTES, 'UTF-8'); ?></p>
 					<div class="newsletter-box" id="newsletter">
 						<?php render_newsletter_status(); ?>
-						<form method="post" action="subscribe.php">
+						<form method="post" action="<?php echo SITE_URL; ?>/subscribe.php">
 							<?php render_newsletter_fields('footer-website'); ?>
 							<div class="form-group">
 								<label class="sr-only" for="footer-email">Email address</label>

@@ -1,38 +1,40 @@
-
 Options -Indexes
 DirectoryIndex index.php
 ErrorDocument 404 /webgrowth/not-found.php
 
 # Local development admin password hash.
-# Set CMS_ADMIN_PASSWORD_HASH so the admin panel can verify logins.
 SetEnv CMS_ADMIN_PASSWORD_HASH "$2y$12$FKsrf7bgbi4M1SHNZLJYUONU7iIZRaD1anNoVSKI6u89budQPi/M2"
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /webgrowth/
 
-    # Contact messages and other CMS records are private.
-    RewriteRule ^storage/ - [F,L]
+    # Block direct access to private CMS storage.
+    RewriteRule ^assets/storage/ - [F,L]
 
-    # Service detail routes: /services/service-<slug>
-    RewriteRule ^services/(?:service-)?([^/]+)/?$ service-detail.php?slug=$1 [L,QSA]
+    # Clean blog article URLs.
+    RewriteRule ^blog/([^/]+)/?$ blog-detail.php?slug=$1 [END,QSA]
 
-    # Topic and resource detail routes.
-    RewriteRule ^web-development/(?:web-development-)?([^/]+)/?$ web-development.php?section=$1 [L,QSA]
-    RewriteRule ^seo/(?:seo-)?([^/]+)/?$ seo.php?section=$1 [L,QSA]
-    RewriteRule ^resources/(?:resource-)?([^/]+)/?$ resources.php?type=$1 [L,QSA]
+    # Service detail URLs.
+    RewriteRule ^services/(?:service-)?([^/]+)/?$ service-detail.php?slug=$1 [END,QSA]
 
-    # Sitemap and robots
-    RewriteRule ^sitemap\.xml$ xml-sitemap.php [L]
+    # Topic and resource detail URLs.
+    RewriteRule ^web-development/(?:web-development-)?([^/]+)/?$ web-development.php?section=$1 [END,QSA]
+    RewriteRule ^seo/(?:seo-)?([^/]+)/?$ seo.php?section=$1 [END,QSA]
+    RewriteRule ^resources/(?:resource-)?([^/]+)/?$ resources.php?type=$1 [END,QSA]
 
-    # Pretty extensionless URLs: /about -> /about.php
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME}\.php -f
-    RewriteRule ^(.+?)/?$ $1.php [L]
+    # Sitemap.
+    RewriteRule ^sitemap\.xml$ xml-sitemap.php [END]
 
-    # Anything else is a 404
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(.*)$ not-found.php [L]
+    # Allow existing files and directories.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [END]
+
+    # Pretty extensionless PHP pages.
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+?)/?$ $1.php [END]
+
+    # Return a real 404 for unknown URLs.
+    RewriteRule ^ - [R=404,L]
 </IfModule>

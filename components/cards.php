@@ -259,7 +259,7 @@ function card_testimonial_video($entry)
                     <div class="testimonial-block_one-image">
                 <img loading="lazy" decoding="async" src="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($entry['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($entry['name'], ENT_QUOTES, 'UTF-8'); ?>">
                         <div class="testimonial-block_one-content">
-                            <a href="blog.php" class="lightbox-video testimonial-block_one-play"><span class="flaticon-play-1"><i class="ripple" aria-hidden="true"></i></span></a>
+                            <a href="<?php echo SITE_URL; ?>/blog.php" class="lightbox-video testimonial-block_one-play"><span class="flaticon-play-1"><i class="ripple" aria-hidden="true"></i></span></a>
                             <h4 class="testimonial-block_one-name"><?php echo htmlspecialchars($entry['name'], ENT_QUOTES, 'UTF-8'); ?> <span><?php echo htmlspecialchars($entry['role'], ENT_QUOTES, 'UTF-8'); ?></span></h4>
                         </div>
                     </div>

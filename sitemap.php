@@ -148,7 +148,7 @@ require __DIR__ . '/bootstrap.php';
 					<li><a href="services.php">Services</a></li>
 					<li><a href="web-development.php">Web Development</a></li>
 					<li><a href="seo.php">SEO</a></li>
-					<li><a href="blog.php">Blog</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/blog.php">Blog</a></li>
 					<li><a href="resources.php">Resources</a></li>
 					<li><a href="<?php echo SITE_URL; ?>/contact">Contact</a></li>
 					<li><a href="faq.php">FAQ</a></li>

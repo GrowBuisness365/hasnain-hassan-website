@@ -276,7 +276,7 @@ $copyright_name = 'Webgrowth';
 $footer_start_year = '2024';
 
 /** Where the header/site search submits to. */
-define('SEARCH_ACTION', 'blog.php');
+define('SEARCH_ACTION', SITE_URL . '/blog.php');
 
 /* ------------------------------------------------------------ Page routing */
 

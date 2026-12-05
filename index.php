@@ -558,7 +558,7 @@ $homePosts = array_slice($posts, 0, 3);
 							<polyline points="12 5 19 12 12 19"></polyline>
 						</svg>
 					</a>
-					<a class="he-text-button" href="blog.php">Explore Blog <span aria-hidden="true">&#8594;</span></a>
+					<a class="he-text-button" href="<?php echo SITE_URL; ?>/blog.php">Explore Blog <span aria-hidden="true">&#8594;</span></a>
 				</div>
 				<div class="he-hero-tags" aria-label="Services">
 					<span>WordPress</span>
@@ -755,7 +755,7 @@ $homePosts = array_slice($posts, 0, 3);
 					<p class="he-overline">FROM THE JOURNAL</p>
 					<h2 id="journal-title">Featured <span class="he-h2-accent">articles</span> and tutorials.</h2>
 				</div>
-				<a class="he-green-link" href="blog.php">Read all articles <span aria-hidden="true">&#8594;</span></a>
+				<a class="he-green-link" href="<?php echo SITE_URL; ?>/blog.php">Read all articles <span aria-hidden="true">&#8594;</span></a>
 			</div>
 			<div class="he-journal-grid">
 				<?php foreach ($homePosts as $post): ?>
