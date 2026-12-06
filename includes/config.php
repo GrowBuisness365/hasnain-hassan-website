@@ -14,13 +14,12 @@ define('SITE_TAGLINE', 'Web Development & SEO Services');
 define('SITE_DESCRIPTION', 'Webgrowth provides custom web development and practical SEO services, including WordPress, PHP, React, Next.js, technical SEO, local SEO and on-page optimization.');
 
 if (getenv('VERCEL')) {
-   define('SITE_URL', 'https://webgrowth-digital.vercel.app');
+    define('SITE_URL', 'https://webgrowth-digital.vercel.app');
 } else {
     define('SITE_URL', 'http://localhost/webgrowth');
 }
 
 define('SITE_LOCALE', 'en_US');
-
 define('SITE_LANG', 'en');
 
 /* Logo files, relative to assets/images/ */
@@ -243,31 +242,31 @@ $social_icons = array(
 /* ------------------------------------------------------------ Footer links */
 
 $footer_company_links = array(
-    'Home'     => SITE_URL . '/index.php',
-    'Services' => SITE_URL . '/services.php',
-    'About'    => SITE_URL . '/about.php',
-    'Articles' => SITE_URL . '/blog.php',
-    'Projects' => SITE_URL . '/property.php',
-    'FAQ'      => SITE_URL . '/faq.php',
+    'Home'     => SITE_URL . '/',
+    'Services' => SITE_URL . '/services',
+    'About'    => SITE_URL . '/about',
+    'Articles' => SITE_URL . '/blog',
+    'Projects' => SITE_URL . '/property',
+    'FAQ'      => SITE_URL . '/faq',
     'Contact'  => SITE_URL . '/contact',
 );
 
 $footer_bottom_links = array(
-    'Privacy Policy' => SITE_URL . '/privacy-policy.php',
-    'Terms & Conditions' => SITE_URL . '/terms-and-conditions.php',
-    'Disclaimer' => SITE_URL . '/disclaimer.php',
-    'Sitemap' => SITE_URL . '/sitemap.php',
+    'Privacy Policy' => SITE_URL . '/privacy-policy',
+    'Terms & Conditions' => SITE_URL . '/terms-and-conditions',
+    'Disclaimer' => SITE_URL . '/disclaimer',
+    'Sitemap' => SITE_URL . '/sitemap',
 );
 
 /** Helpful service and topic links shown in the footer. */
 $footer_explore = array(
-    array('label' => 'Web Development', 'file' => SITE_URL . '/web-development.php'),
+    array('label' => 'Web Development', 'file' => SITE_URL . '/web-development'),
     array('label' => 'WordPress',       'file' => SITE_URL . '/web-development/web-development-wordpress'),
     array('label' => 'PHP Development', 'file' => SITE_URL . '/web-development/web-development-php'),
-    array('label' => 'Technical SEO',    'file' => SITE_URL . '/seo/seo-technical-seo'),
-    array('label' => 'Local SEO',        'file' => SITE_URL . '/seo/seo-local-seo'),
-    array('label' => 'Performance',      'file' => SITE_URL . '/web-development/web-development-performance'),
-    array('label' => 'Resources',        'file' => SITE_URL . '/resources.php'),
+    array('label' => 'Technical SEO',   'file' => SITE_URL . '/seo/seo-technical-seo'),
+    array('label' => 'Local SEO',       'file' => SITE_URL . '/seo/seo-local-seo'),
+    array('label' => 'Performance',     'file' => SITE_URL . '/web-development/web-development-performance'),
+    array('label' => 'Resources',       'file' => SITE_URL . '/resources'),
 );
 
 $footer_about = 'Webgrowth provides custom web development and practical SEO services, from WordPress and PHP builds to technical, local, and on-page search optimization.';
@@ -276,7 +275,7 @@ $copyright_name = 'Webgrowth';
 $footer_start_year = '2024';
 
 /** Where the header/site search submits to. */
-define('SEARCH_ACTION', SITE_URL . '/blog.php');
+define('SEARCH_ACTION', SITE_URL . '/blog');
 
 /* ------------------------------------------------------------ Page routing */
 

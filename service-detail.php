@@ -32,7 +32,7 @@ $schema_service_type = $service['title'];
 $canonical = service_url($service);
 $schema_image = $service['image'];
 $crumbs = array(
-    array('label' => 'Services', 'file' => 'services.php'),
+    array('label' => 'Services', 'file' => 'services'),
     array('label' => $service['title']),
 );
 
@@ -66,7 +66,7 @@ $serviceFeatures = $service['category'] === 'SEO'
 				<p class="he-overline"><?php echo $service['category'] === 'SEO' ? 'SEO SERVICE' : 'WEB DEVELOPMENT SERVICE'; ?></p>
 				<h2>Practical support for <span class="he-h2-accent">your next step.</span></h2>
 				<p><?php echo htmlspecialchars($service['text'], ENT_QUOTES, 'UTF-8'); ?></p>
-				<a class="he-green-link" href="/contact#contact-form">Discuss this service <span aria-hidden="true">&#8594;</span></a>
+				<a class="he-green-link" href="<?php echo SITE_URL; ?>/contact#contact-form">Discuss this service <span aria-hidden="true">&#8594;</span></a>
 			</div>
 		</div>
 	</section>

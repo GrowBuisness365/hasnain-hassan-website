@@ -1,6 +1,6 @@
 <?php
 $pageKey = 'terms-and-conditions';
-$crumbs = array(array('label' => 'Terms and Conditions', 'file' => 'terms-and-conditions.php'));
+$crumbs = array(array('label' => 'Terms and Conditions', 'file' => 'terms-and-conditions'));
 require __DIR__ . '/bootstrap.php';
 ?>
 <style>

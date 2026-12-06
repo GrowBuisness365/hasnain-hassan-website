@@ -24,8 +24,8 @@ require __DIR__ . '/bootstrap.php';
 			<h2 id="not-found-title">Oops! that page can't be found.</h2>
 			<p>We're really sorry but we can't seem to find the page you were looking for.</p>
 			<div class="he-error-actions">
-				<a href="index.php" class="he-pill-button">Go back home now <span aria-hidden="true">&#8594;</span></a>
-				<a href="<?php echo SITE_URL; ?>/blog.php" class="he-green-link">Browse articles <span aria-hidden="true">&#8594;</span></a>
+				<a href="<?php echo SITE_URL; ?>/" class="he-pill-button">Go back home now <span aria-hidden="true">&#8594;</span></a>
+				<a href="<?php echo SITE_URL; ?>/blog" class="he-green-link">Browse articles <span aria-hidden="true">&#8594;</span></a>
 			</div>
 		</div>
 	</section>

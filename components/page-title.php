@@ -78,20 +78,29 @@ $heroBgStyle = in_array(pathinfo($heroImage, PATHINFO_EXTENSION), array('svg')) 
 			<h1 id="page-hero-title"><?php echo htmlspecialchars($heroTitle, ENT_QUOTES, 'UTF-8'); ?></h1>
 			<?php if ($heroDescription !== ''): ?><p class="hassan-page-hero_summary"><?php echo htmlspecialchars($heroDescription, ENT_QUOTES, 'UTF-8'); ?></p><?php endif; ?>
 			<?php if ($pageKey === 'about'): ?>
-			<a class="he-service-hero-cta" href="/contact#contact-form">Talk about your goals <span aria-hidden="true">&#8594;</span></a>
+			<a class="he-service-hero-cta" href="<?php echo SITE_URL; ?>/contact#contact-form">Talk about your goals <span aria-hidden="true">&#8594;</span></a>
 			<?php endif; ?>
 			<?php if ($pageKey === 'services'): ?>
-			<a class="he-service-hero-cta" href="/contact#contact-form">Get a Free Quote <span aria-hidden="true">&#8594;</span></a>
+			<a class="he-service-hero-cta" href="<?php echo SITE_URL; ?>/contact#contact-form">Get a Free Quote <span aria-hidden="true">&#8594;</span></a>
 			<?php endif; ?>
 			<nav aria-label="Breadcrumb">
 				<ol class="bread-crumb clearfix">
-					<li><a href="<?php echo SITE_URL; ?>/index.php">Home</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/">Home</a></li>
 					<?php foreach ($crumbs as $i => $crumb): ?>
 					<li>
 						<?php if ($i === $lastCrumb || empty($crumb['file'])): ?>
 							<span aria-current="page"><?php echo htmlspecialchars($crumb['label'], ENT_QUOTES, 'UTF-8'); ?></span>
 						<?php else: ?>
-							<a href="<?php echo htmlspecialchars(SITE_URL . '/' . ltrim($crumb['file'], '/'), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($crumb['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+							<?php
+    $crumbFile = (string) $crumb['file'];
+
+    $crumbUrl = preg_match('#^https?://#i', $crumbFile)
+        ? $crumbFile
+        : SITE_URL . '/' . ltrim($crumbFile, '/');
+?>
+<a href="<?php echo htmlspecialchars($crumbUrl, ENT_QUOTES, 'UTF-8'); ?>">
+    <?php echo htmlspecialchars($crumb['label'], ENT_QUOTES, 'UTF-8'); ?>
+</a>
 						<?php endif; ?>
 					</li>
 					<?php endforeach; ?>

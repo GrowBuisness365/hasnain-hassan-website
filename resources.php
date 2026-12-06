@@ -1,10 +1,11 @@
+
 <?php
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/data/content.php';
 
 $pageKey = 'resources';
 $section = isset($_GET['type']) ? trim((string) $_GET['type']) : '';
-$crumbs = array(array('label' => 'Resources', 'file' => 'resources.php'));
+$crumbs = array(array('label' => 'Resources', 'file' => 'resources'));
 
 $resourceTypes = array(
     'seo-checklists' => array(
@@ -117,7 +118,7 @@ if ($section !== '' && isset($resourceTypes[$section])) {
     $section = '';
     $pageTitle = 'Resource Library';
     $pageDesc = 'Practical resources for developers, SEO practitioners, and website owners: checklists, guides, code examples, and tool recommendations.';
-    $canonical = SITE_URL . '/resources.php';
+    $canonical = SITE_URL . '/resources';
 }
 
 require __DIR__ . '/bootstrap.php';
@@ -243,55 +244,55 @@ require __DIR__ . '/bootstrap.php';
 <?php include __DIR__ . '/components/page-title.php'; ?>
 
 <main class="he-page-theme">
-	<?php if ($section === ''): ?>
-	<!-- Hub page -->
-	<section class="he-service-catalog" aria-labelledby="resources-hub-title">
-		<div class="auto-container">
-			<div class="he-catalog-heading">
-				<div>
-					<p class="he-overline">RESOURCE LIBRARY</p>
-					<h2 id="resources-hub-title">Practical <span class="he-h2-accent">tools and</span> guides.</h2>
-				</div>
-				<p>SEO checklists, web development guides, WordPress resources, PHP code examples, and more for developers and website owners.</p>
-			</div>
-			<div class="he-type-grid">
-				<?php foreach ($resourceTypes as $key => $data): ?>
-				<article class="he-type-card">
-					<h3><?php echo htmlspecialchars($data['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
-					<p><?php echo htmlspecialchars($data['description'], ENT_QUOTES, 'UTF-8'); ?></p>
-					<a class="he-green-link" href="<?php echo htmlspecialchars(resource_url($key), ENT_QUOTES, 'UTF-8'); ?>">Browse <span aria-hidden="true">&#8594;</span></a>
-				</article>
-				<?php endforeach; ?>
-			</div>
-		</div>
-	</section>
-	<?php else: ?>
-	<!-- Subpage -->
-	<section class="he-about-intro">
-		<div class="auto-container">
-			<p class="he-overline"><?php echo htmlspecialchars($typeData['title'], ENT_QUOTES, 'UTF-8'); ?></p>
-			<h2>Explore this <span class="he-h2-accent">resource collection.</span></h2>
-			<p><?php echo htmlspecialchars($typeData['description'], ENT_QUOTES, 'UTF-8'); ?></p>
+    <?php if ($section === ''): ?>
+    <!-- Hub page -->
+    <section class="he-service-catalog" aria-labelledby="resources-hub-title">
+        <div class="auto-container">
+            <div class="he-catalog-heading">
+                <div>
+                    <p class="he-overline">RESOURCE LIBRARY</p>
+                    <h2 id="resources-hub-title">Practical <span class="he-h2-accent">tools and</span> guides.</h2>
+                </div>
+                <p>SEO checklists, web development guides, WordPress resources, PHP code examples, and more for developers and website owners.</p>
+            </div>
+            <div class="he-type-grid">
+                <?php foreach ($resourceTypes as $key => $data): ?>
+                <article class="he-type-card">
+                    <h3><?php echo htmlspecialchars($data['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                    <p><?php echo htmlspecialchars($data['description'], ENT_QUOTES, 'UTF-8'); ?></p>
+                    <a class="he-green-link" href="<?php echo htmlspecialchars(resource_url($key), ENT_QUOTES, 'UTF-8'); ?>">Browse <span aria-hidden="true">&#8594;</span></a>
+                </article>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+    <?php else: ?>
+    <!-- Subpage -->
+    <section class="he-about-intro">
+        <div class="auto-container">
+            <p class="he-overline"><?php echo htmlspecialchars($typeData['title'], ENT_QUOTES, 'UTF-8'); ?></p>
+            <h2>Explore this <span class="he-h2-accent">resource collection.</span></h2>
+            <p><?php echo htmlspecialchars($typeData['description'], ENT_QUOTES, 'UTF-8'); ?></p>
 
-			<div class="he-item-grid">
-				<?php foreach ($typeData['items'] as $item): ?>
-				<article class="he-item-card">
-					<h3><?php echo htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
-					<p><?php echo htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8'); ?></p>
-				</article>
-				<?php endforeach; ?>
-			</div>
+            <div class="he-item-grid">
+                <?php foreach ($typeData['items'] as $item): ?>
+                <article class="he-item-card">
+                    <h3><?php echo htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                    <p><?php echo htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8'); ?></p>
+                </article>
+                <?php endforeach; ?>
+            </div>
 
-			<a class="he-pill-button" href="resources.php">
-				<span>Back to resource library</span>
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<line x1="5" y1="12" x2="19" y2="12"></line>
-					<polyline points="12 5 19 12 12 19"></polyline>
-				</svg>
-			</a>
-		</div>
-	</section>
-	<?php endif; ?>
-	<?php if ($section === ''): include __DIR__ . '/components/page-cta.php'; endif; ?>
+            <a class="he-pill-button" href="<?php echo htmlspecialchars(SITE_URL . '/resources', ENT_QUOTES, 'UTF-8'); ?>">
+                <span>Back to resource library</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+        </div>
+    </section>
+    <?php endif; ?>
+    <?php if ($section === ''): include __DIR__ . '/components/page-cta.php'; endif; ?>
 </main>
 <?php require __DIR__ . '/page-footer.php'; ?>

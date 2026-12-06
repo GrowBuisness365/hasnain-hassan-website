@@ -30,7 +30,7 @@ function render_social_links()
  * $link    string  target URL
  * $wrapper string  optional extra classes for the outer element
  */
-function card_post($post, $link = 'blog-detail.php', $wrapper = '')
+function card_post($post, $link = 'blog-detail', $wrapper = '')
 {
     $link = post_url($post);
     $classes = trim('news-block_one ' . $wrapper);
@@ -55,7 +55,7 @@ function card_post($post, $link = 'blog-detail.php', $wrapper = '')
 }
 
 /** Project card used by the property-block_one layout. */
-function card_project($project, $link = 'property-detail.php')
+function card_project($project, $link = 'property-detail')
 {
     ?>
     <!-- Property Block One -->
@@ -90,7 +90,7 @@ function card_project($project, $link = 'property-detail.php')
  * $wrapClass string  extra classes for the outer element, e.g. 'style-two'
  * $innerClass string extra classes for the inner animated element
  */
-function card_project_stats($project, $link = 'property-detail.php', $wrapClass = '', $innerClass = '')
+function card_project_stats($project, $link = 'property-detail', $wrapClass = '', $innerClass = '')
 {
     $location = isset($project['stack']) ? $project['stack'] : '';
     $status   = isset($project['status']) ? $project['status'] : '';
@@ -122,7 +122,7 @@ function card_project_stats($project, $link = 'property-detail.php', $wrapClass 
  * Project card for the style-two layout, where the price line sits over the
  * image and the content ends with a "View Details" button.
  */
-function card_project_two($project, $link = 'property-detail.php')
+function card_project_two($project, $link = 'property-detail')
 {
     $stack    = isset($project['stack']) ? $project['stack'] : '';
     $status   = isset($project['status']) ? $project['status'] : '';
@@ -165,7 +165,7 @@ function card_project_two($project, $link = 'property-detail.php')
 /** Topic card used by the city-block_one layout. */
 function card_topic($topic)
 {
-    $link = isset($topic['file']) ? $topic['file'] : 'blog.php';
+    $link = isset($topic['file']) ? $topic['file'] : 'blog';
     ?>
     <!-- City Block One -->
     <div class="city-block_one">
@@ -190,7 +190,7 @@ function card_topic($topic)
  * Team member card for the swiper slides, where the grid columns on
  * card_member() are replaced by the slide wrapper.
  */
-function card_member_slide($member, $link = 'team-detail.php')
+function card_member_slide($member, $link = 'team-detail')
 {
     ?>
     <!-- Team Block One -->
@@ -259,7 +259,7 @@ function card_testimonial_video($entry)
                     <div class="testimonial-block_one-image">
                 <img loading="lazy" decoding="async" src="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($entry['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($entry['name'], ENT_QUOTES, 'UTF-8'); ?>">
                         <div class="testimonial-block_one-content">
-                            <a href="<?php echo SITE_URL; ?>/blog.php" class="lightbox-video testimonial-block_one-play"><span class="flaticon-play-1"><i class="ripple" aria-hidden="true"></i></span></a>
+                            <a href="<?php echo SITE_URL; ?>/blog" class="lightbox-video testimonial-block_one-play"><span class="flaticon-play-1"><i class="ripple" aria-hidden="true"></i></span></a>
                             <h4 class="testimonial-block_one-name"><?php echo htmlspecialchars($entry['name'], ENT_QUOTES, 'UTF-8'); ?> <span><?php echo htmlspecialchars($entry['role'], ENT_QUOTES, 'UTF-8'); ?></span></h4>
                         </div>
                     </div>
@@ -286,7 +286,7 @@ function card_testimonial_video($entry)
 }
 
 /** Team member card used by the team-block_one layout. */
-function card_member($member, $link = 'team-detail.php')
+function card_member($member, $link = 'team-detail')
 {
     ?>
     <!-- Team Block One -->
@@ -344,7 +344,7 @@ function card_testimonial($text, $author, $role, $image)
 }
 
 /** Service card used by the service-block layout. */
-function card_service($service, $link = 'service-detail.php')
+function card_service($service, $link = 'service-detail')
 {
     ?>
     <!-- Service Block -->

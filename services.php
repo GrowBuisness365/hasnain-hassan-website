@@ -113,42 +113,42 @@ $serviceFaqs = array(
 					<p class="he-card-step">01 / BUSINESS</p>
 					<h3>Business Website</h3>
 					<p>A professional site that explains your services, builds trust, and helps customers get in touch.</p>
-					<a href="/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
+					<a href="<?php echo SITE_URL; ?>/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<article class="he-catalog-card">
 					<span class="he-catalog_icon fa fa-shopping-cart" aria-hidden="true"></span>
 					<p class="he-card-step">02 / E-COMMERCE</p>
 					<h3>E-commerce Website</h3>
 					<p>An online shop planned around your products, customer journey, and checkout requirements.</p>
-					<a href="/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
+					<a href="<?php echo SITE_URL; ?>/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<article class="he-catalog-card">
 					<span class="he-catalog_icon fa fa-briefcase" aria-hidden="true"></span>
 					<p class="he-card-step">03 / PORTFOLIO</p>
 					<h3>Portfolio Website</h3>
 					<p>A polished way to present your work, skills, and case studies to potential clients or employers.</p>
-					<a href="/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
+					<a href="<?php echo SITE_URL; ?>/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<article class="he-catalog-card">
 					<span class="he-catalog_icon fa fa-bullseye" aria-hidden="true"></span>
 					<p class="he-card-step">04 / CAMPAIGNS</p>
 					<h3>Landing Page</h3>
 					<p>A focused page for one offer or campaign, with a clear message and a strong next step.</p>
-					<a href="/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
+					<a href="<?php echo SITE_URL; ?>/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<article class="he-catalog-card">
 					<span class="he-catalog_icon fa fa-wordpress" aria-hidden="true"></span>
 					<p class="he-card-step">05 / WORDPRESS</p>
 					<h3>WordPress Development</h3>
 					<p>A manageable WordPress site with custom layouts and the features your team needs to update content.</p>
-					<a href="/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
+					<a href="<?php echo SITE_URL; ?>/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<article class="he-catalog-card">
 					<span class="he-catalog_icon fa fa-refresh" aria-hidden="true"></span>
 					<p class="he-card-step">06 / REDESIGN</p>
 					<h3>Website Redesign</h3>
 					<p>Refresh an outdated site with clearer structure, responsive layouts, and a smoother visitor experience.</p>
-					<a href="/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
+					<a href="<?php echo SITE_URL; ?>/contact#contact-form">Get a quote <span aria-hidden="true">&#8594;</span></a>
 				</article>
 			</div>
 			<div class="he-service-seo-note">
@@ -216,7 +216,7 @@ $serviceFaqs = array(
 				<p class="he-overline">WHY CHOOSE ME?</p>
 				<h2 id="benefits-title">A website made to <span class="he-h2-accent">work for you.</span></h2>
 				<p>Thoughtful design and dependable development help your site make a strong first impression and support your business goals.</p>
-				<a class="he-green-link" href="/contact#contact-form">Let's discuss your website <span aria-hidden="true">&#8594;</span></a>
+				<a class="he-green-link" href="<?php echo SITE_URL; ?>/contact#contact-form">Let's discuss your website <span aria-hidden="true">&#8594;</span></a>
 			</div>
 			<div class="he-benefit-list">
 				<article>
@@ -312,7 +312,7 @@ $serviceFaqs = array(
 				<p class="he-overline">FREQUENTLY ASKED QUESTIONS</p>
 				<h2 id="service-faq-title">A few things you may want to know.</h2>
 				<p>Have another question about your project? Get in touch and tell me what you are planning.</p>
-				<a class="he-green-link" href="/contact#contact-form">Ask me a question <span aria-hidden="true">&#8594;</span></a>
+				<a class="he-green-link" href="<?php echo SITE_URL; ?>/contact#contact-form">Ask me a question <span aria-hidden="true">&#8594;</span></a>
 			</div>
 			<div class="hassan-faq-list">
 				<?php foreach ($serviceFaqs as $index => $entry): ?>
@@ -331,7 +331,7 @@ $serviceFaqs = array(
 			<h2 id="service-contact-title">Let's talk about <span class="he-h2-accent">what you need.</span></h2>
 			<p>Share your idea and I'll help you work out a practical next step.</p>
 			<div class="he-service-contact-actions">
-				<a class="he-pill-button" href="/contact#contact-form">Contact Me <span aria-hidden="true">&#8594;</span></a>
+				<a class="he-pill-button" href="<?php echo SITE_URL; ?>/contact#contact-form">Contact Me <span aria-hidden="true">&#8594;</span></a>
 				<a class="he-service-contact-link" href="https://wa.me/<?php echo htmlspecialchars($whatsappPhone, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 				<a class="he-service-contact-link" href="mailto:<?php echo htmlspecialchars(CONTACT_EMAIL, ENT_QUOTES, 'UTF-8'); ?>">Email</a>
 			</div>

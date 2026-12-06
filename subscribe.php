@@ -45,7 +45,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') 
             . '<p style="color:#777;font-size:12px;">Signed up: ' . date('Y-m-d H:i:s') . '</p>';
 
         if (mail_send(MAIL_TO_ADDRESS, $subject, $html, $email, $text)) {
-            redirect_to('index.php?subscribed=1#newsletter');
+            redirect_to(rtrim(SITE_URL, '/') . '/?subscribed=1#newsletter');
         }
 
         // Saved to the local list, but the mail had no transport. Say so rather
@@ -54,14 +54,14 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') 
     }
 
     if (empty($errors)) {
-        redirect_to('index.php?subscribed=saved#newsletter');
+        redirect_to(rtrim(SITE_URL, '/') . '/?subscribed=saved#newsletter');
     }
 } else {
-    redirect_to('index.php#newsletter');
+    redirect_to(rtrim(SITE_URL, '/') . '/#newsletter');
 }
 
 $_SESSION['newsletter_errors'] = $errors;
 if ($deliveryFailed) {
     $_SESSION['newsletter_saved'] = true;
 }
-redirect_to('index.php#newsletter');
+redirect_to(rtrim(SITE_URL, '/') . '/#newsletter');

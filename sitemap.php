@@ -1,6 +1,6 @@
 <?php
 $pageKey = 'sitemap';
-$crumbs = array(array('label' => 'Sitemap', 'file' => 'sitemap.php'));
+$crumbs = array(array('label' => 'Sitemap', 'file' => 'sitemap'));
 require __DIR__ . '/bootstrap.php';
 ?>
 <style>
@@ -143,16 +143,16 @@ require __DIR__ . '/bootstrap.php';
 			<div class="he-sitemap-section">
 				<h2>Main Pages</h2>
 				<ul>
-					<li><a href="index.php">Home</a></li>
-					<li><a href="about.php">About</a></li>
-					<li><a href="services.php">Services</a></li>
-					<li><a href="web-development.php">Web Development</a></li>
-					<li><a href="seo.php">SEO</a></li>
-					<li><a href="<?php echo SITE_URL; ?>/blog.php">Blog</a></li>
-					<li><a href="resources.php">Resources</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/">Home</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/about">About</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/services">Services</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/web-development">Web Development</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/seo">SEO</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/blog">Blog</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/resources">Resources</a></li>
 					<li><a href="<?php echo SITE_URL; ?>/contact">Contact</a></li>
-					<li><a href="faq.php">FAQ</a></li>
-					<li><a href="team.php">Our Team</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/faq">FAQ</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/team">Our Team</a></li>
 				</ul>
 			</div>
 
@@ -216,9 +216,9 @@ require __DIR__ . '/bootstrap.php';
 			<div class="he-sitemap-section">
 				<h2>Legal</h2>
 				<ul>
-					<li><a href="privacy-policy.php">Privacy Policy</a></li>
-					<li><a href="terms-and-conditions.php">Terms and Conditions</a></li>
-					<li><a href="disclaimer.php">Disclaimer</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/privacy-policy">Privacy Policy</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/terms-and-conditions">Terms and Conditions</a></li>
+					<li><a href="<?php echo SITE_URL; ?>/disclaimer">Disclaimer</a></li>
 				</ul>
 			</div>
 

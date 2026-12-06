@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/data/content.php';
 
 $pageKey = 'seo';
 $section = isset($_GET['section']) ? trim((string) $_GET['section']) : '';
-$crumbs = array(array('label' => 'SEO', 'file' => 'seo.php'));
+$crumbs = array(array('label' => 'SEO', 'file' => 'seo'));
 
 $seoSections = array(
     'seo-fundamentals' => array(

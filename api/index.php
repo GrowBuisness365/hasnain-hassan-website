@@ -2,24 +2,55 @@
 /**
  * Serverless front controller.
  *
- * Supports clean URLs for pages, services, resources, SEO topics,
- * and blog articles on Vercel.
+ * Provides clean public URLs, permanent redirects from legacy public
+ * .php URLs, and an explicit allowlist of publicly accessible pages.
  */
 
 @ob_start();
 
 $root = dirname(__DIR__);
+
 $requestUri = $_SERVER['REQUEST_URI'] ?? '/';
-$path = parse_url($requestUri, PHP_URL_PATH);
-$path = rawurldecode(trim((string) $path, '/'));
+$requestPath = parse_url($requestUri, PHP_URL_PATH);
+$rawQuery = parse_url($requestUri, PHP_URL_QUERY);
 
-// Preserve query parameters from the original URL.
-parse_str(parse_url($requestUri, PHP_URL_QUERY) ?? '', $originalQuery);
+$path = rawurldecode(trim((string) $requestPath, '/'));
 
-if ($path === '') {
-    $path = 'index.php';
+// Preserve original query parameters.
+$originalQuery = array();
+if (is_string($rawQuery) && $rawQuery !== '') {
+    parse_str($rawQuery, $originalQuery);
 }
 
+/**
+ * Send a permanent redirect without losing query parameters.
+ */
+function send_permanent_redirect($location)
+{
+    header('Location: ' . $location, true, 301);
+    exit;
+}
+
+/**
+ * Build a redirect URL while preserving the original query string.
+ */
+function redirect_with_original_query($path, $queryString)
+{
+    $location = $path;
+
+    if (is_string($queryString) && $queryString !== '') {
+        $location .= '?' . $queryString;
+    }
+
+    send_permanent_redirect($location);
+}
+
+// Homepage.
+if ($path === '') {
+    $path = 'index';
+}
+
+// Search-engine verification file.
 if ($path === 'googlee12ddec2cfc133fb.html') {
     header('Content-Type: text/plain; charset=UTF-8');
     readfile($root . '/' . $path);
@@ -33,72 +64,233 @@ if ($path === 'sitemap.xml' || $path === 'robots.txt') {
     exit;
 }
 
-// Admin directory route.
+// Admin entry point.
 if ($path === 'admin') {
     require $root . '/admin/index.php';
     exit;
 }
 
-// Split the path into segments.
-$segments = explode('/', $path);
+/*
+|--------------------------------------------------------------------------
+| Permanent redirects from old public .php URLs
+|--------------------------------------------------------------------------
+*/
+
+// Legacy public static pages.
+$legacyPages = array(
+    'index.php' => '/',
+    'about.php' => '/about',
+    'blog.php' => '/blog',
+    'contact.php' => '/contact',
+    'disclaimer.php' => '/disclaimer',
+    'faq.php' => '/faq',
+    'privacy-policy.php' => '/privacy-policy',
+    'property.php' => '/property',
+    'resources.php' => '/resources',
+    'seo.php' => '/seo',
+    'services.php' => '/services',
+    'sitemap.php' => '/sitemap',
+    'team.php' => '/team',
+    'terms-and-conditions.php' => '/terms-and-conditions',
+    'web-development.php' => '/web-development',
+);
+
+if (isset($legacyPages[$path])) {
+    redirect_with_original_query(
+        $legacyPages[$path],
+        $rawQuery
+    );
+}
+
+// Legacy blog article URL.
+if ($path === 'blog-detail.php') {
+    $slug = isset($originalQuery['slug'])
+        ? trim((string) $originalQuery['slug'])
+        : '';
+
+    if ($slug === '') {
+        redirect_with_original_query('/blog', $rawQuery);
+    }
+
+    $redirectQuery = $originalQuery;
+    unset($redirectQuery['slug']);
+
+    $location = '/blog/' . rawurlencode($slug);
+
+    if (!empty($redirectQuery)) {
+        $location .= '?' . http_build_query(
+            $redirectQuery,
+            '',
+            '&',
+            PHP_QUERY_RFC3986
+        );
+    }
+
+    send_permanent_redirect($location);
+}
+
+// Legacy service detail URL.
+if ($path === 'service-detail.php') {
+    $slug = isset($originalQuery['slug'])
+        ? trim((string) $originalQuery['slug'])
+        : '';
+
+    if ($slug === '') {
+        redirect_with_original_query('/services', $rawQuery);
+    }
+
+    $redirectQuery = $originalQuery;
+    unset($redirectQuery['slug']);
+
+    $location = '/services/service-' . rawurlencode($slug);
+
+    if (!empty($redirectQuery)) {
+        $location .= '?' . http_build_query(
+            $redirectQuery,
+            '',
+            '&',
+            PHP_QUERY_RFC3986
+        );
+    }
+
+    send_permanent_redirect($location);
+}
+
+// Legacy project and team detail PHP URLs.
+if ($path === 'property-detail.php') {
+    redirect_with_original_query('/property-detail', $rawQuery);
+}
+
+if ($path === 'team-detail.php') {
+    redirect_with_original_query('/team-detail', $rawQuery);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Resolve clean public URLs
+|--------------------------------------------------------------------------
+*/
+
+$segments = ($path === '')
+    ? array()
+    : explode('/', $path);
+
 $firstSegment = $segments[0] ?? '';
 $rest = array_slice($segments, 1);
 
 $targetFile = null;
 $queryParams = array();
 
-if ($firstSegment === 'blog' && !empty($rest[0]) && count($rest) === 1) {
-    // /blog/<article-slug> -> blog-detail.php?slug=<article-slug>
+// Clean blog article URL: /blog/<slug>
+if (
+    $firstSegment === 'blog'
+    && !empty($rest[0])
+    && count($rest) === 1
+) {
     $targetFile = 'blog-detail.php';
     $queryParams['slug'] = $rest[0];
 
-} elseif ($firstSegment === 'services' && !empty($rest[0]) && count($rest) === 1) {
-    // /services/service-<slug> -> service-detail.php?slug=<slug>
+// Clean service URL: /services/<slug>
+} elseif (
+    $firstSegment === 'services'
+    && !empty($rest[0])
+    && count($rest) === 1
+) {
     $targetFile = 'service-detail.php';
-    $queryParams['slug'] = (strpos($rest[0], 'service-') === 0)
+
+    $queryParams['slug'] = (
+        strpos($rest[0], 'service-') === 0
+    )
         ? substr($rest[0], strlen('service-'))
         : $rest[0];
 
-} elseif ($firstSegment === 'web-development' && !empty($rest[0]) && count($rest) === 1) {
-    // /web-development/<topic> -> web-development.php?section=<topic>
+// Clean web-development topic URL.
+} elseif (
+    $firstSegment === 'web-development'
+    && !empty($rest[0])
+    && count($rest) === 1
+) {
     $targetFile = 'web-development.php';
-    $queryParams['section'] = (strpos($rest[0], 'web-development-') === 0)
+
+    $queryParams['section'] = (
+        strpos($rest[0], 'web-development-') === 0
+    )
         ? substr($rest[0], strlen('web-development-'))
         : $rest[0];
 
-} elseif ($firstSegment === 'seo' && !empty($rest[0]) && count($rest) === 1) {
-    // /seo/<topic> -> seo.php?section=<topic>
+// Clean SEO topic URL.
+} elseif (
+    $firstSegment === 'seo'
+    && !empty($rest[0])
+    && count($rest) === 1
+) {
     $targetFile = 'seo.php';
-    $queryParams['section'] = (strpos($rest[0], 'seo-') === 0)
+
+    $queryParams['section'] = (
+        strpos($rest[0], 'seo-') === 0
+    )
         ? substr($rest[0], strlen('seo-'))
         : $rest[0];
 
-} elseif ($firstSegment === 'resources' && !empty($rest[0]) && count($rest) === 1) {
-    // /resources/<type> -> resources.php?type=<type>
+// Clean resource category URL.
+} elseif (
+    $firstSegment === 'resources'
+    && !empty($rest[0])
+    && count($rest) === 1
+) {
     $targetFile = 'resources.php';
-    $queryParams['type'] = (strpos($rest[0], 'resource-') === 0)
+
+    $queryParams['type'] = (
+        strpos($rest[0], 'resource-') === 0
+    )
         ? substr($rest[0], strlen('resource-'))
         : $rest[0];
 
-} elseif (preg_match('/^[a-zA-Z0-9_-]+(\.php)?$/', $firstSegment)) {
-    // Single segment: /about -> about.php
-    $targetFile = (substr($firstSegment, -4) === '.php')
-        ? $firstSegment
-        : $firstSegment . '.php';
+// Existing project detail URL.
+} elseif (
+    $path === 'property-detail'
+) {
+    $targetFile = 'property-detail.php';
 
+// Existing team detail URL.
+} elseif (
+    $path === 'team-detail'
+) {
+    $targetFile = 'team-detail.php';
+
+// Explicit public page allowlist.
 } else {
-    http_response_code(404);
-    require $root . '/not-found.php';
-    exit;
+    $publicPages = array(
+        'index' => 'index.php',
+        'about' => 'about.php',
+        'blog' => 'blog.php',
+        'contact' => 'contact.php',
+        'disclaimer' => 'disclaimer.php',
+        'faq' => 'faq.php',
+        'privacy-policy' => 'privacy-policy.php',
+        'property' => 'property.php',
+        'resources' => 'resources.php',
+        'seo' => 'seo.php',
+        'services' => 'services.php',
+        'sitemap' => 'sitemap.php',
+        'team' => 'team.php',
+        'terms-and-conditions' => 'terms-and-conditions.php',
+        'web-development' => 'web-development.php',
+    );
+
+    if (count($segments) === 1 && isset($publicPages[$path])) {
+        $targetFile = $publicPages[$path];
+    }
 }
 
+// Reject every route not explicitly supported.
 if ($targetFile === null || !is_file($root . '/' . $targetFile)) {
     http_response_code(404);
     require $root . '/not-found.php';
     exit;
 }
 
-// Preserve existing query parameters and apply route parameters.
+// Preserve original query parameters and apply route parameters.
 $_GET = array_merge($originalQuery, $queryParams);
 $_SERVER['QUERY_STRING'] = http_build_query($_GET);
 

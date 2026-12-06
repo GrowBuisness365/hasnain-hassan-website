@@ -5,7 +5,7 @@ $pageCtas = array(
         'title' => 'Need practical help with',
         'accent' => 'your website?',
         'text' => 'Explore website development and SEO services shaped around your goals.',
-        'href' => 'services.php',
+        'href' => SITE_URL . '/services',
         'label' => 'Explore services',
     ),
     'blog-detail' => array(
@@ -13,7 +13,7 @@ $pageCtas = array(
         'title' => 'Need help with your',
         'accent' => 'website or SEO?',
         'text' => 'Tell us what you are working on and we can discuss a useful next step.',
-        'href' => '/contact#contact-form',
+        'href' => SITE_URL . '/contact#contact-form',
         'label' => 'Discuss your project',
     ),
     'team' => array(
@@ -21,7 +21,7 @@ $pageCtas = array(
         'title' => 'Looking for web development',
         'accent' => 'or SEO support?',
         'text' => 'Share your goals with Webgrowth and start a project conversation.',
-        'href' => '/contact#contact-form',
+        'href' => SITE_URL . '/contact#contact-form',
         'label' => 'Contact us',
     ),
     'team-detail' => array(
@@ -29,7 +29,7 @@ $pageCtas = array(
         'title' => 'Explore practical',
         'accent' => 'website insights.',
         'text' => 'Browse articles and guides from Webgrowth contributors.',
-        'href' => 'blog.php',
+        'href' => SITE_URL . '/blog',
         'label' => 'Read articles',
     ),
     'property' => array(
@@ -37,7 +37,7 @@ $pageCtas = array(
         'title' => "Let's discuss your",
         'accent' => 'next build.',
         'text' => 'Get in touch to talk through a website project, its goals, and the right approach.',
-        'href' => '/contact#contact-form',
+        'href' => SITE_URL . '/contact#contact-form',
         'label' => 'Discuss a project',
     ),
     'property-detail' => array(
@@ -45,7 +45,7 @@ $pageCtas = array(
         'title' => 'Have an idea for',
         'accent' => 'your own website?',
         'text' => 'Tell us about your goals and the functionality you need.',
-        'href' => '/contact#contact-form',
+        'href' => SITE_URL . '/contact#contact-form',
         'label' => 'Get in touch',
     ),
     'service-detail' => array(
@@ -53,7 +53,7 @@ $pageCtas = array(
         'title' => "Let's plan your",
         'accent' => 'next step.',
         'text' => 'Share your requirements and get a clear project discussion started.',
-        'href' => '/contact#contact-form',
+        'href' => SITE_URL . '/contact#contact-form',
         'label' => 'Request a consultation',
     ),
     'web-development' => array(
@@ -61,7 +61,7 @@ $pageCtas = array(
         'title' => 'Build a website that',
         'accent' => 'fits your goals.',
         'text' => 'Discuss your website requirements with Webgrowth.',
-        'href' => '/contact#contact-form',
+        'href' => SITE_URL . '/contact#contact-form',
         'label' => 'Contact us',
     ),
     'seo' => array(
@@ -69,7 +69,7 @@ $pageCtas = array(
         'title' => 'Make your website',
         'accent' => 'easier to find.',
         'text' => 'Talk with Webgrowth about practical search optimization.',
-        'href' => '/contact#contact-form',
+        'href' => SITE_URL . '/contact#contact-form',
         'label' => 'Discuss SEO',
     ),
     'resources' => array(
@@ -77,7 +77,7 @@ $pageCtas = array(
         'title' => 'Need a hand with',
         'accent' => 'your website?',
         'text' => 'We can help you plan development, performance, and search improvements.',
-        'href' => '/contact#contact-form',
+        'href' => SITE_URL . '/contact#contact-form',
         'label' => 'Contact us',
     ),
     'sitemap' => array(
@@ -85,7 +85,7 @@ $pageCtas = array(
         'title' => 'Find the right',
         'accent' => 'next step.',
         'text' => 'Explore our website services or contact us with a specific question.',
-        'href' => 'services.php',
+        'href' => SITE_URL . '/services',
         'label' => 'Explore services',
     ),
 );

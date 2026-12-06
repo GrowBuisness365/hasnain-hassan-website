@@ -28,7 +28,7 @@ require __DIR__ . '/bootstrap.php';
 <p class="he-overline">NEED MORE INFORMATION?</p>
 <h2 id="faq-contact-title">Let's discuss <span class="he-h2-accent">your project.</span></h2>
 <p>Share your goals and we can talk through a practical next step.</p>
-<a class="he-pill-button" href="/contact#contact-form">Contact us <span aria-hidden="true">&#8594;</span></a>
+<a class="he-pill-button" href="<?php echo SITE_URL; ?>/contact#contact-form">Contact us <span aria-hidden="true">&#8594;</span></a>
 </div>
 </section>
 </main>

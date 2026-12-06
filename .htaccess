@@ -1,3 +1,4 @@
+
 Options -Indexes
 DirectoryIndex index.php
 ErrorDocument 404 /webgrowth/not-found.php
@@ -11,6 +12,69 @@ SetEnv CMS_ADMIN_PASSWORD_HASH "$2y$12$FKsrf7bgbi4M1SHNZLJYUONU7iIZRaD1anNoVSKI6
 
     # Block direct access to private CMS storage.
     RewriteRule ^assets/storage/ - [F,L]
+
+    # Homepage.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteRule ^index\.php$ /webgrowth/ [R=301,END]
+
+    # Public static pages.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteRule ^(about|blog|contact|disclaimer|faq|privacy-policy|property|resources|seo|services|sitemap|team|terms-and-conditions|web-development)\.php$ /webgrowth/$1 [R=301,END]
+
+    # Old blog article URLs: slug first, with tracking parameters.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} ^slug=([^&]+)&(.+)$
+    RewriteRule ^blog-detail\.php$ /webgrowth/blog/%1?%2 [R=301,END]
+
+    # Old blog article URLs: slug in the middle.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} ^(.+)&slug=([^&]+)&(.+)$
+    RewriteRule ^blog-detail\.php$ /webgrowth/blog/%2?%1&%3 [R=301,END]
+
+    # Old blog article URLs: slug last.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} ^(.+)&slug=([^&]+)$
+    RewriteRule ^blog-detail\.php$ /webgrowth/blog/%2?%1 [R=301,END]
+
+    # Old blog article URLs: slug only.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} ^slug=([^&]+)$
+    RewriteRule ^blog-detail\.php$ /webgrowth/blog/%1 [R=301,END,QSD]
+
+    # Old blog detail URL without a slug.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteRule ^blog-detail\.php$ /webgrowth/blog [R=301,END]
+
+    # Old service detail URLs: slug first, with tracking parameters.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} ^slug=([^&]+)&(.+)$
+    RewriteRule ^service-detail\.php$ /webgrowth/services/service-%1?%2 [R=301,END]
+
+    # Old service detail URLs: slug in the middle.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} ^(.+)&slug=([^&]+)&(.+)$
+    RewriteRule ^service-detail\.php$ /webgrowth/services/service-%2?%1&%3 [R=301,END]
+
+    # Old service detail URLs: slug last.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} ^(.+)&slug=([^&]+)$
+    RewriteRule ^service-detail\.php$ /webgrowth/services/service-%2?%1 [R=301,END]
+
+    # Old service detail URLs: slug only.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} ^slug=([^&]+)$
+    RewriteRule ^service-detail\.php$ /webgrowth/services/service-%1 [R=301,END,QSD]
+
+    # Old service detail URL without a slug.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteRule ^service-detail\.php$ /webgrowth/services [R=301,END]
+
+    # Old property and team detail URLs.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteRule ^property-detail\.php$ /webgrowth/property-detail [R=301,END]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteRule ^team-detail\.php$ /webgrowth/team-detail [R=301,END]
 
     # Clean blog article URLs.
     RewriteRule ^blog/([^/]+)/?$ blog-detail.php?slug=$1 [END,QSA]

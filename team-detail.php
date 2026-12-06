@@ -17,7 +17,7 @@ foreach ($team as $candidate) {
 }
 
 $pageKey = 'team-detail';
-$crumbs = array(array('label' => 'Our Team', 'file' => 'team.php'));
+$crumbs = array(array('label' => 'Our Team', 'file' => 'team'));
 if ($member === null) {
     http_response_code(404);
     $pageKey = 'not-found';

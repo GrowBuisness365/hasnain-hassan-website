@@ -72,7 +72,7 @@ function schema_site_graph()
         'publisher'       => array('@id' => SITE_URL . '/#organization'),
         'potentialAction' => array(
             '@type'       => 'SearchAction',
-            'target'      => SITE_URL . '/blog.php?q={search_term}',
+            'target'      => SITE_URL . '/blog?q={search_term}',
             'query-input' => 'required name=search_term',
         ),
     );

@@ -192,14 +192,14 @@ function project_url($project)
 
 /** Topic archive shown in blog sidebars. */
 $categories = array(
-    array('name' => 'Architecture', 'count' => 3, 'file' => 'blog.php'),
-    array('name' => 'Databases',    'count' => 2, 'file' => 'blog.php'),
-    array('name' => 'Frontend',     'count' => 1, 'file' => 'blog.php'),
-    array('name' => 'DevOps',       'count' => 2, 'file' => 'blog.php'),
-    array('name' => 'Security',     'count' => 1, 'file' => 'blog.php'),
-    array('name' => 'Testing',      'count' => 1,  'file' => 'blog.php'),
-    array('name' => 'Career',       'count' => 1,  'file' => 'blog.php'),
-    array('name' => 'Programming',  'count' => 1,  'file' => 'blog.php'),
+    array('name' => 'Architecture', 'count' => 3, 'file' => 'blog'),
+    array('name' => 'Databases',    'count' => 2, 'file' => 'blog'),
+    array('name' => 'Frontend',     'count' => 1, 'file' => 'blog'),
+    array('name' => 'DevOps',       'count' => 2, 'file' => 'blog'),
+    array('name' => 'Security',     'count' => 1, 'file' => 'blog'),
+    array('name' => 'Testing',      'count' => 1,  'file' => 'blog'),
+    array('name' => 'Career',       'count' => 1,  'file' => 'blog'),
+    array('name' => 'Programming',  'count' => 1,  'file' => 'blog'),
 );
 
 /** Contributors. */
@@ -407,28 +407,28 @@ $topics = array(
         'articles' => 3,
         'text'     => 'Service boundaries, data flow, caching and the failure modes nobody writes down until they page you.',
         'image'    => 'assets/images/hero/architecture.svg',
-        'file'     => 'blog.php',
+        'file'     => 'blog',
     ),
     array(
         'name'     => 'Databases',
         'articles' => 2,
         'text'     => 'Schema design, indexing, migrations and query plans read straight from production incidents.',
         'image'    => 'assets/images/hero/database.svg',
-        'file'     => 'blog.php',
+        'file'     => 'blog',
     ),
     array(
         'name'     => 'DevOps',
         'articles' => 2,
         'text'     => 'Pipelines, deployment strategy, observability and incident response for small platform teams.',
         'image'    => 'assets/images/hero/pipeline.svg',
-        'file'     => 'blog.php',
+        'file'     => 'blog',
     ),
     array(
         'name'     => 'Security',
         'articles' => 1,
         'text'     => 'Authentication, session handling, secret storage and the review comments that keep you up at night.',
         'image'    => 'assets/images/hero/security.svg',
-        'file'     => 'blog.php',
+        'file'     => 'blog',
     ),
 );
 

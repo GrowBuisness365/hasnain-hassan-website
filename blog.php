@@ -63,7 +63,7 @@ if ($topic !== '') {
     $pageDesc = 'Browse ' . $topic . ' articles from Webgrowth, with practical guidance, examples, and implementation details.';
     $canonical = SITE_URL . '/blog?topic=' . rawurlencode($topic);
     $crumbs = array(
-        array('label' => 'Blog', 'file' => 'blog.php'),
+        array('label' => 'Blog', 'file' => 'blog'),
         array('label' => $topic)
     );
 } elseif ($searchQuery !== '') {
@@ -71,7 +71,7 @@ if ($topic !== '') {
     $pageDesc = 'Search results for "' . $searchQuery . '" on Webgrowth.';
     $canonical = SITE_URL . '/blog?q=' . rawurlencode($searchQuery);
     $crumbs = array(
-        array('label' => 'Blog', 'file' => 'blog.php'),
+        array('label' => 'Blog', 'file' => 'blog'),
         array('label' => 'Search')
     );
 } else {
@@ -218,7 +218,7 @@ if ($topic !== '') {
     </div>
 
     <?php if ($topic === ''): ?>
-    <form class="he-blog-search" action="<?php echo SITE_URL; ?>/blog.php" method="get" aria-label="Search articles">
+    <form class="he-blog-search" action="<?php echo SITE_URL; ?>/blog" method="get" aria-label="Search articles">
         <input
             type="search"
             name="q"
@@ -230,12 +230,12 @@ if ($topic !== '') {
     <?php endif; ?>
 
     <nav class="he-blog-topics" aria-label="Filter articles by topic">
-        <a class="<?php echo $topic === '' ? 'is-active' : ''; ?>" href="<?php echo SITE_URL; ?>/blog.php">All writing</a>
+        <a class="<?php echo $topic === '' ? 'is-active' : ''; ?>" href="<?php echo SITE_URL; ?>/blog">All writing</a>
 
         <?php foreach ($validTopics as $blogTopic): ?>
             <a
                 class="<?php echo strcasecmp($topic, $blogTopic) === 0 ? 'is-active' : ''; ?>"
-                href="<?php echo SITE_URL; ?>/blog.php?topic=<?php echo rawurlencode($blogTopic); ?>"
+                href="<?php echo SITE_URL; ?>/blog?topic=<?php echo rawurlencode($blogTopic); ?>"
             ><?php echo htmlspecialchars($blogTopic, ENT_QUOTES, 'UTF-8'); ?></a>
         <?php endforeach; ?>
     </nav>
@@ -243,7 +243,7 @@ if ($topic !== '') {
     <?php if (empty($pagePosts)): ?>
         <p class="he-blog-empty">
             There are no articles matching your criteria.
-            <a href="<?php echo SITE_URL; ?>/blog.php">Browse all writing</a>.
+            <a href="<?php echo SITE_URL; ?>/blog">Browse all writing</a>.
         </p>
     <?php else: ?>
         <div class="he-journal-grid">
@@ -285,19 +285,19 @@ if ($topic !== '') {
         <nav class="he-blog-pagination" aria-label="Pagination">
 
             <?php if ($currentPage > 1): ?>
-                <a href="<?php echo SITE_URL; ?>/blog.php<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?><?php echo ($topic !== '' || $searchQuery !== '') ? '&' : '?'; ?>page=<?php echo $currentPage - 1; ?>">Previous</a>
+                <a href="<?php echo SITE_URL; ?>/blog<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?><?php echo ($topic !== '' || $searchQuery !== '') ? '&' : '?'; ?>page=<?php echo $currentPage - 1; ?>">Previous</a>
             <?php endif; ?>
 
             <?php for ($p = 1; $p <= $totalPages; $p++): ?>
                 <?php if ($p === $currentPage): ?>
                     <span class="current"><?php echo $p; ?></span>
                 <?php else: ?>
-                    <a href="<?php echo SITE_URL; ?>/blog.php<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?><?php echo ($topic !== '' || $searchQuery !== '') ? '&' : '?'; ?>page=<?php echo $p; ?>"><?php echo $p; ?></a>
+                    <a href="<?php echo SITE_URL; ?>/blog<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?><?php echo ($topic !== '' || $searchQuery !== '') ? '&' : '?'; ?>page=<?php echo $p; ?>"><?php echo $p; ?></a>
                 <?php endif; ?>
             <?php endfor; ?>
 
             <?php if ($currentPage < $totalPages): ?>
-                <a href="<?php echo SITE_URL; ?>/blog.php<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?><?php echo ($topic !== '' || $searchQuery !== '') ? '&' : '?'; ?>page=<?php echo $currentPage + 1; ?>">Next</a>
+                <a href="<?php echo SITE_URL; ?>/blog<?php echo $topic !== '' ? '?topic=' . rawurlencode($topic) : ''; ?><?php echo $searchQuery !== '' ? ($topic !== '' ? '&' : '?') . 'q=' . rawurlencode($searchQuery) : ''; ?><?php echo ($topic !== '' || $searchQuery !== '') ? '&' : '?'; ?>page=<?php echo $currentPage + 1; ?>">Next</a>
             <?php endif; ?>
 
         </nav>

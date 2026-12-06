@@ -32,7 +32,7 @@ $aboutCapabilities = array(
         'number' => '05',
         'title' => 'Digital Marketing',
         'text' => 'Search-led content and practical digital strategy to help your business reach the right audience online.',
-        'href' => 'seo.php',
+        'href' => 'seo',
     ),
 );
 
@@ -57,7 +57,7 @@ foreach ($projects as $project) {
                 <h2 id="about-who-title">A focused partner for <span>your digital work.</span></h2>
                 <p>Webgrowth works with businesses to plan, build, and improve useful websites. We combine development, search foundations, and clear communication so every project has a purposeful direction.</p>
                 <p>From a new WordPress site to custom PHP development or an SEO review, our aim is to make the work understandable, dependable, and shaped around real business needs.</p>
-                <a class="he-about-inline-link" href="services.php">Explore our services <span aria-hidden="true">&#8594;</span></a>
+                <a class="he-about-inline-link" href="<?php echo SITE_URL; ?>/services">Explore our services <span aria-hidden="true">&#8594;</span></a>
             </div>
         </div>
     </section>
@@ -119,7 +119,7 @@ foreach ($projects as $project) {
                 <p class="he-about-founder_role">Website Development &amp; SEO</p>
                 <p>Our team brings together practical expertise across website development, WordPress, PHP, and search optimization to help businesses strengthen their digital presence.</p>
                 <p>We value careful implementation and clear communication, so clients understand what is being built and why.</p>
-                <a class="he-about-inline-link" href="team.php">Meet the team <span aria-hidden="true">&#8594;</span></a>
+                <a class="he-about-inline-link" href="<?php echo SITE_URL; ?>/team">Meet the team <span aria-hidden="true">&#8594;</span></a>
             </div>
         </div>
     </section>
@@ -162,7 +162,7 @@ foreach ($projects as $project) {
                     <p class="he-about-eyebrow">OUR PROJECTS &amp; EXPERIENCE</p>
                     <h2 id="about-projects-title">Experience made visible <span>through the work.</span></h2>
                 </div>
-                <a class="he-about-inline-link" href="property.php">View all projects <span aria-hidden="true">&#8594;</span></a>
+                <a class="he-about-inline-link" href="<?php echo SITE_URL; ?>/property">View all projects <span aria-hidden="true">&#8594;</span></a>
             </div>
             <div class="he-about-projects_grid">
                 <?php foreach ($aboutProjects as $project): ?>
@@ -187,7 +187,7 @@ foreach ($projects as $project) {
             <p class="he-overline">YOUR NEXT STEP STARTS HERE</p>
             <h2 id="about-cta-title">Ready to <span class="he-h2-accent">grow your</span> business online?</h2>
             <p>Share your goals and we'll help you identify a practical place to begin.</p>
-            <a class="he-pill-button" href="/contact#contact-form">
+            <a class="he-pill-button" href="<?php echo SITE_URL; ?>/contact#contact-form">
                 <span>Book a consultation</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>

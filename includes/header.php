@@ -5,7 +5,7 @@ $current = isset($current) ? $current : $pageKey;
 <header class="hassan-site-header he-service-header" id="site-header">
 	<div class="he-topbar"><div class="auto-container he-topbar_inner"><p>Web development &amp; SEO services</p><a href="mailto:<?php echo htmlspecialchars(CONTACT_EMAIL, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(CONTACT_EMAIL, ENT_QUOTES, 'UTF-8'); ?></a><span>Thoughtful digital work for growing businesses</span></div></div>
 	<div class="auto-container hassan-site-header_inner">
-		<a class="hassan-site-brand" href="<?php echo SITE_URL; ?>/index.php" aria-label="Webgrowth home">
+		<a class="hassan-site-brand" href="<?php echo SITE_URL; ?>/" aria-label="Webgrowth home">
 			<img src="<?php echo SITE_URL; ?>/assets/images/<?php echo rawurlencode(LOGO_LIGHT); ?>?v=webgrowth-logo-1" width="240" height="60" alt="Webgrowth">
 		</a>
 		<nav class="hassan-primary-nav" aria-label="Main navigation">

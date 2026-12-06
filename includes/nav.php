@@ -3,6 +3,7 @@
  * Primary navigation with dropdown menus for Services, Web Development, SEO and Resources.
  * Shared by desktop and mobile headers.
  */
+
 $current = isset($current) ? $current : basename($_SERVER['PHP_SELF'], '.php');
 
 // Determine the active section for highlighting parent items when a child page is active.
@@ -23,24 +24,26 @@ $activeSections = array(
     'sitemap' => 'resources',
     'faq' => 'resources',
 );
+
 $activeSection = $activeSections[$current] ?? $current;
+
 $currentQuery = array();
 parse_str(isset($_SERVER['QUERY_STRING']) ? $_SERVER['QUERY_STRING'] : '', $currentQuery);
 
 $navItems = array(
     array(
         'label' => 'Home',
-        'file' => SITE_URL . '/index.php',
+        'file' => SITE_URL . '/',
         'key' => 'index',
     ),
     array(
         'label' => 'About',
-        'file' => SITE_URL . '/about.php',
+        'file' => SITE_URL . '/about',
         'key' => 'about',
     ),
     array(
         'label' => 'Services',
-        'file' => SITE_URL . '/services.php',
+        'file' => SITE_URL . '/services',
         'key' => 'services',
         'dropdown' => array(
             array('label' => 'Website Development', 'file' => SITE_URL . '/services/service-website-development', 'icon' => 'fa-solid fa-laptop-code'),
@@ -55,7 +58,7 @@ $navItems = array(
     ),
     array(
         'label' => 'Web Development',
-        'file' => SITE_URL . '/web-development.php',
+        'file' => SITE_URL . '/web-development',
         'key' => 'web-development',
         'dropdown' => array(
             array('label' => 'PHP Development', 'file' => SITE_URL . '/web-development/web-development-php', 'icon' => 'fa-solid fa-server'),
@@ -70,7 +73,7 @@ $navItems = array(
     ),
     array(
         'label' => 'SEO',
-        'file' => SITE_URL . '/seo.php',
+        'file' => SITE_URL . '/seo',
         'key' => 'seo',
         'dropdown' => array(
             array('label' => 'SEO Fundamentals', 'file' => SITE_URL . '/seo/seo-seo-fundamentals', 'icon' => 'fa-solid fa-book-open'),
@@ -89,12 +92,12 @@ $navItems = array(
     ),
     array(
         'label' => 'Blog',
-        'file' => SITE_URL . '/blog.php',
+        'file' => SITE_URL . '/blog',
         'key' => 'blog',
     ),
     array(
         'label' => 'Resources',
-        'file' => SITE_URL . '/resources.php',
+        'file' => SITE_URL . '/resources',
         'key' => 'resources',
         'dropdown' => array(
             array('label' => 'SEO Checklists', 'file' => SITE_URL . '/resources/resource-seo-checklists', 'icon' => 'fa-solid fa-list-check'),
@@ -116,38 +119,85 @@ $navItems = array(
     ),
 );
 ?>
+
 <ul class="hassan-nav_list">
-    <?php foreach ($navItems as $item): 
-        $isActive = in_array($current, isset($item['pages']) ? $item['pages'] : array($item['key']), true);
+    <?php foreach ($navItems as $item):
+        $isActive = in_array(
+            $current,
+            isset($item['pages']) ? $item['pages'] : array($item['key']),
+            true
+        );
+
         $isSectionActive = isset($item['key']) && $item['key'] === $activeSection;
         $hasDropdown = !empty($item['dropdown']);
     ?>
     <li class="<?php echo ($isActive || $isSectionActive) ? 'is-active' : ''; ?><?php echo $hasDropdown ? ' has-dropdown' : ''; ?>">
-        <a<?php echo ($isActive || $isSectionActive) ? ' aria-current="page"' : ''; ?> href="<?php echo htmlspecialchars($item['file'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+        <a<?php echo ($isActive || $isSectionActive) ? ' aria-current="page"' : ''; ?>
+            href="<?php echo htmlspecialchars($item['file'], ENT_QUOTES, 'UTF-8'); ?>">
+            <?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?>
+        </a>
+
         <?php if ($hasDropdown): ?>
         <details class="hassan-nav_submenu">
-            <summary aria-label="<?php echo htmlspecialchars('Toggle ' . $item['label'] . ' submenu', ENT_QUOTES, 'UTF-8'); ?>"><span aria-hidden="true"></span></summary>
+            <summary aria-label="<?php echo htmlspecialchars('Toggle ' . $item['label'] . ' submenu', ENT_QUOTES, 'UTF-8'); ?>">
+                <span aria-hidden="true"></span>
+            </summary>
+
             <ul class="hassan-nav_dropdown">
-            <?php foreach ($item['dropdown'] as $child): 
-                $childPath = (string) parse_url($child['file'], PHP_URL_PATH);
-                $childQuery = array();
-                parse_str((string) parse_url($child['file'], PHP_URL_QUERY), $childQuery);
-                $childSegments = explode('/', trim($childPath, '/'));
-                $childParent = $childSegments[0] ?? '';
-                $childSlug = $childSegments[1] ?? '';
-                $prettyChildRoutes = array(
-                    'services' => array('prefix' => 'service-', 'page' => 'service-detail', 'param' => 'slug'),
-                    'web-development' => array('prefix' => 'web-development-', 'page' => 'web-development', 'param' => 'section'),
-                    'seo' => array('prefix' => 'seo-', 'page' => 'seo', 'param' => 'section'),
-                    'resources' => array('prefix' => 'resource-', 'page' => 'resources', 'param' => 'type'),
-                );
-                $route = $prettyChildRoutes[$childParent] ?? null;
-                $childActive = $route !== null && strpos($childSlug, $route['prefix']) === 0
-                    ? ($current === $route['page'] && isset($_GET[$route['param']]) && $_GET[$route['param']] === substr($childSlug, strlen($route['prefix'])))
-                    : (($current === pathinfo($childPath, PATHINFO_FILENAME)) && !array_diff_assoc($childQuery, $currentQuery));
-            ?>
-            <li<?php echo $childActive ? ' class="is-active"' : ''; ?>><a<?php echo $childActive ? ' aria-current="page"' : ''; ?> href="<?php echo htmlspecialchars($child['file'], ENT_QUOTES, 'UTF-8'); ?>"><i class="hassan-nav_icon <?php echo htmlspecialchars($child['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></i><?php echo htmlspecialchars($child['label'], ENT_QUOTES, 'UTF-8'); ?></a></li>
-            <?php endforeach; ?>
+                <?php foreach ($item['dropdown'] as $child):
+                    $childPath = (string) parse_url($child['file'], PHP_URL_PATH);
+
+                    $childQuery = array();
+                    parse_str((string) parse_url($child['file'], PHP_URL_QUERY), $childQuery);
+
+                    $childSegments = explode('/', trim($childPath, '/'));
+                    $childParent = $childSegments[0] ?? '';
+                    $childSlug = $childSegments[1] ?? '';
+
+                    $prettyChildRoutes = array(
+                        'services' => array(
+                            'prefix' => 'service-',
+                            'page' => 'service-detail',
+                            'param' => 'slug',
+                        ),
+                        'web-development' => array(
+                            'prefix' => 'web-development-',
+                            'page' => 'web-development',
+                            'param' => 'section',
+                        ),
+                        'seo' => array(
+                            'prefix' => 'seo-',
+                            'page' => 'seo',
+                            'param' => 'section',
+                        ),
+                        'resources' => array(
+                            'prefix' => 'resource-',
+                            'page' => 'resources',
+                            'param' => 'type',
+                        ),
+                    );
+
+                    $route = $prettyChildRoutes[$childParent] ?? null;
+
+                    $childActive = $route !== null && strpos($childSlug, $route['prefix']) === 0
+                        ? (
+                            $current === $route['page']
+                            && isset($_GET[$route['param']])
+                            && $_GET[$route['param']] === substr($childSlug, strlen($route['prefix']))
+                        )
+                        : (
+                            $current === pathinfo($childPath, PATHINFO_FILENAME)
+                            && !array_diff_assoc($childQuery, $currentQuery)
+                        );
+                ?>
+                <li<?php echo $childActive ? ' class="is-active"' : ''; ?>>
+                    <a<?php echo $childActive ? ' aria-current="page"' : ''; ?>
+                        href="<?php echo htmlspecialchars($child['file'], ENT_QUOTES, 'UTF-8'); ?>">
+                        <i class="hassan-nav_icon <?php echo htmlspecialchars($child['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></i>
+                        <?php echo htmlspecialchars($child['label'], ENT_QUOTES, 'UTF-8'); ?>
+                    </a>
+                </li>
+                <?php endforeach; ?>
             </ul>
         </details>
         <?php endif; ?>

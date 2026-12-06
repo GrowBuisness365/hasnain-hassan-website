@@ -1,6 +1,6 @@
 <?php
 $pageKey = 'disclaimer';
-$crumbs = array(array('label' => 'Disclaimer', 'file' => 'disclaimer.php'));
+$crumbs = array(array('label' => 'Disclaimer', 'file' => 'disclaimer'));
 require __DIR__ . '/bootstrap.php';
 ?>
 <style>

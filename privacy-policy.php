@@ -1,6 +1,6 @@
 <?php
 $pageKey = 'privacy-policy';
-$crumbs = array(array('label' => 'Privacy Policy', 'file' => 'privacy-policy.php'));
+$crumbs = array(array('label' => 'Privacy Policy', 'file' => 'privacy-policy'));
 require __DIR__ . '/bootstrap.php';
 ?>
 <style>

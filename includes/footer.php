@@ -7,7 +7,7 @@ require_once __DIR__ . '/newsletter.php';
 		<div class="auto-container">
 			<div class="hassan-footer_grid">
 				<div class="hassan-footer_brand">
-					<a class="footer-logo" href="<?php echo SITE_URL; ?>/index.php" aria-label="Webgrowth home">
+					<a class="footer-logo" href="<?php echo SITE_URL; ?>/" aria-label="Webgrowth home">
 						<img src="<?php echo SITE_URL; ?>/assets/images/<?php echo rawurlencode(LOGO_FOOTER); ?>?v=webgrowth-footer-1" width="240" height="60" alt="<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 					</a>
 					<p class="footer-text"><?php echo htmlspecialchars(content_section('footer.about', $footer_about), ENT_QUOTES, 'UTF-8'); ?></p>

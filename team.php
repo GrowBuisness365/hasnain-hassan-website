@@ -18,14 +18,14 @@ require __DIR__ . '/bootstrap.php';
 			<div class="he-journal-grid">
 				<?php foreach ($team as $member): ?>
 				<article>
-					<a class="he-journal-image" href="team-detail.php?author=<?php echo rawurlencode($member['name']); ?>">
+					<a class="he-journal-image" href="team-detail?author=<?php echo rawurlencode($member['name']); ?>">
 						<img src="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($member['image'], ENT_QUOTES, 'UTF-8'); ?>" width="400" height="400" loading="lazy" decoding="async" alt="Portrait of <?php echo htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8'); ?>">
 						<span><?php echo htmlspecialchars($member['role'], ENT_QUOTES, 'UTF-8'); ?></span>
 					</a>
 					<div class="he-journal-content">
-						<h3><a href="team-detail.php?author=<?php echo rawurlencode($member['name']); ?>"><?php echo htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8'); ?></a></h3>
+						<h3><a href="team-detail?author=<?php echo rawurlencode($member['name']); ?>"><?php echo htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8'); ?></a></h3>
 						<p><?php echo htmlspecialchars($member['bio'], ENT_QUOTES, 'UTF-8'); ?></p>
-						<a class="he-green-link" href="team-detail.php?author=<?php echo rawurlencode($member['name']); ?>">View profile <span aria-hidden="true">&#8594;</span></a>
+						<a class="he-green-link" href="team-detail?author=<?php echo rawurlencode($member['name']); ?>">View profile <span aria-hidden="true">&#8594;</span></a>
 					</div>
 				</article>
 				<?php endforeach; ?>

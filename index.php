@@ -551,14 +551,14 @@ $homePosts = array_slice($posts, 0, 3);
 				<h1 id="home-title">Web Development Services &amp; SEO Services to Help Your Business <span class="he-h2-accent">Grow</span></h1>
 				<p class="he-lead">Webgrowth Digital provides custom website development and SEO services to help businesses strengthen their online presence. From WordPress development and custom PHP web development to technical SEO, on-page SEO, and website speed optimization, we build and improve websites with search visibility and performance in mind.</p>
 				<div class="he-business-hero_actions">
-					<a class="he-pill-button" href="services.php">
+					<a class="he-pill-button" href="<?php echo SITE_URL; ?>/services">
 						<span>Explore Services</span>
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<line x1="5" y1="12" x2="19" y2="12"></line>
 							<polyline points="12 5 19 12 12 19"></polyline>
 						</svg>
 					</a>
-					<a class="he-text-button" href="<?php echo SITE_URL; ?>/blog.php">Explore Blog <span aria-hidden="true">&#8594;</span></a>
+					<a class="he-text-button" href="<?php echo SITE_URL; ?>/blog">Explore Blog <span aria-hidden="true">&#8594;</span></a>
 				</div>
 				<div class="he-hero-tags" aria-label="Services">
 					<span>WordPress</span>
@@ -581,7 +581,7 @@ $homePosts = array_slice($posts, 0, 3);
 				<h2 id="intro-title">Web Development and SEO Built Around <span class="he-h2-accent">Your Business</span>.</h2>
 				<p>Webgrowth Digital combines professional web development services with practical search engine optimization (SEO) to help businesses create fast, user-friendly, and search-friendly websites. We focus on clear site structure, technical performance, and useful content so visitors and search engines can understand your website.</p>
 				<p>Our website development services include WordPress website development, custom PHP development, and modern frontend development with React and Next.js. Every project is planned around your business goals, audience, and website requirements.</p>
-				<a class="he-green-link" href="about.php">More about my approach <span aria-hidden="true">&#8594;</span></a>
+				<a class="he-green-link" href="<?php echo SITE_URL; ?>/about">More about my approach <span aria-hidden="true">&#8594;</span></a>
 				<div class="he-capability-note">
 					<strong>Development + SEO</strong>
 					<span>One thoughtful foundation for your website.</span>
@@ -755,7 +755,7 @@ $homePosts = array_slice($posts, 0, 3);
 					<p class="he-overline">FROM THE JOURNAL</p>
 					<h2 id="journal-title">Featured <span class="he-h2-accent">articles</span> and tutorials.</h2>
 				</div>
-				<a class="he-green-link" href="<?php echo SITE_URL; ?>/blog.php">Read all articles <span aria-hidden="true">&#8594;</span></a>
+				<a class="he-green-link" href="<?php echo SITE_URL; ?>/blog">Read all articles <span aria-hidden="true">&#8594;</span></a>
 			</div>
 			<div class="he-journal-grid">
 				<?php foreach ($homePosts as $post): ?>
@@ -812,7 +812,7 @@ $homePosts = array_slice($posts, 0, 3);
 				<p class="he-overline">LATEST RESOURCES</p>
 				<h2 id="resources-title">Useful <span class="he-h2-accent">tools and</span> guides.</h2>
 				<p>Practical resources for developers, SEO practitioners, and website owners.</p>
-				<a class="he-green-link" href="resources.php">Browse all resources <span aria-hidden="true">&#8594;</span></a>
+				<a class="he-green-link" href="<?php echo SITE_URL; ?>/resources">Browse all resources <span aria-hidden="true">&#8594;</span></a>
 			</div>
 			<div class="he-benefit-list">
 				<article class="he-resource-card">

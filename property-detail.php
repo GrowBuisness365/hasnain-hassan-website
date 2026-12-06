@@ -31,7 +31,7 @@ $pageDesc = $project['text'];
 $canonical = SITE_URL . '/' . project_url($project);
 $schema_image = $project['image'];
 $crumbs = array(
-	array('label' => 'Projects', 'file' => 'property.php'),
+	array('label' => 'Projects', 'file' => 'property'),
 	array('label' => $project['title']),
 );
 
@@ -114,7 +114,7 @@ foreach ($posts as $postCandidate) {
 					<p class="he-overline">RELATED READING</p>
 					<h2 id="related-project-articles-title">Continue exploring <span class="he-h2-accent">these topics.</span></h2>
 				</div>
-				<a class="he-green-link" href="<?php echo SITE_URL; ?>/blog.php">View all articles <span aria-hidden="true">&#8594;</span></a>
+				<a class="he-green-link" href="<?php echo SITE_URL; ?>/blog">View all articles <span aria-hidden="true">&#8594;</span></a>
 			</div>
 			<div class="he-journal-grid">
 				<?php foreach ($relatedPosts as $relatedPost): ?>
