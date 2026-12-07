@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Emits crawler files from the public page and article data.

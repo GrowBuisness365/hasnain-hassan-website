@@ -193,7 +193,7 @@ function team_slug($member)
 
 function project_url($project)
 {
-    return 'property-detail?project=' . rawurlencode(project_slug($project));
+    return 'property/' . rawurlencode(project_slug($project));
 }
 
 /** Topic archive shown in blog sidebars. */

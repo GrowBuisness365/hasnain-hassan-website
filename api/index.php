@@ -167,9 +167,31 @@ if ($path === 'service-detail.php') {
     send_permanent_redirect($location);
 }
 
-// Legacy project and team detail PHP URLs.
-if ($path === 'property-detail.php') {
-    redirect_with_original_query('/property-detail', $rawQuery);
+// Legacy project detail URLs.
+if (in_array($path, array('property-detail', 'property-detail.php'), true)) {
+    $slug = isset($originalQuery['project'])
+        ? trim((string) $originalQuery['project'])
+        : '';
+
+    if ($slug === '') {
+        $slug = 'query-planner';
+    }
+
+    $redirectQuery = $originalQuery;
+    unset($redirectQuery['project']);
+
+    $location = '/property/' . rawurlencode($slug);
+
+    if (!empty($redirectQuery)) {
+        $location .= '?' . http_build_query(
+            $redirectQuery,
+            '',
+            '&',
+            PHP_QUERY_RFC3986
+        );
+    }
+
+    send_permanent_redirect($location);
 }
 
 if ($path === 'team-detail.php') {
@@ -266,11 +288,14 @@ if (
     $targetFile = 'team-detail.php';
     $queryParams['author_slug'] = $rest[0];
 
-// Existing project detail URL.
+// Clean project detail URL: /property/<slug>
 } elseif (
-    $path === 'property-detail'
+    $firstSegment === 'property'
+    && !empty($rest[0])
+    && count($segments) === 2
 ) {
     $targetFile = 'property-detail.php';
+    $queryParams['project'] = $rest[0];
 
 // Existing team detail URL.
 } elseif (
