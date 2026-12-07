@@ -66,6 +66,53 @@ if (!isset($meta['schema_image'])) {
     $meta['schema_image'] = isset($seoImages[$pageKey]) ? $seoImages[$pageKey] : OG_IMAGE;
 }
 
+/**
+ * Select a social-preview image independently from the structured-data image.
+ * Social platforms are more reliable with landscape JPEG or PNG images.
+ */
+$ogImageRelative = 'assets/images/resource/services.optimized.jpg';
+$ogImageInfo = false;
+$ogImageSource = isset($meta['schema_image']) ? trim((string) $meta['schema_image']) : '';
+
+if (preg_match('#^https?://#i', $ogImageSource)) {
+    $ogImageUrl = $ogImageSource;
+} else {
+    $projectRoot = realpath(dirname(__DIR__));
+    $candidatePath = $projectRoot
+        ? realpath($projectRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, ltrim($ogImageSource, '/')))
+        : false;
+
+    if ($candidatePath && is_file($candidatePath)
+        && strpos($candidatePath, $projectRoot . DIRECTORY_SEPARATOR) === 0) {
+        $candidateInfo = @getimagesize($candidatePath);
+
+        if ($candidateInfo
+            && in_array($candidateInfo['mime'], array('image/jpeg', 'image/png'), true)
+            && $candidateInfo[0] >= 600
+            && $candidateInfo[1] >= 315
+            && ($candidateInfo[0] / $candidateInfo[1]) >= 1.2
+            && ($candidateInfo[0] / $candidateInfo[1]) <= 2.0) {
+            $ogImageRelative = str_replace(
+                DIRECTORY_SEPARATOR,
+                '/',
+                substr($candidatePath, strlen($projectRoot) + 1)
+            );
+            $ogImageInfo = $candidateInfo;
+        }
+    }
+
+    if (!$ogImageInfo) {
+        $fallbackPath = $projectRoot
+            ? realpath($projectRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $ogImageRelative))
+            : false;
+
+        if ($fallbackPath && is_file($fallbackPath)) {
+            $ogImageInfo = @getimagesize($fallbackPath);
+        }
+    }
+
+    $ogImageUrl = rtrim(SITE_URL, '/') . '/' . ltrim($ogImageRelative, '/');
+}
 // Article metadata is derived after page overrides have been merged.
 $articleOg = array();
 
@@ -110,8 +157,13 @@ if ($pageKey === 'blog-detail') {
 <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 <meta property="og:description" content="<?php echo htmlspecialchars($pageDesc, ENT_QUOTES, 'UTF-8'); ?>">
 <meta property="og:url" content="<?php echo htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8'); ?>">
-<meta property="og:image" content="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($meta['schema_image'], ENT_QUOTES, 'UTF-8'); ?>">
-<meta property="og:image:alt" content="<?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?>">
+<meta property="og:image" content="<?php echo htmlspecialchars($ogImageUrl, ENT_QUOTES, 'UTF-8'); ?>">
+<meta property="og:image:alt" content="<?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
+<?php if (is_array($ogImageInfo)): ?>
+<meta property="og:image:width" content="<?php echo (int) $ogImageInfo[0]; ?>">
+<meta property="og:image:height" content="<?php echo (int) $ogImageInfo[1]; ?>">
+<meta property="og:image:type" content="<?php echo htmlspecialchars($ogImageInfo['mime'], ENT_QUOTES, 'UTF-8'); ?>">
+<?php endif; ?>
 
 <?php foreach ($articleOg as $prop => $val): if ($val !== ''): ?>
 <meta property="<?php echo htmlspecialchars($prop, ENT_QUOTES, 'UTF-8'); ?>" content="<?php echo htmlspecialchars($val, ENT_QUOTES, 'UTF-8'); ?>">
@@ -121,7 +173,8 @@ if ($pageKey === 'blog-detail') {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="twitter:description" content="<?php echo htmlspecialchars($pageDesc, ENT_QUOTES, 'UTF-8'); ?>">
-<meta name="twitter:image" content="<?php echo SITE_URL; ?>/<?php echo htmlspecialchars($meta['schema_image'], ENT_QUOTES, 'UTF-8'); ?>">
+<meta name="twitter:image" content="<?php echo htmlspecialchars($ogImageUrl, ENT_QUOTES, 'UTF-8'); ?>">
+<meta name="twitter:image:alt" content="<?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 
 <!-- Structured data -->
 <?php echo render_schema($pageKey, $meta, $crumbs); ?>
