@@ -57,6 +57,17 @@ if ($path === 'googlee12ddec2cfc133fb.html') {
     exit;
 }
 
+// LLM guidance file.
+if ($path === 'llms.txt') {
+    $llmsFile = $root . '/llms.txt';
+
+    if (is_file($llmsFile)) {
+        header('Content-Type: text/plain; charset=UTF-8');
+        header('X-Content-Type-Options: nosniff');
+        readfile($llmsFile);
+        exit;
+    }
+}
 // Sitemap and robots.txt.
 if ($path === 'sitemap.xml' || $path === 'robots.txt') {
     $_SERVER['SEO_CRAWLER_FILE'] = $path;

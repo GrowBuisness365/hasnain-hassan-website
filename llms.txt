@@ -1,0 +1,31 @@
+# Webgrowth Digital
+
+> Webgrowth Digital provides website development and search engine optimization services.
+
+## Main Pages
+
+- [Home](https://webgrowth-digital.vercel.app/): Overview of Webgrowth Digital.
+- [About](https://webgrowth-digital.vercel.app/about): Information about the business and its approach.
+- [Services](https://webgrowth-digital.vercel.app/services): Website development and SEO services.
+- [Web Development](https://webgrowth-digital.vercel.app/web-development): Web development information and guides.
+- [SEO](https://webgrowth-digital.vercel.app/seo): Search engine optimization topics.
+- [Blog](https://webgrowth-digital.vercel.app/blog): Articles about development and SEO.
+- [Resources](https://webgrowth-digital.vercel.app/resources): Practical development and SEO resources.
+- [Projects](https://webgrowth-digital.vercel.app/property): Project portfolio.
+- [FAQ](https://webgrowth-digital.vercel.app/faq): Frequently asked questions.
+- [Contact](https://webgrowth-digital.vercel.app/contact): Contact information.
+
+## Services
+
+- Custom website development
+- WordPress development
+- PHP development
+- Technical SEO
+- On-page SEO
+- Off-page SEO
+- Website speed optimization
+
+## Additional Information
+
+- [XML Sitemap](https://webgrowth-digital.vercel.app/sitemap.xml)
+- [Robots.txt](https://webgrowth-digital.vercel.app/robots.txt)
