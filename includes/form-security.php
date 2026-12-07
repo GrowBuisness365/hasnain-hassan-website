@@ -8,6 +8,13 @@
 @ob_start();
 
 if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+
+    if (getenv('VERCEL')) {
+        ini_set('session.cookie_secure', '1');
+    }
+
     if (!headers_sent()) {
         @session_start();
     }
