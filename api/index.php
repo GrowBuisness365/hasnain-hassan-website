@@ -103,7 +103,7 @@ if (isset($legacyPages[$path])) {
 }
 
 // Legacy blog article URL.
-if ($path === 'blog-detail.php') {
+if (in_array($path, array('blog-detail', 'blog-detail.php'), true)) {
     $slug = isset($originalQuery['slug'])
         ? trim((string) $originalQuery['slug'])
         : '';
