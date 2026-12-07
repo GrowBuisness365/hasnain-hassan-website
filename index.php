@@ -88,8 +88,82 @@ $homePosts = array_slice($posts, 0, 3);
     color: #718078 !important;
   }
 
+  .he-site-home .he-home-faq {
+    padding: 80px 0;
+    background: #F6F8F6;
+  }
+
+  .he-site-home .he-home-faq_heading {
+    max-width: 760px;
+    margin: 0 auto 36px;
+    text-align: center;
+  }
+
+  .he-site-home .he-home-faq_heading h2 {
+    color: #145C3D !important;
+  }
+
+  .he-site-home .he-home-faq_list {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .he-site-home .he-home-faq details {
+    padding: 21px 24px;
+    border-bottom: 1px solid #DCE5DF;
+    background: #ffffff;
+  }
+
+  .he-site-home .he-home-faq details:first-child {
+    border-top: 1px solid #DCE5DF;
+  }
+
   .he-site-home .he-home-faq details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    cursor: pointer;
+    list-style: none;
     color: #1A2A43 !important;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .he-site-home .he-home-faq details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .he-site-home .he-home-faq details summary::after {
+    content: '+';
+    flex: 0 0 auto;
+    color: #1C7650;
+    font-size: 24px;
+  }
+
+  .he-site-home .he-home-faq details[open] summary::after {
+    content: '\2212';
+  }
+
+  .he-site-home .he-home-faq details p {
+    margin: 14px 0 0;
+    color: #6B8E79 !important;
+    font-weight: 400 !important;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 767px) {
+    .he-site-home .he-home-faq {
+      padding: 55px 0;
+    }
+
+    .he-site-home .he-home-faq details {
+      padding: 18px 16px;
+    }
+
+    .he-site-home .he-home-faq details summary {
+      font-size: 15px;
+    }
   }
 
   .he-site-home .he-home-faq details p {
@@ -548,8 +622,8 @@ $homePosts = array_slice($posts, 0, 3);
 		<div class="auto-container he-business-hero_inner">
 			<div class="he-business-hero_copy">
 				<p class="he-overline">WEB DEVELOPMENT SERVICES <span aria-hidden="true">&middot;</span> SEO SERVICES</p>
-				<h1 id="home-title">Web Development Services &amp; SEO Services to Help Your Business <span class="he-h2-accent">Grow</span></h1>
-				<p class="he-lead">Webgrowth Digital provides custom website development and SEO services to help businesses strengthen their online presence. From WordPress development and custom PHP web development to technical SEO, on-page SEO, and website speed optimization, we build and improve websites with search visibility and performance in mind.</p>
+				<h1 id="home-title">Web Development &amp; SEO Services for <span class="he-h2-accent">Growing Businesses</span></h1>
+				<p class="he-lead">Webgrowth Digital helps businesses build and improve their websites through custom website development, WordPress and PHP development, website redesign, and practical SEO. We focus on responsive experiences, technical foundations, and search visibility.</p>
 				<div class="he-business-hero_actions">
 					<a class="he-pill-button" href="<?php echo SITE_URL; ?>/services">
 						<span>Explore Services</span>
@@ -599,7 +673,7 @@ $homePosts = array_slice($posts, 0, 3);
 					<p class="he-overline">SERVICES OVERVIEW</p>
 					<h2 id="home-services-title">Professional Web Development and <span class="he-h2-accent">SEO Services</span>.</h2>
 				</div>
-				<p>Explore our website development and SEO services, including WordPress development, PHP development, technical SEO, on-page SEO, and website speed optimization. Choose the support that matches your website goals.</p>
+				<p>Explore website development, WordPress and PHP development, technical SEO, on-page SEO, local SEO, and website speed optimization. Choose the support that matches your website goals.</p>
 			</div>
 			<div class="he-catalog-grid">
 				<article class="he-catalog-card">
@@ -640,9 +714,9 @@ $homePosts = array_slice($posts, 0, 3);
 				<article class="he-catalog-card">
 					<span class="he-catalog_icon fa fa-map-marker" aria-hidden="true"></span>
 					<p class="he-card-step">06 / LOCAL</p>
-					<h3>Off-Page SEO</h3>
-					<p>Build relevant off-page visibility and sound search practices for long-term results.</p>
-					<a href="<?php echo htmlspecialchars(service_url($services[6]), ENT_QUOTES, 'UTF-8'); ?>">Explore service <span aria-hidden="true">&#8594;</span></a>
+					<h3>Local SEO</h3>
+                                        <p>Local SEO support to help businesses improve visibility in local search results and reach nearby customers.</p>
+                                        <a href="<?php echo htmlspecialchars(seo_url('local-seo'), ENT_QUOTES, 'UTF-8'); ?>">Explore guide <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<article class="he-catalog-card">
 					<span class="he-catalog_icon fa fa-share-alt" aria-hidden="true"></span>
@@ -782,25 +856,25 @@ $homePosts = array_slice($posts, 0, 3);
 		<div class="auto-container he-why-layout">
 			<div class="he-why-intro">
 				<p class="he-overline">WHY CHOOSE WEBGROWTH DIGITAL</p>
-				<h2 id="why-title">Practical Web Development and <span class="he-h2-accent">SEO Guidance</span>.</h2>
-				<p>We share practical web development guidance and SEO strategies to help website owners understand website performance, search visibility, and effective optimization.</p>
+				<h2 id="why-title">Practical Web Development and <span class="he-h2-accent">SEO for Your Business</span>.</h2>
+				<p>Webgrowth Digital brings website development and SEO together to help businesses build, improve, and maintain useful, search-friendly websites.</p>
 			</div>
 			<div class="he-why-cards">
 				<article class="he-why-card">
-					<h3>Practical tutorials</h3>
-					<p>Step-by-step guides with real examples you can apply immediately.</p>
+					<h3>Development Around Your Needs</h3>
+					<p>Website solutions planned around your requirements, services, and intended audience.</p>
 				</article>
 				<article class="he-why-card">
-					<h3>Easy-to-understand guides</h3>
-					<p>Clear explanations of website development, technical SEO, and search engine optimization concepts.</p>
+					<h3>Development and SEO Together</h3>
+					<p>Technical foundations and search considerations addressed together when planning and improving your website.</p>
 				</article>
 				<article class="he-why-card">
-					<h3>Updated knowledge</h3>
-					<p>Current development practices and SEO strategies that reflect today's web.</p>
+					<h3>Practical Technical Work</h3>
+					<p>Support across PHP, WordPress, frontend development, website functionality, and performance improvements.</p>
 				</article>
 				<article class="he-why-card">
-					<h3>Actionable SEO strategies</h3>
-					<p>Actionable technical SEO, on-page SEO, and local SEO practices for improving website quality and search visibility.</p>
+					<h3>Clear Project Communication</h3>
+					<p>Understand the project scope, priorities, and practical next steps before work moves forward.</p>
 				</article>
 			</div>
 		</div>
@@ -841,6 +915,27 @@ $homePosts = array_slice($posts, 0, 3);
 
 	<?php include __DIR__ . '/components/technology-slider.php'; ?>
 
+        <section class="he-home-faq" aria-labelledby="home-faq-title">
+                <div class="auto-container">
+                        <div class="he-home-faq_heading">
+                                <p class="he-overline">FREQUENTLY ASKED QUESTIONS</p>
+                                <h2 id="home-faq-title">Questions About Our <span class="he-h2-accent">Web Development and SEO Services</span>.</h2>
+                                <p>Find answers about our website development, redesign, SEO support, project process, and ongoing maintenance.</p>
+                        </div>
+
+                        <?php if (isset($faqs) && is_array($faqs) && !empty($faqs)): ?>
+                                <div class="he-home-faq_list">
+                                        <?php foreach ($faqs as $faq): ?>
+                                                <?php if (!isset($faq['q'], $faq['a'])) { continue; } ?>
+                                                <details>
+                                                        <summary><?php echo htmlspecialchars((string) $faq['q'], ENT_QUOTES, 'UTF-8'); ?></summary>
+                                                        <p><?php echo htmlspecialchars((string) $faq['a'], ENT_QUOTES, 'UTF-8'); ?></p>
+                                                </details>
+                                        <?php endforeach; ?>
+                                </div>
+                        <?php endif; ?>
+                </div>
+        </section>
 	<section class="he-contact-ribbon" aria-labelledby="ribbon-title">
 		<div class="auto-container he-contact-ribbon_inner">
 			<div>
