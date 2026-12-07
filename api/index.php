@@ -257,6 +257,15 @@ if (
         ? substr($rest[0], strlen('resource-'))
         : $rest[0];
 
+// Clean team member URL: /team/<slug>
+} elseif (
+    $firstSegment === 'team'
+    && !empty($rest[0])
+    && count($segments) === 2
+) {
+    $targetFile = 'team-detail.php';
+    $queryParams['author_slug'] = $rest[0];
+
 // Existing project detail URL.
 } elseif (
     $path === 'property-detail'

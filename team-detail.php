@@ -5,33 +5,54 @@ require_once __DIR__ . '/includes/data/content.php';
 require_once __DIR__ . '/includes/content-store.php';
 content_store_apply();
 
-$authorName = isset($_GET['author']) ? trim((string) $_GET['author']) : '';
 $member = null;
-foreach ($team as $candidate) {
-    if ($candidate['name'] === $authorName || ($authorName === '' && $member === null)) {
-        $member = $candidate;
-        if ($authorName !== '') {
+
+// Resolve clean profile URLs by their stable contributor slug.
+$authorSlug = isset($_GET['author_slug'])
+    ? trim((string) $_GET['author_slug'])
+    : '';
+
+if ($authorSlug !== '') {
+    foreach ($team as $candidate) {
+        if (team_slug($candidate) === $authorSlug) {
+            $member = $candidate;
             break;
+        }
+    }
+}
+
+// Permanently redirect valid legacy query-string profile URLs.
+$legacyAuthor = isset($_GET['author'])
+    ? trim((string) $_GET['author'])
+    : '';
+
+if ($member === null && $legacyAuthor !== '') {
+    foreach ($team as $candidate) {
+        if ($candidate['name'] === $legacyAuthor) {
+            header('Location: ' . SITE_URL . '/team/' . rawurlencode(team_slug($candidate)), true, 301);
+            exit;
         }
     }
 }
 
 $pageKey = 'team-detail';
 $crumbs = array(array('label' => 'Our Team', 'file' => 'team'));
+
 if ($member === null) {
     http_response_code(404);
     $pageKey = 'not-found';
     $pageTitle = 'Team member not found';
     $pageDesc = 'This team member profile could not be found. Browse the Webgrowth team page.';
-    $canonical = SITE_URL . '/team-detail';
+    $canonical = SITE_URL . '/team';
     $crumbs[] = array('label' => 'Not found');
 } else {
     $pageTitle = $member['name'];
     $pageDesc = $member['bio'];
-    $canonical = SITE_URL . '/team-detail?author=' . rawurlencode($member['name']);
+    $canonical = SITE_URL . '/team/' . team_slug($member);
     $schema_image = $member['image'];
     $crumbs[] = array('label' => $member['name']);
 }
+
 require __DIR__ . '/bootstrap.php';
 ?>
 <?php include __DIR__ . '/components/page-title.php'; ?>

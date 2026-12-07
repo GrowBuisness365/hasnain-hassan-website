@@ -152,7 +152,7 @@ foreach ($projects as $project):
 foreach ($team as $member):
 ?>
     <url>
-        <loc><?php echo htmlspecialchars(SITE_URL . '/team-detail?author=' . rawurlencode($member['name']), ENT_XML1, 'UTF-8'); ?></loc>
+        <loc><?php echo htmlspecialchars(SITE_URL . '/team/' . team_slug($member), ENT_XML1, 'UTF-8'); ?></loc>
         <lastmod>2026-11-25</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>

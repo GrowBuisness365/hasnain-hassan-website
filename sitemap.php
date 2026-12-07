@@ -244,7 +244,7 @@ require __DIR__ . '/bootstrap.php';
 				<h2>Contributors</h2>
 				<ul>
 					<?php foreach ($team as $member): ?>
-					<li><a href="<?php echo htmlspecialchars(SITE_URL . '/team-detail?author=' . rawurlencode($member['name']), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8'); ?></a></li>
+					<li><a href="<?php echo htmlspecialchars(SITE_URL . '/team/' . team_slug($member), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8'); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>

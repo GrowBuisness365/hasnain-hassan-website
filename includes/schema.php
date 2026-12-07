@@ -217,7 +217,7 @@ function schema_for_page($key, $meta)
                     return array(
                         '@type'    => 'ListItem',
                         'position' => $i + 1,
-                        'url'      => SITE_URL . '/team-detail?author=' . rawurlencode($p['name']),
+                        'url'      => SITE_URL . '/team/' . team_slug(array('name' => $p['name'])),
                         'item'     => $p,
                     );
                 }, $people, array_keys($people)),

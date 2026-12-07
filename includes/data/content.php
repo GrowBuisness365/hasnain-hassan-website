@@ -185,6 +185,12 @@ function project_slug($project)
     return trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', (string) $project['title'])), '-');
 }
 
+/** Stable clean URL slug for each team member profile. */
+function team_slug($member)
+{
+    return trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', (string) $member['name'])), '-');
+}
+
 function project_url($project)
 {
     return 'property-detail?project=' . rawurlencode(project_slug($project));
