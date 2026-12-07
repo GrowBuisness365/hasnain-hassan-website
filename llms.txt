@@ -1,31 +1,63 @@
 # Webgrowth Digital
 
-> Webgrowth Digital provides website development and search engine optimization services.
+> Webgrowth Digital provides custom website development, WordPress development, PHP development, and search engine optimization services. The website also publishes practical resources and articles covering web development, WordPress, technical SEO, website performance, and search visibility.
+
+Webgrowth Digital helps website owners and businesses understand and improve their websites through development services, SEO guidance, and practical technical resources.
 
 ## Main Pages
 
-- [Home](https://webgrowth-digital.vercel.app/): Overview of Webgrowth Digital.
-- [About](https://webgrowth-digital.vercel.app/about): Information about the business and its approach.
-- [Services](https://webgrowth-digital.vercel.app/services): Website development and SEO services.
+- [Home](https://webgrowth-digital.vercel.app/): Overview of Webgrowth Digital and its services.
+- [About](https://webgrowth-digital.vercel.app/about): Business information and approach.
+- [Services](https://webgrowth-digital.vercel.app/services): Overview of website development and SEO services.
 - [Web Development](https://webgrowth-digital.vercel.app/web-development): Web development information and guides.
-- [SEO](https://webgrowth-digital.vercel.app/seo): Search engine optimization topics.
-- [Blog](https://webgrowth-digital.vercel.app/blog): Articles about development and SEO.
-- [Resources](https://webgrowth-digital.vercel.app/resources): Practical development and SEO resources.
+- [SEO](https://webgrowth-digital.vercel.app/seo): Search engine optimization information.
+- [Blog](https://webgrowth-digital.vercel.app/blog): Articles about web development, WordPress, and SEO.
+- [Resources](https://webgrowth-digital.vercel.app/resources): Practical guides, checklists, code examples, and tools.
 - [Projects](https://webgrowth-digital.vercel.app/property): Project portfolio.
+- [Team](https://webgrowth-digital.vercel.app/team): Editorial and team information.
 - [FAQ](https://webgrowth-digital.vercel.app/faq): Frequently asked questions.
 - [Contact](https://webgrowth-digital.vercel.app/contact): Contact information.
 
 ## Services
 
-- Custom website development
-- WordPress development
-- PHP development
-- Technical SEO
-- On-page SEO
-- Off-page SEO
-- Website speed optimization
+- [Website Development](https://webgrowth-digital.vercel.app/services/service-website-development): Custom responsive websites using modern web technologies.
+- [WordPress Development](https://webgrowth-digital.vercel.app/services/service-wordpress-development): WordPress websites, themes, and custom plugins.
+- [PHP Development](https://webgrowth-digital.vercel.app/services/service-php-development): Custom server-side applications and database-integrated solutions.
+- [Search Engine Optimization](https://webgrowth-digital.vercel.app/services/service-seo): SEO support covering technical foundations and content strategy.
+- [Technical SEO](https://webgrowth-digital.vercel.app/services/service-technical-seo): Crawlability, indexability, site structure, speed, and structured data.
+- [On-Page SEO](https://webgrowth-digital.vercel.app/services/service-on-page-seo): Page titles, descriptions, headings, internal links, and content optimization.
+- [Off-Page SEO](https://webgrowth-digital.vercel.app/services/service-off-page-seo): Off-page visibility and trust signals.
+- [Website Speed Optimization](https://webgrowth-digital.vercel.app/services/service-website-speed-optimization): Website performance and Core Web Vitals improvements.
 
-## Additional Information
+## Resources and Guides
 
-- [XML Sitemap](https://webgrowth-digital.vercel.app/sitemap.xml)
-- [Robots.txt](https://webgrowth-digital.vercel.app/robots.txt)
+- [SEO Checklists](https://webgrowth-digital.vercel.app/resources/resource-seo-checklists): Technical, on-page, and off-page SEO checklists.
+- [Technical SEO Checklist](https://webgrowth-digital.vercel.app/resources/resource-technical-seo-checklist): Technical SEO auditing and fixes.
+- [Website Development Guides](https://webgrowth-digital.vercel.app/resources/resource-web-development-guides): Modern and responsive website development.
+- [WordPress Resources](https://webgrowth-digital.vercel.app/resources/resource-wordpress-resources): WordPress themes, plugins, and optimization.
+- [PHP Code Examples](https://webgrowth-digital.vercel.app/resources/resource-php-code-examples): Practical PHP snippets and development patterns.
+- [Website Launch Checklist](https://webgrowth-digital.vercel.app/resources/resource-launch-checklist): Website launch preparation.
+- [Website Performance Guides](https://webgrowth-digital.vercel.app/resources/resource-performance-guides): Page speed and Core Web Vitals.
+- [Google Search Console Guides](https://webgrowth-digital.vercel.app/resources/resource-gsc-guides): Search visibility monitoring and improvement.
+- [Recommended SEO Tools](https://webgrowth-digital.vercel.app/resources/resource-seo-tools): Keyword research, audits, rank tracking, and performance tools.
+- [Recommended Development Tools](https://webgrowth-digital.vercel.app/resources/resource-dev-tools): Coding, debugging, testing, and deployment tools.
+
+## Selected Blog Articles
+
+- [Technical SEO Audit Checklist for 2026](https://webgrowth-digital.vercel.app/blog/technical-seo-audit-checklist-2026): Crawlability, indexability, page speed, structured data, and Core Web Vitals.
+- [On-Page SEO Content Optimization](https://webgrowth-digital.vercel.app/blog/on-page-seo-content-optimization): Titles, headings, metadata, internal links, and search intent.
+- [Local SEO for Small Business Websites](https://webgrowth-digital.vercel.app/blog/local-seo-for-small-business): Local search visibility, Google Business Profile, citations, and reviews.
+- [SEO-Friendly URL Structure](https://webgrowth-digital.vercel.app/blog/seo-friendly-url-structure): Readable URLs, canonical tags, redirects, and parameters.
+- [Semantic HTML for Better SEO](https://webgrowth-digital.vercel.app/blog/semantic-html-for-better-seo): Semantic markup, headings, landmarks, and accessibility.
+- [Core Web Vitals for WordPress](https://webgrowth-digital.vercel.app/blog/core-web-vitals-wordpress): LCP, INP, and CLS improvements for WordPress.
+- [WordPress Performance Optimization](https://webgrowth-digital.vercel.app/blog/wordpress-performance-optimization): Caching, image optimization, database cleanup, and themes.
+- [WordPress Security Hardening](https://webgrowth-digital.vercel.app/blog/wordpress-security-hardening): Login protection, file permissions, updates, and malware scanning.
+- [WordPress Theme Development Best Practices](https://webgrowth-digital.vercel.app/blog/wordpress-theme-development-best-practices): Maintainable themes, template hierarchy, child themes, and block editor practices.
+- [Custom WordPress Plugin Development](https://webgrowth-digital.vercel.app/blog/custom-wordpress-plugin-development): Hooks, settings, database tables, and plugin security.
+- [WordPress Block Theme Development](https://webgrowth-digital.vercel.app/blog/wordpress-block-theme-development): theme.json, block patterns, and the site editor.
+- [Responsive Web Design in WordPress](https://webgrowth-digital.vercel.app/blog/responsive-web-design-wordpress): Mobile-first WordPress themes and responsive layouts.
+
+## Technical References
+
+- [XML Sitemap](https://webgrowth-digital.vercel.app/sitemap.xml): Discoverable website URLs.
+- [Robots.txt](https://webgrowth-digital.vercel.app/robots.txt): Crawler access guidance.
