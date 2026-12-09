@@ -138,6 +138,13 @@ if ($pageKey === 'blog-detail') {
 
 <meta charset="utf-8">
 
+<!-- Vercel Web Analytics -->
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- End Vercel Web Analytics -->
+
 <!-- Google Search Console Verification -->
 <meta name="google-site-verification" content="9kiyhkqbNBFMsMyBr_6opZwrHzOnKAYSjE8qGqgMAEI" />
 
