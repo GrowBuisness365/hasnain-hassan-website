@@ -4,14 +4,7 @@ $crumbs = array(array('label' => 'Services'));
 require __DIR__ . '/bootstrap.php';
 ?>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Webgrowth",
-  "url": "<?php echo htmlspecialchars(rtrim(SITE_URL, '/') . '/', ENT_QUOTES, 'UTF-8'); ?>"
-}
-</script>
+
 <style>
   .he-page-theme h1,
   .he-page-theme h2,
