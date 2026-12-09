@@ -89,12 +89,12 @@ $seoSections = array(
         'related' => array(),
     ),
     'website-audit' => array(
-        'title' => 'Website Audits',
-        'intro' => 'A comprehensive review of technical, on-page, and off-page SEO to identify issues and opportunities.',
-        'problems' => 'Without regular audits, SEO issues accumulate—broken links, slow pages, outdated content, and missed opportunities go unnoticed.',
-        'details' => 'An SEO audit examines crawlability, indexability, site architecture, page speed, content quality, backlink profile, and mobile usability. The output is a prioritized action plan with specific fixes and timelines.',
+        'title' => 'SEO Website Audit Services',
+        'intro' => 'Get a comprehensive SEO website audit and website SEO analysis to uncover technical issues, indexing problems, performance gaps, and content opportunities. Webgrowth provides prioritized recommendations to improve search visibility and usability.',
+        'problems' => 'Technical errors, indexing problems, broken links, slow-loading pages, mobile usability issues, and weak page content can prevent a website from performing at its best. A website audit helps uncover these problems and identify what needs attention first.',
+        'details' => 'The audit reviews technical SEO, crawlability and indexability, website structure, page titles and meta descriptions, headings, internal links, content quality, mobile usability, page performance, and relevant backlink signals. Findings are organized into practical recommendations based on their potential impact and priority.',
         'process' => 'Crawl the site → Analyze technical SEO → Review on-page elements → Evaluate content quality → Analyze backlinks → Create action plan',
-        'benefits' => 'Clear priorities for improvement, fixed technical issues, and a roadmap for better search performance.',
+        'benefits' => 'Understand what is holding your website back, identify important technical and content improvements, establish clear priorities, and receive an actionable roadmap for improving website quality and organic search performance.',
         'related' => array('technical-seo-audit-checklist-2026'),
     ),
     'seo-tools' => array(
@@ -121,6 +121,9 @@ if ($section !== '' && isset($seoSections[$section])) {
     $sectionData = $seoSections[$section];
     $pageTitle = $sectionData['title'];
     $pageDesc = $sectionData['intro'];
+    if ($section === 'website-audit') {
+        $metaDescription = 'Get an SEO website audit and website SEO analysis covering technical issues, indexing, performance, and content, with clear recommendations to improve search visibility.';
+    }
     $canonical = seo_url($section);
 } else {
     $section = '';
@@ -311,8 +314,8 @@ require __DIR__ . '/bootstrap.php';
 	<!-- Subpage -->
 	<section class="he-about-intro">
 		<div class="auto-container he-subpage-content">
-			<p class="he-overline">SEO GUIDE OVERVIEW</p>
-			<h2>What this guide <span class="he-h2-accent">covers.</span></h2>
+			<p class="he-overline"><?php echo $section === 'website-audit' ? 'SEO WEBSITE AUDIT SERVICES' : 'SEO GUIDE OVERVIEW'; ?></p>
+			<h2><?php if ($section === 'website-audit'): ?>What your SEO website audit <span class="he-h2-accent">covers.</span><?php else: ?>What this guide <span class="he-h2-accent">covers.</span><?php endif; ?></h2>
 			<p><?php echo htmlspecialchars($sectionData['intro'], ENT_QUOTES, 'UTF-8'); ?></p>
 
 			<h3>Problems this addresses</h3>
@@ -354,7 +357,7 @@ require __DIR__ . '/bootstrap.php';
 			<?php endif; ?>
 
 			<a class="he-pill-button" href="<?php echo SITE_URL; ?>/contact">
-				<span>Discuss your SEO needs</span>
+				<span><?php echo $section === 'website-audit' ? 'Request an SEO Website Audit' : 'Discuss your SEO needs'; ?></span>
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<line x1="5" y1="12" x2="19" y2="12"></line>
 					<polyline points="12 5 19 12 12 19"></polyline>
