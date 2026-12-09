@@ -20,6 +20,7 @@ $seo = isset($seo_pages[$pageKey]) ? $seo_pages[$pageKey] : $seo_pages['index'];
 
 $pageTitle    = isset($pageTitle) ? $pageTitle : $seo['title'];
 $pageDesc     = isset($pageDesc) ? $pageDesc : $seo['description'];
+$metaDesc     = isset($metaDescription) ? $metaDescription : $pageDesc;
 $pageKeywords = $seo['keywords'];
 $bodyClass    = isset($bodyClass) ? $bodyClass : '';
 $crumbs       = isset($crumbs) ? $crumbs : array();
@@ -142,7 +143,7 @@ if ($pageKey === 'blog-detail') {
 
 <title><?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?></title>
 
-<meta name="description" content="<?php echo htmlspecialchars($pageDesc, ENT_QUOTES, 'UTF-8'); ?>">
+<meta name="description" content="<?php echo htmlspecialchars($metaDesc, ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="keywords" content="<?php echo htmlspecialchars($pageKeywords, ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="author" content="<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="robots" content="<?php echo htmlspecialchars($robotsMeta, ENT_QUOTES, 'UTF-8'); ?>">
@@ -155,7 +156,7 @@ if ($pageKey === 'blog-detail') {
 <meta property="og:site_name" content="<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 <meta property="og:locale" content="<?php echo SITE_LOCALE; ?>">
 <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
-<meta property="og:description" content="<?php echo htmlspecialchars($pageDesc, ENT_QUOTES, 'UTF-8'); ?>">
+<meta property="og:description" content="<?php echo htmlspecialchars($metaDesc, ENT_QUOTES, 'UTF-8'); ?>">
 <meta property="og:url" content="<?php echo htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8'); ?>">
 <meta property="og:image" content="<?php echo htmlspecialchars($ogImageUrl, ENT_QUOTES, 'UTF-8'); ?>">
 <meta property="og:image:alt" content="<?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
@@ -172,7 +173,7 @@ if ($pageKey === 'blog-detail') {
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
-<meta name="twitter:description" content="<?php echo htmlspecialchars($pageDesc, ENT_QUOTES, 'UTF-8'); ?>">
+<meta name="twitter:description" content="<?php echo htmlspecialchars($metaDesc, ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="twitter:image" content="<?php echo htmlspecialchars($ogImageUrl, ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="twitter:image:alt" content="<?php echo htmlspecialchars($pageTitle . ' | ' . SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
 
