@@ -79,6 +79,29 @@ foreach ($sitemapPages as $page => $meta):
 <?php endforeach; ?>
 
 <?php
+// SEO topic pages.
+$seoSectionSlugs = array(
+    'seo-fundamentals',
+    'keyword-research',
+    'on-page-seo',
+    'off-page-seo',
+    'technical-seo',
+    'local-seo',
+    'content-seo',
+    'link-building',
+    'google-search-console',
+    'website-audit',
+    'seo-tools',
+    'google-indexing',
+);
+
+foreach ($seoSectionSlugs as $section):
+?>
+    <url>
+        <loc><?php echo htmlspecialchars(seo_url($section), ENT_XML1, 'UTF-8'); ?></loc>
+    </url>
+<?php endforeach; ?>
+<?php
 // Resource category pages.
 $resourceTypes = array(
     'seo-checklists',
