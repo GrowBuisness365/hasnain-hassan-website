@@ -89,12 +89,57 @@ $seoSections = array(
         'related' => array(),
     ),
     'website-audit' => array(
-        'title' => 'SEO Website Audit Services',
-        'intro' => 'Get a comprehensive SEO website audit and website SEO analysis to uncover technical issues, indexing problems, performance gaps, and content opportunities. Webgrowth provides prioritized recommendations to improve search visibility and usability.',
-        'problems' => 'Technical errors, indexing problems, broken links, slow-loading pages, mobile usability issues, and weak page content can prevent a website from performing at its best. A website audit helps uncover these problems and identify what needs attention first.',
-        'details' => 'The audit reviews technical SEO, crawlability and indexability, website structure, page titles and meta descriptions, headings, internal links, content quality, mobile usability, page performance, and relevant backlink signals. Findings are organized into practical recommendations based on their potential impact and priority.',
-        'process' => 'Crawl the site → Analyze technical SEO → Review on-page elements → Evaluate content quality → Analyze backlinks → Create action plan',
-        'benefits' => 'Understand what is holding your website back, identify important technical and content improvements, establish clear priorities, and receive an actionable roadmap for improving website quality and organic search performance.',
+        'title' => 'Website Audit Services',
+        'intro' => 'Find out what is preventing your website from performing at its best. Webgrowth provides website audit services covering technical SEO, indexing, website performance, mobile usability, on-page elements, and content. Get clear findings and prioritized recommendations for improving your website.',
+        'problems' => 'Technical errors, indexing issues, broken links, slow page loads, mobile usability problems, and weak on-page content can affect how people use your website and how search engines discover it. A structured website audit helps identify these issues and determine which improvements deserve attention first.',
+        'details' => 'The audit reviews technical SEO, crawlability, indexability, website structure, page titles and meta descriptions, heading structure, internal links, content quality, mobile usability, page performance, and relevant backlink signals. The review focuses on identifying issues and opportunities relevant to your website.',
+        'process' => 'Review website scope → Crawl and analyze the website → Check technical SEO and indexing → Review on-page content and performance → Prioritize findings → Prepare recommendations',
+        'benefits' => 'Understand your website’s technical and on-page condition, identify issues that may affect search visibility and usability, and get a practical action plan for deciding what to improve.',
+        'checks' => array(
+            'Technical SEO and crawlability',
+            'Indexing and search engine accessibility',
+            'Page titles, meta descriptions, and headings',
+            'Internal links and website structure',
+            'Mobile usability and responsive performance',
+            'Page speed and Core Web Vitals',
+            'Content quality and search intent alignment',
+            'Relevant backlink and off-page signals',
+        ),
+        'deliverables' => array(
+            'A summary of the website audit findings',
+            'Identified technical and on-page issues',
+            'Prioritized recommendations based on impact',
+            'Examples of affected pages or URLs where relevant',
+            'A practical action plan for the next improvements',
+        ),
+        'audience' => array(
+            'Businesses whose websites are not gaining expected organic visibility',
+            'Website owners experiencing indexing or crawlability issues',
+            'Businesses planning a website redesign or SEO improvement',
+            'Owners who want to understand technical and on-page website issues',
+        ),
+        'faqs' => array(
+            array(
+                'q' => 'What is included in a website audit?',
+                'a' => 'A website audit can review technical SEO, crawlability, indexing, page titles, headings, internal links, content, mobile usability, page performance, and relevant backlink signals. The exact scope depends on the website.',
+            ),
+            array(
+                'q' => 'Why does my website need an SEO audit?',
+                'a' => 'An SEO audit helps identify technical and on-page issues that may affect how search engines discover, understand, and rank your pages. It also helps you prioritize improvements instead of making changes without a clear diagnosis.',
+            ),
+            array(
+                'q' => 'Does a website audit guarantee higher Google rankings?',
+                'a' => 'No. An audit identifies issues and opportunities, but search rankings depend on many factors, including competition, content relevance, website quality, and search engine systems. No ranking improvement can be guaranteed.',
+            ),
+            array(
+                'q' => 'Will the audit include fixing website issues?',
+                'a' => 'The audit focuses on reviewing the website and providing findings and recommendations. Implementation or development work can be discussed separately based on the issues identified and the required scope.',
+            ),
+            array(
+                'q' => 'How can I request a website audit?',
+                'a' => 'Contact Webgrowth with your website URL and a brief description of your goals or concerns. We can discuss the website, the audit scope, and the appropriate next steps.',
+            ),
+        ),
         'related' => array('technical-seo-audit-checklist-2026'),
     ),
     'seo-tools' => array(
@@ -122,7 +167,8 @@ if ($section !== '' && isset($seoSections[$section])) {
     $pageTitle = $sectionData['title'];
     $pageDesc = $sectionData['intro'];
     if ($section === 'website-audit') {
-        $metaDescription = 'Get an SEO website audit and website SEO analysis covering technical issues, indexing, performance, and content, with clear recommendations to improve search visibility.';
+        $pageTitle = 'Website Audit Services | SEO & Technical Analysis';
+        $metaDescription = 'Get professional website audit services from Webgrowth. Identify technical SEO, indexing, speed, mobile usability, and on-page issues with clear, prioritized recommendations.';
     }
     $canonical = seo_url($section);
 } else {
@@ -283,6 +329,99 @@ require __DIR__ . '/bootstrap.php';
     color: #6B8E79 !important;
     margin: 0 0 12px 0;
   }
+
+/* WEBSITE AUDIT PAGE — TYPOGRAPHY AND SPACING FIX */
+.he-page-theme .he-audit-page h1,
+.he-page-theme .he-audit-page h2,
+.he-page-theme .he-audit-page h3,
+.he-page-theme .he-audit-page h4,
+.he-page-theme .he-audit-page h5,
+.he-page-theme .he-audit-page h6 {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+.he-page-theme .he-audit-page h2 span,
+.he-page-theme .he-audit-page h3 span {
+    color: #176747 !important;
+}
+
+.he-page-theme .he-audit-page > section {
+    padding-top: var(--he-section-pad);
+    padding-bottom: var(--he-section-pad);
+}
+
+.he-page-theme .he-audit-page .he-audit-process {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.he-page-theme .he-audit-page .he-audit-process h2,
+.he-page-theme .he-audit-page .he-audit-process p {
+    color: #fff !important;
+}
+
+.he-page-theme .he-audit-page .he-audit-process h2 span {
+    color: #b7e58b !important;
+}
+
+.he-page-theme .he-audit-page .he-about-section-heading h2 {
+    max-width: 750px;
+    margin: 0;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.13;
+    letter-spacing: -0.035em;
+}
+
+.he-page-theme .he-audit-page .he-about-value-card h3,
+.he-page-theme .he-audit-page .he-about-service-card h3,
+.he-page-theme .he-audit-page .he-about-benefits_grid h3,
+.he-page-theme .he-audit-page .he-related-card h3 {
+    color: #172A45 !important;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.he-page-theme .he-audit-page .he-about-value-card p,
+.he-page-theme .he-audit-page .he-about-service-card p,
+.he-page-theme .he-audit-page .he-about-benefits_grid p,
+.he-page-theme .he-audit-page .he-audit-faq_heading > p:last-child {
+    color: #596879 !important;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.he-page-theme .he-audit-page .he-about-photo {
+    width: 100%;
+    max-width: 450px;
+    min-height: 360px;
+}
+
+.he-page-theme .he-audit-page .he-about-photo img {
+    display: block;
+    width: 100%;
+    height: 365px;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.he-page-theme .he-audit-page .he-audit-checks .he-about-service-card {
+    min-height: 190px;
+}
+
+.he-page-theme .he-audit-page .he-audit-contact .he-contact-ribbon_inner {
+    min-height: 230px;
+}
+
+.he-page-theme .he-audit-page .he-audit-contact .he-ribbon-link {
+    color: #fff !important;
+}
+
+.he-page-theme .he-audit-page .he-audit-contact img {
+    height: 100%;
+    object-fit: cover;
+}
+
 </style>
 
 <?php include __DIR__ . '/components/page-title.php'; ?>
@@ -312,6 +451,9 @@ require __DIR__ . '/bootstrap.php';
 	</section>
 	<?php else: ?>
 	<!-- Subpage -->
+	<?php if ($section === 'website-audit'): ?>
+	    <?php require __DIR__ . '/components/seo-website-audit.php'; ?>
+	<?php else: ?>
 	<section class="he-about-intro">
 		<div class="auto-container he-subpage-content">
 			<p class="he-overline"><?php echo $section === 'website-audit' ? 'SEO WEBSITE AUDIT SERVICES' : 'SEO GUIDE OVERVIEW'; ?></p>
@@ -334,7 +476,43 @@ require __DIR__ . '/bootstrap.php';
 			<h3>Benefits</h3>
 			<p><?php echo htmlspecialchars($sectionData['benefits'], ENT_QUOTES, 'UTF-8'); ?></p>
 
-			<?php if (!empty($sectionData['related'])): ?>
+			<?php if ($section === 'website-audit'): ?>
+
+                        <h3>Website Audit Checklist</h3>
+                        <p>Key areas reviewed during a website audit include:</p>
+                        <ul class="he-process-steps">
+                                <?php foreach ($sectionData['checks'] as $check): ?>
+                                <li><?php echo htmlspecialchars($check, ENT_QUOTES, 'UTF-8'); ?></li>
+                                <?php endforeach; ?>
+                        </ul>
+
+                        <h3>What You Receive</h3>
+                        <p>The audit findings are organized into practical information you can use to plan improvements:</p>
+                        <ul class="he-process-steps">
+                                <?php foreach ($sectionData['deliverables'] as $deliverable): ?>
+                                <li><?php echo htmlspecialchars($deliverable, ENT_QUOTES, 'UTF-8'); ?></li>
+                                <?php endforeach; ?>
+                        </ul>
+
+                        <h3>Who Can Benefit from a Website Audit?</h3>
+                        <ul class="he-process-steps">
+                                <?php foreach ($sectionData['audience'] as $audience): ?>
+                                <li><?php echo htmlspecialchars($audience, ENT_QUOTES, 'UTF-8'); ?></li>
+                                <?php endforeach; ?>
+                        </ul>
+
+                        <h3>Website Audit FAQs</h3>
+                        <div class="hassan-faq-list">
+                                <?php foreach ($sectionData['faqs'] as $i => $faq): ?>
+                                <details class="hassan-faq-item"<?php echo $i === 0 ? ' open' : ''; ?>>
+                                        <summary><?php echo htmlspecialchars($faq['q'], ENT_QUOTES, 'UTF-8'); ?></summary>
+                                        <p><?php echo htmlspecialchars($faq['a'], ENT_QUOTES, 'UTF-8'); ?></p>
+                                </details>
+                                <?php endforeach; ?>
+                        </div>
+
+                        <?php endif; ?>
+<?php if (!empty($sectionData['related'])): ?>
 			<h3>Related articles</h3>
 			<div class="he-related-grid">
 				<?php foreach ($sectionData['related'] as $relatedSlug): 
@@ -366,6 +544,7 @@ require __DIR__ . '/bootstrap.php';
 		</div>
 	</section>
 	<?php endif; ?>
+        <?php endif; ?>
 	<?php if ($section === ''): include __DIR__ . '/components/page-cta.php'; endif; ?>
 </main>
 <?php require __DIR__ . '/page-footer.php'; ?>
