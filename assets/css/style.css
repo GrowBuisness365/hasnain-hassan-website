@@ -3375,3 +3375,300 @@ main > section:last-child,
 		min-height: 0;
 	}
 }
+/* WEBSITE AUDIT PAGE — CUSTOM LAYOUT */
+.he-audit-page .he-audit-intro {
+    background: #fff;
+}
+
+.he-audit-page .he-audit-why,
+.he-audit-page .he-audit-audience,
+.he-audit-page .he-audit-deliverables {
+    background: var(--about-soft);
+}
+
+.he-audit-page .he-audit-checks_grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.he-audit-page .he-audit-checks .he-about-service-card {
+    min-height: 190px;
+}
+
+.he-audit-page .he-audit-checks .he-about-service-card h3 {
+    margin-top: 18px;
+}
+
+.he-audit-page .he-audit-process {
+    min-height: 480px;
+}
+
+.he-audit-page .he-audit-process .he-image-statement_copy {
+    max-width: 760px;
+}
+
+.he-audit-page .he-audit-process h2,
+.he-audit-page .he-audit-process p {
+    color: #fff !important;
+}
+
+.he-audit-page .he-audit-process h2 span {
+    color: #b7e58b;
+}
+
+.he-audit-page .he-audit-process_steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.he-audit-page .he-audit-process_steps li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.he-audit-page .he-audit-process_steps li span {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 50%;
+    color: #b7e58b;
+    font-size: 11px;
+}
+
+.he-audit-page .he-audit-deliverables_grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.he-audit-page .he-audit-audience_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.he-audit-page .he-audit-faq .auto-container {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(36px, 7vw, 90px);
+}
+
+.he-audit-page .he-audit-faq_heading {
+    max-width: 440px;
+}
+
+.he-audit-page .he-audit-faq_heading h2 {
+    color: #1A2A43 !important;
+}
+
+.he-audit-page .he-audit-faq_heading > p:last-child {
+    color: #596879;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.he-audit-page .he-audit-faq_list {
+    min-width: 0;
+}
+
+.he-audit-page .he-audit-contact .he-contact-ribbon_inner > div {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.he-audit-page .he-audit-contact h2,
+.he-audit-page .he-audit-contact p {
+    color: #fff !important;
+}
+
+.he-audit-page .he-audit-contact h2 {
+    margin: 8px 0 12px;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.2;
+}
+
+.he-audit-page .he-audit-contact .he-ribbon-link {
+    display: inline-flex;
+    margin-top: 12px;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.he-audit-page .he-audit-contact .he-ribbon-link:hover {
+    color: #d7f3c5;
+}
+
+.he-audit-page .he-audit-contact img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 36%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .28;
+}
+
+@media (max-width: 1000px) {
+    .he-audit-page .he-audit-checks_grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .he-audit-page .he-audit-deliverables_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .he-audit-page .he-audit-faq .auto-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .he-audit-page .he-audit-process_steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .he-audit-page .he-audit-contact .he-contact-ribbon_inner {
+        padding: 30px 24px;
+    }
+}
+
+@media (max-width: 520px) {
+    .he-audit-page .he-audit-checks_grid,
+    .he-audit-page .he-audit-deliverables_grid,
+    .he-audit-page .he-audit-audience_grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .he-audit-page .he-audit-contact img {
+        width: 55%;
+    }
+}
+
+/* WEBSITE AUDIT FAQ - HOMEPAGE SPACING FIX */
+.he-page-theme .he-audit-page .he-audit-faq {
+    padding: var(--he-section-pad) 0;
+    background: #fff;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq .auto-container {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(40px, 8vw, 100px);
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_heading {
+    margin: 0;
+    padding: 0;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_heading h2 {
+    margin: 0 0 16px;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_list {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_list details {
+    margin: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid #e3eae4;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_list details:first-child {
+    border-top: 1px solid #e3eae4;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_list summary {
+    margin: 0;
+    padding: 0 34px 0 0;
+    line-height: 1.5;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_list details p {
+    margin: 12px 30px 0 0;
+    padding: 0;
+}
+
+@media (max-width: 650px) {
+    .he-page-theme .he-audit-page .he-audit-faq .auto-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+}
+
+
+/* WEBSITE AUDIT FAQ - CENTERED LAYOUT */
+.he-page-theme .he-audit-page .he-audit-faq .auto-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_heading {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_heading h2 {
+    max-width: 100%;
+    margin: 0 auto 16px;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_heading > p {
+    text-align: center;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_list {
+    width: 100%;
+    max-width: 800px;
+}
+
+
+/* WEBSITE AUDIT FAQ - FINAL CENTER ALIGNMENT */
+.he-page-theme .he-audit-page section.he-audit-faq > .auto-container {
+    display: block !important;
+    width: min(100% - 40px, 900px) !important;
+    max-width: 900px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_heading {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto 36px !important;
+    text-align: center;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_heading h2 {
+    max-width: 100%;
+    text-align: center;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_heading > p {
+    text-align: center;
+}
+
+.he-page-theme .he-audit-page .he-audit-faq_list {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto !important;
+}

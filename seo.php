@@ -167,7 +167,8 @@ if ($section !== '' && isset($seoSections[$section])) {
     $pageTitle = $sectionData['title'];
     $pageDesc = $sectionData['intro'];
     if ($section === 'website-audit') {
-        $metaDescription = 'Get an SEO website audit and website SEO analysis covering technical issues, indexing, performance, and content, with clear recommendations to improve search visibility.';
+        $pageTitle = 'Website Audit Services | SEO & Technical Analysis';
+        $metaDescription = 'Get professional website audit services from Webgrowth. Identify technical SEO, indexing, speed, mobile usability, and on-page issues with clear, prioritized recommendations.';
     }
     $canonical = seo_url($section);
 } else {
@@ -328,6 +329,99 @@ require __DIR__ . '/bootstrap.php';
     color: #6B8E79 !important;
     margin: 0 0 12px 0;
   }
+
+/* WEBSITE AUDIT PAGE — TYPOGRAPHY AND SPACING FIX */
+.he-page-theme .he-audit-page h1,
+.he-page-theme .he-audit-page h2,
+.he-page-theme .he-audit-page h3,
+.he-page-theme .he-audit-page h4,
+.he-page-theme .he-audit-page h5,
+.he-page-theme .he-audit-page h6 {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+.he-page-theme .he-audit-page h2 span,
+.he-page-theme .he-audit-page h3 span {
+    color: #176747 !important;
+}
+
+.he-page-theme .he-audit-page > section {
+    padding-top: var(--he-section-pad);
+    padding-bottom: var(--he-section-pad);
+}
+
+.he-page-theme .he-audit-page .he-audit-process {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.he-page-theme .he-audit-page .he-audit-process h2,
+.he-page-theme .he-audit-page .he-audit-process p {
+    color: #fff !important;
+}
+
+.he-page-theme .he-audit-page .he-audit-process h2 span {
+    color: #b7e58b !important;
+}
+
+.he-page-theme .he-audit-page .he-about-section-heading h2 {
+    max-width: 750px;
+    margin: 0;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.13;
+    letter-spacing: -0.035em;
+}
+
+.he-page-theme .he-audit-page .he-about-value-card h3,
+.he-page-theme .he-audit-page .he-about-service-card h3,
+.he-page-theme .he-audit-page .he-about-benefits_grid h3,
+.he-page-theme .he-audit-page .he-related-card h3 {
+    color: #172A45 !important;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.he-page-theme .he-audit-page .he-about-value-card p,
+.he-page-theme .he-audit-page .he-about-service-card p,
+.he-page-theme .he-audit-page .he-about-benefits_grid p,
+.he-page-theme .he-audit-page .he-audit-faq_heading > p:last-child {
+    color: #596879 !important;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.he-page-theme .he-audit-page .he-about-photo {
+    width: 100%;
+    max-width: 450px;
+    min-height: 360px;
+}
+
+.he-page-theme .he-audit-page .he-about-photo img {
+    display: block;
+    width: 100%;
+    height: 365px;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.he-page-theme .he-audit-page .he-audit-checks .he-about-service-card {
+    min-height: 190px;
+}
+
+.he-page-theme .he-audit-page .he-audit-contact .he-contact-ribbon_inner {
+    min-height: 230px;
+}
+
+.he-page-theme .he-audit-page .he-audit-contact .he-ribbon-link {
+    color: #fff !important;
+}
+
+.he-page-theme .he-audit-page .he-audit-contact img {
+    height: 100%;
+    object-fit: cover;
+}
+
 </style>
 
 <?php include __DIR__ . '/components/page-title.php'; ?>
@@ -357,6 +451,9 @@ require __DIR__ . '/bootstrap.php';
 	</section>
 	<?php else: ?>
 	<!-- Subpage -->
+	<?php if ($section === 'website-audit'): ?>
+	    <?php require __DIR__ . '/components/seo-website-audit.php'; ?>
+	<?php else: ?>
 	<section class="he-about-intro">
 		<div class="auto-container he-subpage-content">
 			<p class="he-overline"><?php echo $section === 'website-audit' ? 'SEO WEBSITE AUDIT SERVICES' : 'SEO GUIDE OVERVIEW'; ?></p>
@@ -447,6 +544,7 @@ require __DIR__ . '/bootstrap.php';
 		</div>
 	</section>
 	<?php endif; ?>
+        <?php endif; ?>
 	<?php if ($section === ''): include __DIR__ . '/components/page-cta.php'; endif; ?>
 </main>
 <?php require __DIR__ . '/page-footer.php'; ?>
