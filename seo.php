@@ -89,12 +89,57 @@ $seoSections = array(
         'related' => array(),
     ),
     'website-audit' => array(
-        'title' => 'SEO Website Audit Services',
-        'intro' => 'Get a comprehensive SEO website audit and website SEO analysis to uncover technical issues, indexing problems, performance gaps, and content opportunities. Webgrowth provides prioritized recommendations to improve search visibility and usability.',
-        'problems' => 'Technical errors, indexing problems, broken links, slow-loading pages, mobile usability issues, and weak page content can prevent a website from performing at its best. A website audit helps uncover these problems and identify what needs attention first.',
-        'details' => 'The audit reviews technical SEO, crawlability and indexability, website structure, page titles and meta descriptions, headings, internal links, content quality, mobile usability, page performance, and relevant backlink signals. Findings are organized into practical recommendations based on their potential impact and priority.',
-        'process' => 'Crawl the site → Analyze technical SEO → Review on-page elements → Evaluate content quality → Analyze backlinks → Create action plan',
-        'benefits' => 'Understand what is holding your website back, identify important technical and content improvements, establish clear priorities, and receive an actionable roadmap for improving website quality and organic search performance.',
+        'title' => 'Website Audit Services',
+        'intro' => 'Find out what is preventing your website from performing at its best. Webgrowth provides website audit services covering technical SEO, indexing, website performance, mobile usability, on-page elements, and content. Get clear findings and prioritized recommendations for improving your website.',
+        'problems' => 'Technical errors, indexing issues, broken links, slow page loads, mobile usability problems, and weak on-page content can affect how people use your website and how search engines discover it. A structured website audit helps identify these issues and determine which improvements deserve attention first.',
+        'details' => 'The audit reviews technical SEO, crawlability, indexability, website structure, page titles and meta descriptions, heading structure, internal links, content quality, mobile usability, page performance, and relevant backlink signals. The review focuses on identifying issues and opportunities relevant to your website.',
+        'process' => 'Review website scope → Crawl and analyze the website → Check technical SEO and indexing → Review on-page content and performance → Prioritize findings → Prepare recommendations',
+        'benefits' => 'Understand your website’s technical and on-page condition, identify issues that may affect search visibility and usability, and get a practical action plan for deciding what to improve.',
+        'checks' => array(
+            'Technical SEO and crawlability',
+            'Indexing and search engine accessibility',
+            'Page titles, meta descriptions, and headings',
+            'Internal links and website structure',
+            'Mobile usability and responsive performance',
+            'Page speed and Core Web Vitals',
+            'Content quality and search intent alignment',
+            'Relevant backlink and off-page signals',
+        ),
+        'deliverables' => array(
+            'A summary of the website audit findings',
+            'Identified technical and on-page issues',
+            'Prioritized recommendations based on impact',
+            'Examples of affected pages or URLs where relevant',
+            'A practical action plan for the next improvements',
+        ),
+        'audience' => array(
+            'Businesses whose websites are not gaining expected organic visibility',
+            'Website owners experiencing indexing or crawlability issues',
+            'Businesses planning a website redesign or SEO improvement',
+            'Owners who want to understand technical and on-page website issues',
+        ),
+        'faqs' => array(
+            array(
+                'q' => 'What is included in a website audit?',
+                'a' => 'A website audit can review technical SEO, crawlability, indexing, page titles, headings, internal links, content, mobile usability, page performance, and relevant backlink signals. The exact scope depends on the website.',
+            ),
+            array(
+                'q' => 'Why does my website need an SEO audit?',
+                'a' => 'An SEO audit helps identify technical and on-page issues that may affect how search engines discover, understand, and rank your pages. It also helps you prioritize improvements instead of making changes without a clear diagnosis.',
+            ),
+            array(
+                'q' => 'Does a website audit guarantee higher Google rankings?',
+                'a' => 'No. An audit identifies issues and opportunities, but search rankings depend on many factors, including competition, content relevance, website quality, and search engine systems. No ranking improvement can be guaranteed.',
+            ),
+            array(
+                'q' => 'Will the audit include fixing website issues?',
+                'a' => 'The audit focuses on reviewing the website and providing findings and recommendations. Implementation or development work can be discussed separately based on the issues identified and the required scope.',
+            ),
+            array(
+                'q' => 'How can I request a website audit?',
+                'a' => 'Contact Webgrowth with your website URL and a brief description of your goals or concerns. We can discuss the website, the audit scope, and the appropriate next steps.',
+            ),
+        ),
         'related' => array('technical-seo-audit-checklist-2026'),
     ),
     'seo-tools' => array(
@@ -334,7 +379,43 @@ require __DIR__ . '/bootstrap.php';
 			<h3>Benefits</h3>
 			<p><?php echo htmlspecialchars($sectionData['benefits'], ENT_QUOTES, 'UTF-8'); ?></p>
 
-			<?php if (!empty($sectionData['related'])): ?>
+			<?php if ($section === 'website-audit'): ?>
+
+                        <h3>Website Audit Checklist</h3>
+                        <p>Key areas reviewed during a website audit include:</p>
+                        <ul class="he-process-steps">
+                                <?php foreach ($sectionData['checks'] as $check): ?>
+                                <li><?php echo htmlspecialchars($check, ENT_QUOTES, 'UTF-8'); ?></li>
+                                <?php endforeach; ?>
+                        </ul>
+
+                        <h3>What You Receive</h3>
+                        <p>The audit findings are organized into practical information you can use to plan improvements:</p>
+                        <ul class="he-process-steps">
+                                <?php foreach ($sectionData['deliverables'] as $deliverable): ?>
+                                <li><?php echo htmlspecialchars($deliverable, ENT_QUOTES, 'UTF-8'); ?></li>
+                                <?php endforeach; ?>
+                        </ul>
+
+                        <h3>Who Can Benefit from a Website Audit?</h3>
+                        <ul class="he-process-steps">
+                                <?php foreach ($sectionData['audience'] as $audience): ?>
+                                <li><?php echo htmlspecialchars($audience, ENT_QUOTES, 'UTF-8'); ?></li>
+                                <?php endforeach; ?>
+                        </ul>
+
+                        <h3>Website Audit FAQs</h3>
+                        <div class="hassan-faq-list">
+                                <?php foreach ($sectionData['faqs'] as $i => $faq): ?>
+                                <details class="hassan-faq-item"<?php echo $i === 0 ? ' open' : ''; ?>>
+                                        <summary><?php echo htmlspecialchars($faq['q'], ENT_QUOTES, 'UTF-8'); ?></summary>
+                                        <p><?php echo htmlspecialchars($faq['a'], ENT_QUOTES, 'UTF-8'); ?></p>
+                                </details>
+                                <?php endforeach; ?>
+                        </div>
+
+                        <?php endif; ?>
+<?php if (!empty($sectionData['related'])): ?>
 			<h3>Related articles</h3>
 			<div class="he-related-grid">
 				<?php foreach ($sectionData['related'] as $relatedSlug): 
