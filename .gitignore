@@ -4,6 +4,12 @@ node_modules/
 !.env.example
 .DS_Store
 .vercel/
-includes/.mail-pass
+frontend/includes/.mail-pass
+frontend/includes/.admin-pass
 storage/
 .vercel
+_backups/
+
+# Protect private submission logs
+frontend/assets/storage/
+.env*

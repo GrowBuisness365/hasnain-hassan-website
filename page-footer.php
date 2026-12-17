@@ -1,6 +1,6 @@
 <?php
 /** Shared page ending with the site-wide footer. */
-require __DIR__ . '/includes/footer.php';
+require __DIR__ . '/frontend/includes/footer.php';
 ?>
 <script>
 (() => {

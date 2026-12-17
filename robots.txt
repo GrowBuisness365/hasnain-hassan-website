@@ -4,7 +4,7 @@ Allow: /
 # Block admin and private areas
 Disallow: /admin/
 Disallow: /api/
-Disallow: /includes/
+Disallow: /frontend/includes/
 Disallow: /storage/
 
 # Allow CSS, JS, images for rendering

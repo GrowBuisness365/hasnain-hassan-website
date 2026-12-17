@@ -2,10 +2,14 @@
 .git
 .vercel
 node_modules
-includes/.mail-pass
+frontend/includes/.mail-pass
+frontend/includes/.admin-pass
 storage/
 supabase/.temp
-!assets/images/**/*.optimized.jpg
-!assets/images/resource/author-1.jpg
-!assets/images/resource/author-3.jpg
-assets/css/style.css.backup
+_backups
+!frontend/assets/images/**/*.optimized.jpg
+!frontend/assets/images/resource/author-1.jpg
+!frontend/assets/images/resource/author-3.jpg
+frontend/assets/css/style.css.backup
+# Protect private submission logs
+frontend/assets/storage/

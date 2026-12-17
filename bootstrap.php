@@ -8,7 +8,7 @@
  *   $pageKey  string  required: key in $seo_pages, e.g. 'about'
  */
 
-$inc = __DIR__ . '/includes';
+$inc = __DIR__ . '/frontend/includes';
 
 require_once $inc . '/config.php';
 require_once $inc . '/form-security.php';
@@ -17,7 +17,7 @@ require_once $inc . '/content-store.php';
 content_store_apply();
 require_once $inc . '/schema.php';
 require_once $inc . '/comment-handler.php';
-require_once __DIR__ . '/components/cards.php';
+require_once __DIR__ . '/frontend/components/cards.php';
 
 // Comments are handled before any output so validation messages survive a reload.
 handle_comment_submission();
@@ -39,7 +39,7 @@ if (!isset($crumbs)) {
 if (!isset($crumbsSetByPage)) {
     $crumbs = ($pageKey === 'index')
         ? array()
-        : array(array('label' => $seo_pages[$pageKey]['title'], 'file' => $pageKey . '.php'));
+        : array(array('label' => $seo_pages[$pageKey]['title'], 'file' => $pageKey));
 }
 
 $current = $pageKey;

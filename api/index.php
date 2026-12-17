@@ -220,7 +220,7 @@ if (
     && !empty($rest[0])
     && count($rest) === 1
 ) {
-    $targetFile = 'blog-detail.php';
+    $targetFile = 'frontend/pages/blog-detail.php';
     $queryParams['slug'] = $rest[0];
 
 // Clean service URL: /services/<slug>
@@ -229,7 +229,7 @@ if (
     && !empty($rest[0])
     && count($rest) === 1
 ) {
-    $targetFile = 'service-detail.php';
+    $targetFile = 'frontend/pages/service-detail.php';
 
     $queryParams['slug'] = (
         strpos($rest[0], 'service-') === 0
@@ -243,7 +243,7 @@ if (
     && !empty($rest[0])
     && count($rest) === 1
 ) {
-    $targetFile = 'web-development.php';
+    $targetFile = 'frontend/pages/web-development.php';
 
     $queryParams['section'] = (
         strpos($rest[0], 'web-development-') === 0
@@ -257,7 +257,7 @@ if (
     && !empty($rest[0])
     && count($rest) === 1
 ) {
-    $targetFile = 'seo.php';
+    $targetFile = 'frontend/pages/seo.php';
 
     $queryParams['section'] = (
         strpos($rest[0], 'seo-') === 0
@@ -271,7 +271,7 @@ if (
     && !empty($rest[0])
     && count($rest) === 1
 ) {
-    $targetFile = 'resources.php';
+    $targetFile = 'frontend/pages/resources.php';
 
     $queryParams['type'] = (
         strpos($rest[0], 'resource-') === 0
@@ -285,7 +285,7 @@ if (
     && !empty($rest[0])
     && count($segments) === 2
 ) {
-    $targetFile = 'team-detail.php';
+    $targetFile = 'frontend/pages/team-detail.php';
     $queryParams['author_slug'] = $rest[0];
 
 // Clean project detail URL: /property/<slug>
@@ -294,33 +294,33 @@ if (
     && !empty($rest[0])
     && count($segments) === 2
 ) {
-    $targetFile = 'property-detail.php';
+    $targetFile = 'frontend/pages/property-detail.php';
     $queryParams['project'] = $rest[0];
 
 // Existing team detail URL.
 } elseif (
     $path === 'team-detail'
 ) {
-    $targetFile = 'team-detail.php';
+    $targetFile = 'frontend/pages/team-detail.php';
 
 // Explicit public page allowlist.
 } else {
     $publicPages = array(
         'index' => 'index.php',
-        'about' => 'about.php',
-        'blog' => 'blog.php',
-        'contact' => 'contact.php',
-        'disclaimer' => 'disclaimer.php',
-        'faq' => 'faq.php',
-        'privacy-policy' => 'privacy-policy.php',
-        'property' => 'property.php',
-        'resources' => 'resources.php',
-        'seo' => 'seo.php',
-        'services' => 'services.php',
-        'sitemap' => 'sitemap.php',
-        'team' => 'team.php',
-        'terms-and-conditions' => 'terms-and-conditions.php',
-        'web-development' => 'web-development.php',
+        'about' => 'frontend/pages/about.php',
+        'blog' => 'frontend/pages/blog.php',
+        'contact' => 'frontend/pages/contact.php',
+        'disclaimer' => 'frontend/pages/disclaimer.php',
+        'faq' => 'frontend/pages/faq.php',
+        'privacy-policy' => 'frontend/pages/privacy-policy.php',
+        'property' => 'frontend/pages/property.php',
+        'resources' => 'frontend/pages/resources.php',
+        'seo' => 'frontend/pages/seo.php',
+        'services' => 'frontend/pages/services.php',
+        'sitemap' => 'frontend/pages/sitemap.php',
+        'team' => 'frontend/pages/team.php',
+        'terms-and-conditions' => 'frontend/pages/terms-and-conditions.php',
+        'web-development' => 'frontend/pages/web-development.php',
     );
 
     if (count($segments) === 1 && isset($publicPages[$path])) {
