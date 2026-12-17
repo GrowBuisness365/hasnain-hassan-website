@@ -3,8 +3,8 @@
  * Emits crawler files from the public page and article data.
  */
 
-require_once __DIR__ . '/includes/config.php';
-require_once __DIR__ . '/includes/data/content.php';
+require_once __DIR__ . '/frontend/includes/config.php';
+require_once __DIR__ . '/frontend/includes/data/content.php';
 
 $crawlerFile = isset($_SERVER['SEO_CRAWLER_FILE'])
     ? $_SERVER['SEO_CRAWLER_FILE']
@@ -19,7 +19,7 @@ if ($crawlerFile === 'robots.txt') {
     echo "# Block admin and private areas\n";
     echo "Disallow: /admin/\n";
     echo "Disallow: /api/\n";
-    echo "Disallow: /includes/\n";
+    echo "Disallow: /frontend/includes/\n";
     echo "Disallow: /storage/\n\n";
     echo "# Allow CSS, JS, images for rendering\n";
     echo "Allow: /assets/css/\n";

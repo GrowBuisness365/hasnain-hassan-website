@@ -1,0 +1,2270 @@
+/*
+ * Page specific styles.
+ *
+ * Each block is scoped under a body class (.page-<page key>) so the rules
+ * only apply to that page. Loaded once from includes/head.php.
+ *
+ * To edit a page's look, search for its banner:  Page: services.php
+ */
+
+/* ============================================================
+ * Page: index.php   (scope: .page-index)
+ * ============================================================ */
+
+.page-index .he-site-home,
+  .page-index .he-site-home h1,
+  .page-index .he-site-home h2,
+  .page-index .he-site-home h3,
+  .page-index .he-site-home h4,
+  .page-index .he-site-home h5,
+  .page-index .he-site-home h6,
+  .page-index .he-site-home p,
+  .page-index .he-site-home a,
+  .page-index .he-site-home span,
+  .page-index .he-site-home strong,
+  .page-index .he-site-home summary {
+    font-family: inherit !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-index .he-site-home .he-overline {
+    font-size: 12px !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+}
+
+
+
+  .page-index .he-site-home h1,
+  .page-index .he-site-home h2,
+  .page-index .he-site-home h3,
+  .page-index .he-site-home h4,
+  .page-index .he-site-home h5,
+  .page-index .he-site-home h6 {
+    color: #145C3D !important;
+}
+
+
+
+  .page-index .he-site-home h1 .he-h2-accent,
+  .page-index .he-site-home h2 .he-h2-accent {
+    color: #1A2A43 !important;
+}
+
+
+
+  .page-index .he-site-home .he-card-step,
+  .page-index .he-site-home .he-about-photo span,
+  .page-index .he-site-home .he-green-link,
+  .page-index .he-site-home .he-ribbon-link,
+  .page-index .he-site-home .he-catalog-card a {
+    color: #0B3828 !important;
+}
+
+
+
+  .page-index .he-site-home .he-business-hero h1,
+  .page-index .he-site-home .he-contact-ribbon h2 {
+    color: #ffffff !important;
+}
+
+
+
+  .page-index .he-site-home .he-business-hero h1 .he-h2-accent,
+  .page-index .he-site-home .he-contact-ribbon h2 .he-h2-accent {
+    color: #38A169 !important;
+}
+
+
+
+  .page-index .he-site-home .he-business-hero .he-overline,
+  .page-index .he-site-home .he-contact-ribbon .he-overline {
+    color: #38A169 !important;
+}
+
+
+
+  .page-index .he-site-home .he-contact-ribbon p:not(.he-overline),
+  .page-index .he-site-home .he-contact-ribbon .he-ribbon-link {
+    color: #718078 !important;
+}
+
+
+
+  .page-index .he-site-home .he-image-statement_overlay {
+    background: linear-gradient(90deg, rgba(11,56,40, 0.86) 0%, rgba(11,56,40, 0.62) 55%, rgba(11,56,40, 0.28) 100%) !important;
+}
+
+
+
+  .page-index .he-site-home .he-image-statement .he-overline {
+    color: #38A169 !important;
+}
+
+
+
+  .page-index .he-site-home .he-image-statement h2 {
+    color: #ffffff !important;
+}
+
+
+
+  .page-index .he-site-home .he-image-statement h2 .he-h2-accent {
+    color: #A9E86F !important;
+}
+
+
+
+  .page-index .he-site-home .he-image-statement p:not(.he-overline) {
+    color: #718078 !important;
+}
+
+
+
+  .page-index .he-site-home .he-home-faq {
+    padding: 80px 0;
+    background: #F6F8F6;
+}
+
+
+
+  .page-index .he-site-home .he-home-faq_heading {
+    max-width: 760px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+
+
+
+  .page-index .he-site-home .he-home-faq_heading h2 {
+    color: #145C3D !important;
+}
+
+
+
+  .page-index .he-site-home .he-home-faq_list {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+
+
+  .page-index .he-site-home .he-home-faq details {
+    padding: 21px 24px;
+    border-bottom: 1px solid #DCE5DF;
+    background: #ffffff;
+}
+
+
+
+  .page-index .he-site-home .he-home-faq details:first-child {
+    border-top: 1px solid #DCE5DF;
+}
+
+
+
+  .page-index .he-site-home .he-home-faq details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    cursor: pointer;
+    list-style: none;
+    color: #1A2A43 !important;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+
+
+  .page-index .he-site-home .he-home-faq details summary::-webkit-details-marker {
+    display: none;
+}
+
+
+
+  .page-index .he-site-home .he-home-faq details summary::after {
+    content: '+';
+    flex: 0 0 auto;
+    color: #1C7650;
+    font-size: 24px;
+}
+
+
+
+  .page-index .he-site-home .he-home-faq details[open] summary::after {
+    content: '\2212';
+}
+
+
+
+  .page-index .he-site-home .he-home-faq details p {
+    margin: 14px 0 0;
+    color: #6B8E79 !important;
+    font-weight: 400 !important;
+    line-height: 1.8;
+}
+
+
+
+  @media (max-width: 767px) {
+    .page-index .he-site-home .he-home-faq {
+      padding: 55px 0;
+}
+
+
+
+    .page-index .he-site-home .he-home-faq details {
+      padding: 18px 16px;
+}
+
+
+
+    .page-index .he-site-home .he-home-faq details summary {
+      font-size: 15px;
+}
+
+
+}
+
+
+
+  .page-index .he-site-home .he-home-faq details p {
+    color: #6B8E79 !important;
+}
+
+
+
+  .page-index .he-site-home .he-pill-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 13px 26px !important;
+    border: 1px solid #1C7650 !important;
+    border-radius: 999px !important;
+    background-color: #1C7650 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+
+
+  .page-index .he-site-home .he-pill-button::before,
+  .page-index .he-site-home .he-pill-button::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+
+  .page-index .he-site-home .he-pill-button:hover {
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
+    color: #ffffff !important;
+}
+
+
+
+  .page-index .he-site-home .he-pill-button svg {
+    width: 15px !important;
+    height: 15px !important;
+    flex-shrink: 0 !important;
+}
+
+
+
+  .page-index .he-site-home .he-text-button,
+  .page-index .he-site-home .he-green-link,
+  .page-index .he-site-home .he-ribbon-link,
+  .page-index .he-site-home .he-catalog-card a {
+    transition: color 0.25s ease !important;
+}
+
+
+
+  .page-index .he-site-home .he-text-button:hover,
+  .page-index .he-site-home .he-green-link:hover,
+  .page-index .he-site-home .he-ribbon-link:hover,
+  .page-index .he-site-home .he-catalog-card a:hover {
+    color: #0B3828 !important;
+}
+
+/* Category grid */
+
+  
+  .page-index .he-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+
+
+  .page-index .he-category-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 24px;
+    background: #ffffff;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+
+
+  .page-index .he-category-card:hover {
+    transform: translateY(-2px);
+    border-color: #145C3D;
+}
+
+
+
+  .page-index .he-category-card h3 {
+    font-size: 18px;
+    margin: 0 0 8px 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-index .he-category-card p {
+    font-size: 14px;
+    color: #1f2937 !important;
+    margin: 0;
+}
+
+/* Why choose section */
+
+  
+  .page-index .he-why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+
+
+  .page-index .he-why-card {
+    text-align: center;
+    padding: 24px;
+}
+
+
+
+  .page-index .he-why-card h3 {
+    font-size: 18px;
+    margin: 12px 0 0 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-index .he-why-card p {
+    font-size: 14px;
+    color: #1f2937 !important;
+    margin: 0;
+}
+
+/* Resources section */
+
+  
+  .page-index .he-resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+
+
+  .page-index .he-resource-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    background: #ffffff;
+}
+
+
+
+  .page-index .he-resource-card h3 {
+    font-size: 17px;
+    margin: 0 0 8px 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-index .he-resource-card p {
+    font-size: 14px;
+    color: #1f2937 !important;
+    margin: 0;
+}
+
+/* SEO categories split layout */
+
+  
+  .page-index .he-image-statement_copy.he-seo-split {
+    max-width: none !important;
+    padding: 56px 0 !important;
+    display: grid !important;
+    grid-template-columns: 35% 65% !important;
+    gap: 40px !important;
+    align-items: start !important;
+    width: 100% !important;
+}
+
+
+  .page-index .he-image-statement_copy.he-seo-split > .he-seo-text {
+    grid-column: 1 !important;
+    max-width: none !important;
+    margin-top: 40px !important;
+}
+
+
+  .page-index .he-image-statement_copy.he-seo-split > .he-seo-text p {
+    margin-top: 16px !important;
+    margin-bottom: 0 !important;
+}
+
+
+  .page-index .he-image-statement_copy.he-seo-split > .he-category-grid {
+    grid-column: 2 !important;
+    max-width: none !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+    justify-self: end !important;
+    margin-top: 0 !important;
+}
+
+
+  .page-index .he-image-statement_copy.he-seo-split .he-category-card {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+  .page-index .he-image-statement_copy.he-seo-split .he-category-card:hover {
+    transform: translateY(-3px);
+    border-color: #38A169;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+
+  .page-index .he-image-statement_copy.he-seo-split .he-category-card h3 {
+    color: #145C3D !important;
+    font-size: 17px;
+    margin: 0 0 8px 0;
+}
+
+
+  .page-index .he-image-statement_copy.he-seo-split .he-category-card p {
+    color: #334155 !important;
+    font-size: 14px;
+    margin: 0 0 14px 0;
+    flex: 1;
+}
+
+
+  .page-index .he-image-statement_copy.he-seo-split .he-category-card a {
+    color: #145C3D !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: auto;
+}
+
+
+  .page-index .he-image-statement_copy.he-seo-split .he-category-card a:hover {
+    color: #0B3828 !important;
+}
+
+
+  .page-index .he-image-statement_copy.he-seo-split .he-seo-text h2 {
+    margin-top: 0 !important;
+}
+
+
+
+  @media (max-width: 1024px) {
+    .page-index .he-image-statement_copy.he-seo-split {
+      grid-template-columns: 1fr !important;
+      gap: 30px !important;
+      padding-right: 0 !important;
+}
+
+
+    .page-index .he-image-statement_copy.he-seo-split > .he-category-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+}
+
+
+}
+
+
+
+  @media (max-width: 768px) {
+    .page-index .he-image-statement_copy.he-seo-split > .he-category-grid {
+      grid-template-columns: 1fr !important;
+}
+
+
+}
+
+/* Latest Resources card layout fix */
+
+  
+  .page-index .he-benefits .he-benefit-list {
+    grid-template-columns: repeat(2, minmax(380px, 1fr)) !important;
+    gap: 24px !important;
+}
+
+
+
+  .page-index .he-benefits .he-benefit-list article {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    height: 230px !important;
+    min-height: 230px !important;
+    padding: 30px !important;
+    border-radius: 16px !important;
+    border: 1px solid #e7ece8 !important;
+    background: #fff !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+
+
+  .page-index .he-benefits .he-benefit-list article:hover {
+    border-color: #38A169 !important;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.08) !important;
+}
+
+
+
+  .page-index .he-benefits .he-benefit-list article h3 {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    color: #145C3D !important;
+    margin: 0 0 12px 0 !important;
+    line-height: 1.3 !important;
+    overflow-wrap: normal !important;
+}
+
+
+
+  .page-index .he-benefits .he-benefit-list article p {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    color: #334155 !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+}
+
+
+
+  .page-index .he-benefits .he-benefit-list article a {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #145C3D !important;
+    text-decoration: none !important;
+    margin-top: auto !important;
+    align-self: flex-start !important;
+}
+
+
+
+  .page-index .he-benefits .he-benefit-list article a:hover {
+    color: #0B3828 !important;
+}
+
+
+
+  @media (max-width: 1024px) {
+    .page-index .he-benefits .he-benefit-list {
+      grid-template-columns: repeat(2, minmax(280px, 1fr)) !important;
+}
+
+
+}
+
+
+
+  @media (max-width: 768px) {
+    .page-index .he-benefits .he-benefit-list {
+      grid-template-columns: 1fr !important;
+}
+
+
+    .page-index .he-benefits .he-benefit-list article {
+      height: auto !important;
+      min-height: auto !important;
+}
+
+
+}
+
+/* Why Choose Webgrowth section layout */
+
+  
+  .page-index .he-why-layout {
+    display: grid !important;
+    grid-template-columns: 40% 60% !important;
+    gap: 40px !important;
+    align-items: start !important;
+    width: 100% !important;
+    padding-top: 20px !important;
+}
+
+
+
+  .page-index .he-why-intro p {
+    font-size: 16px !important;
+    color: #334155 !important;
+    line-height: 1.7 !important;
+    margin: 16px 0 0 0 !important;
+    max-width: 100% !important;
+}
+
+
+
+  .page-index .he-why-cards {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+}
+
+
+
+  .page-index .he-why-card {
+    background: #fff !important;
+    border: 1px solid #e7ece8 !important;
+    border-radius: 16px !important;
+    padding: 30px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+
+
+  .page-index .he-why-card:hover {
+    border-color: #38A169 !important;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.08) !important;
+}
+
+
+
+  .page-index .he-why-card h3 {
+    font-size: 21px !important;
+    font-weight: 600 !important;
+    color: #145C3D !important;
+    margin: 0 0 10px 0 !important;
+    line-height: 1.3 !important;
+}
+
+
+
+  .page-index .he-why-card p {
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    color: #334155 !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+}
+
+
+
+  @media (max-width: 1024px) {
+    .page-index .he-why-layout {
+      grid-template-columns: 45% 55% !important;
+      gap: 30px !important;
+}
+
+
+}
+
+
+
+  @media (max-width: 768px) {
+    .page-index .he-why-layout {
+      grid-template-columns: 1fr !important;
+      gap: 24px !important;
+}
+
+
+    .page-index .he-why-cards {
+      grid-template-columns: 1fr !important;
+}
+
+
+}
+
+/* ============================================================
+ * Page: services.php   (scope: .page-services)
+ * ============================================================ */
+
+.page-services .he-page-theme h1,
+  .page-services .he-page-theme h2,
+  .page-services .he-page-theme h3,
+  .page-services .he-page-theme h4,
+  .page-services .he-page-theme h5,
+  .page-services .he-page-theme h6 {
+    font-family: inherit !important;
+    color: #145C3D !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-services .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-services .he-page-theme .he-overline {
+    font-size: 12px !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+}
+
+
+
+  .page-services .he-page-theme .he-green-link,
+  .page-services .he-page-theme .he-catalog-card > a {
+    color: #348c48 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-services .he-page-theme .he-pill-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 13px 26px !important;
+    border: 1px solid #1C7650 !important;
+    border-radius: 999px !important;
+    background-color: #1C7650 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+
+
+  .page-services .he-page-theme .he-pill-button:hover {
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
+    color: #ffffff !important;
+}
+
+
+
+  .page-services .he-page-theme .he-green-link,
+  .page-services .he-page-theme .he-catalog-card > a {
+    transition: color 0.25s ease !important;
+}
+
+
+
+  .page-services .he-page-theme .he-green-link:hover,
+  .page-services .he-page-theme .he-catalog-card > a:hover {
+    color: #0B3828 !important;
+}
+
+/* ============================================================
+ * Page: seo.php   (scope: .page-seo)
+ * ============================================================ */
+
+.page-seo .he-page-theme h1,
+  .page-seo .he-page-theme h2,
+  .page-seo .he-page-theme h3,
+  .page-seo .he-page-theme h4,
+  .page-seo .he-page-theme h5,
+  .page-seo .he-page-theme h6 {
+    color: #145C3D !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-seo .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-seo .he-page-theme .he-green-link {
+    color: #0B3828 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-seo .he-page-theme .he-pill-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 13px 26px !important;
+    border: 1px solid #1C7650 !important;
+    border-radius: 999px !important;
+    background-color: #1C7650 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+
+
+  .page-seo .he-page-theme .he-pill-button:hover {
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
+    color: #ffffff !important;
+}
+
+
+
+  .page-seo .he-page-theme .he-green-link {
+    transition: color 0.25s ease !important;
+}
+
+
+
+  .page-seo .he-page-theme .he-green-link:hover {
+    color: #0B3828 !important;
+}
+
+
+
+  .page-seo .he-section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+
+
+  .page-seo .he-section-card {
+    border: 1px solid #EAF5EF;
+    border-radius: 8px;
+    padding: 28px;
+    background: #ffffff;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+
+
+  .page-seo .he-section-card:hover {
+    transform: translateY(-2px);
+    border-color: #145C3D;
+}
+
+
+
+  .page-seo .he-section-card h3 {
+    font-size: 19px;
+    margin: 0 0 10px 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-seo .he-section-card p {
+    font-size: 15px;
+    color: #0B3828 !important;
+    line-height: 1.6;
+    margin: 0 0 16px 0;
+}
+
+
+
+  .page-seo .he-section-card a {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+
+  .page-seo .he-subpage-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+
+  .page-seo .he-subpage-content h2 {
+    font-size: 24px;
+    margin-top: 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-seo .he-subpage-content h3 {
+    font-size: 20px;
+    color: #145C3D !important;
+}
+
+
+
+  .page-seo .he-subpage-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #0B3828 !important;
+    margin: 0 0 16px 0;
+}
+
+
+
+  .page-seo .he-subpage-content ul {
+    margin: 0 0 16px 0;
+    padding-left: 20px;
+    color: #0B3828 !important;
+}
+
+
+
+  .page-seo .he-subpage-content li {
+    margin-bottom: 8px;
+}
+
+
+
+  .page-seo .he-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+}
+
+
+
+  .page-seo .he-related-card {
+    border: 1px solid #EAF5EF;
+    border-radius: 8px;
+    padding: 20px;
+    background: #ffffff;
+}
+
+
+
+  .page-seo .he-related-card h3 {
+    font-size: 17px;
+    margin: 0 0 8px 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-seo .he-related-card p {
+    font-size: 14px;
+    color: #6B8E79 !important;
+    margin: 0 0 12px 0;
+}
+
+/* WEBSITE AUDIT PAGE — TYPOGRAPHY AND SPACING FIX */
+
+
+.page-seo .he-page-theme .he-audit-page h1,
+  .page-seo .he-page-theme .he-audit-page h2,
+  .page-seo .he-page-theme .he-audit-page h3,
+  .page-seo .he-page-theme .he-audit-page h4,
+  .page-seo .he-page-theme .he-audit-page h5,
+  .page-seo .he-page-theme .he-audit-page h6 {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page h2 span,
+  .page-seo .he-page-theme .he-audit-page h3 span {
+    color: #176747 !important;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page > section {
+    padding-top: var(--he-section-pad);
+    padding-bottom: var(--he-section-pad);
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-audit-process {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-audit-process h2,
+  .page-seo .he-page-theme .he-audit-page .he-audit-process p {
+    color: #fff !important;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-audit-process h2 span {
+    color: #b7e58b !important;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-about-section-heading h2 {
+    max-width: 750px;
+    margin: 0;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.13;
+    letter-spacing: -0.035em;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-about-value-card h3,
+  .page-seo .he-page-theme .he-audit-page .he-about-service-card h3,
+  .page-seo .he-page-theme .he-audit-page .he-about-benefits_grid h3,
+  .page-seo .he-page-theme .he-audit-page .he-related-card h3 {
+    color: #172A45 !important;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-about-value-card p,
+  .page-seo .he-page-theme .he-audit-page .he-about-service-card p,
+  .page-seo .he-page-theme .he-audit-page .he-about-benefits_grid p,
+  .page-seo .he-page-theme .he-audit-page .he-audit-faq_heading > p:last-child {
+    color: #596879 !important;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-about-photo {
+    width: 100%;
+    max-width: 450px;
+    min-height: 360px;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-about-photo img {
+    display: block;
+    width: 100%;
+    height: 365px;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-audit-checks .he-about-service-card {
+    min-height: 190px;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-audit-contact .he-contact-ribbon_inner {
+    min-height: 230px;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-audit-contact .he-ribbon-link {
+    color: #fff !important;
+}
+
+
+
+.page-seo .he-page-theme .he-audit-page .he-audit-contact img {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ============================================================
+ * Page: web-development.php   (scope: .page-web-development)
+ * ============================================================ */
+
+.page-web-development .he-page-theme h1,
+  .page-web-development .he-page-theme h2,
+  .page-web-development .he-page-theme h3,
+  .page-web-development .he-page-theme h4,
+  .page-web-development .he-page-theme h5,
+  .page-web-development .he-page-theme h6 {
+    color: #145C3D !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-web-development .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-web-development .he-page-theme .he-green-link {
+    color: #0B3828 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-web-development .he-page-theme .he-pill-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 13px 26px !important;
+    border: 1px solid #1C7650 !important;
+    border-radius: 999px !important;
+    background-color: #1C7650 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+
+
+  .page-web-development .he-page-theme .he-pill-button:hover {
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
+    color: #ffffff !important;
+}
+
+
+
+  .page-web-development .he-page-theme .he-green-link {
+    transition: color 0.25s ease !important;
+}
+
+
+
+  .page-web-development .he-page-theme .he-green-link:hover {
+    color: #0B3828 !important;
+}
+
+
+
+  .page-web-development .he-section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+
+
+  .page-web-development .he-section-card {
+    border: 1px solid #EAF5EF;
+    border-radius: 8px;
+    padding: 28px;
+    background: #ffffff;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+
+
+  .page-web-development .he-section-card:hover {
+    transform: translateY(-2px);
+    border-color: #145C3D;
+}
+
+
+
+  .page-web-development .he-section-card h3 {
+    font-size: 19px;
+    margin: 0 0 10px 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-web-development .he-section-card p {
+    font-size: 15px;
+    color: #1f2937 !important;
+    line-height: 1.6;
+    margin: 0 0 16px 0;
+}
+
+
+
+  .page-web-development .he-section-card a {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+
+  .page-web-development .he-subpage-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+
+  .page-web-development .he-subpage-content h2 {
+    font-size: 24px;
+    margin-top: 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-web-development .he-subpage-content h3 {
+    font-size: 20px;
+    color: #145C3D !important;
+}
+
+
+
+  .page-web-development .he-subpage-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #0B3828 !important;
+    margin: 0 0 16px 0;
+}
+
+
+
+  .page-web-development .he-subpage-content ul {
+    margin: 0 0 16px 0;
+    padding-left: 20px;
+    color: #0B3828 !important;
+}
+
+
+
+  .page-web-development .he-subpage-content li {
+    margin-bottom: 8px;
+}
+
+
+
+  .page-web-development .he-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+}
+
+
+
+  .page-web-development .he-related-card {
+    border: 1px solid #EAF5EF;
+    border-radius: 8px;
+    padding: 20px;
+    background: #ffffff;
+}
+
+
+
+  .page-web-development .he-related-card h3 {
+    font-size: 17px;
+    margin: 0 0 8px 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-web-development .he-related-card p {
+    font-size: 14px;
+    color: #6B8E79 !important;
+    margin: 0 0 12px 0;
+}
+
+/* ============================================================
+ * Page: blog.php   (scope: .page-blog)
+ * ============================================================ */
+
+.page-blog .page-title h1,
+  .page-blog .page-title h2,
+  .page-blog .page-title h3,
+  .page-blog .page-title p,
+  .page-blog .he-page-title h1,
+  .page-blog .he-page-title h2,
+  .page-blog .he-page-title h3,
+  .page-blog .he-page-title p,
+  .page-blog .he-blog-page h1,
+  .page-blog .he-blog-page h2,
+  .page-blog .he-blog-page h3,
+  .page-blog .he-blog-page h4,
+  .page-blog .he-blog-page h5,
+  .page-blog .he-blog-page h6 {
+    font-family: inherit !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-blog .page-title h1,
+  .page-blog .he-page-title h1 {
+    font-size: clamp(40px, 45vw, 45px) !important;
+    line-height: 1.08 !important;
+    margin-bottom: 16px !important;
+}
+
+
+
+  .page-blog .page-title p:not(.he-overline),
+  .page-blog .he-page-title p:not(.he-overline) {
+    font-size: 17px !important;
+    line-height: 1.75 !important;
+}
+
+
+
+  .page-blog .page-title p:not(.he-overline),
+  .page-blog .he-page-title p:not(.he-overline) {
+    margin-top: 16px !important;
+    max-width: 560px;
+}
+
+
+
+  .page-blog .he-overline {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+}
+
+/* Search bar */
+
+  
+  .page-blog .he-blog-search {
+    margin-bottom: 24px;
+    display: flex;
+    gap: 8px;
+    max-width: 500px;
+}
+
+
+
+  .page-blog .he-blog-search input[type="search"] {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1px solid #EAF5EF;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+
+
+  .page-blog .he-blog-search button {
+    padding: 10px 20px;
+    border: 1px solid #145C3D;
+    border-radius: 6px;
+    background: #145C3D;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+
+
+  .page-blog .he-blog-search button:hover {
+    background: #1A2A43;
+    border-color: #1A2A43;
+}
+
+/* Pagination */
+
+  
+  .page-blog .he-blog-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 32px;
+}
+
+
+
+  .page-blog .he-blog-pagination a,
+  .page-blog .he-blog-pagination span {
+    padding: 8px 16px;
+    border: 1px solid #EAF5EF;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0B3828;
+    text-decoration: none;
+}
+
+
+
+  .page-blog .he-blog-pagination a:hover {
+    border-color: #145C3D;
+    color: #145C3D;
+}
+
+
+
+  .page-blog .he-blog-pagination span.current {
+    background: #145C3D;
+    border-color: #145C3D;
+    color: #ffffff;
+}
+
+/* ============================================================
+ * Page: blog-detail.php   (scope: .page-blog-detail)
+ * ============================================================ */
+
+/* Table of contents card */
+.page-blog-detail .he-toc {
+  margin-top: 32px;
+  padding: 24px 26px;
+  border: 1px solid #d7ebdd;
+  border-left: 4px solid #145C3D;
+  border-radius: 10px;
+  background: #f1f6f2;
+}
+
+.page-blog-detail .he-toc .he-overline {
+  margin: 0 0 4px;
+  color: #6c9862;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.page-blog-detail .he-toc h3 {
+  margin: 0 0 10px;
+  color: #0B3828;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.page-blog-detail .he-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-blog-detail .he-toc li {
+  margin: 0;
+  border-top: 1px solid #dfeae3;
+}
+
+.page-blog-detail .he-toc li:first-child {
+  border-top: 0;
+}
+
+.page-blog-detail .he-toc li a {
+  position: relative;
+  display: block;
+  padding: 9px 0 9px 22px;
+  color: #0B3828;
+  font-size: 15px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color .18s ease, padding-left .18s ease;
+}
+
+.page-blog-detail .he-toc li a::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #a9e875;
+}
+
+.page-blog-detail .he-toc li a:hover {
+  color: #145C3D;
+  padding-left: 26px;
+}
+
+.page-blog-detail .he-toc li.he-toc_level-3 a {
+  padding-left: 42px;
+  color: #4a6a58;
+  font-size: 14px;
+}
+
+.page-blog-detail .he-toc li.he-toc_level-3 a::before {
+  left: 24px;
+  width: 5px;
+  height: 5px;
+  margin-top: -3px;
+  background: #bfe0c6;
+}
+
+/* ============================================================
+ * Page: contact.php   (scope: .page-contact)
+ * ============================================================ */
+
+/* Inherit the exact homepage font-family from body */
+  
+  .page-contact .page-title h1,
+  .page-contact .page-title h2,
+  .page-contact .page-title h3,
+  .page-contact .page-title p,
+  .page-contact .he-page-title h1,
+  .page-contact .he-page-title h2,
+  .page-contact .he-page-title h3,
+  .page-contact .he-page-title p,
+  .page-contact .he-blog-page h1,
+  .page-contact .he-blog-page h2,
+  .page-contact .he-blog-page h3,
+  .page-contact .he-blog-page h4,
+  .page-contact .he-blog-page h5,
+  .page-contact .he-blog-page h6,
+  .page-contact .he-blog-page p {
+    font-family: inherit !important;
+    font-weight: 600 !important;
+}
+
+/* Hero title scale matching .he-business-hero h1 */
+
+  
+  .page-contact .page-title h1,
+  .page-contact .he-page-title h1 {
+    font-size: clamp(40px, 45vw, 45px) !important;
+    line-height: 1.08 !important;
+    margin-bottom: 16px !important;
+}
+
+/* Hero & page paragraphs matching .he-business-hero_copy > p */
+
+  
+  .page-contact .page-title p:not(.he-overline),
+  .page-contact .he-page-title p:not(.he-overline),
+  .page-contact .he-blog-page p:not(.he-overline) {
+    font-size: 17px !important;
+    line-height: 1.75 !important;
+}
+
+
+
+  .page-contact .page-title p:not(.he-overline),
+  .page-contact .he-page-title p:not(.he-overline) {
+    margin-top: 16px !important;
+    max-width: 560px;
+}
+
+/* Keep overline labels crisp and uppercase like homepage */
+
+  
+  .page-contact .he-overline {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+}
+
+/* ============================================================
+ * Page: terms-and-conditions.php   (scope: .page-terms-and-conditions)
+ * ============================================================ */
+
+.page-terms-and-conditions .he-page-theme h1,
+  .page-terms-and-conditions .he-page-theme h2,
+  .page-terms-and-conditions .he-page-theme h3,
+  .page-terms-and-conditions .he-page-theme h4,
+  .page-terms-and-conditions .he-page-theme h5,
+  .page-terms-and-conditions .he-page-theme h6 {
+    color: #145C3D !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-terms-and-conditions .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-terms-and-conditions .he-page-theme .he-green-link {
+    color: #0B3828 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-terms-and-conditions .he-page-theme .he-pill-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 13px 26px !important;
+    border: 1px solid #1C7650 !important;
+    border-radius: 999px !important;
+    background-color: #1C7650 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+
+
+  .page-terms-and-conditions .he-page-theme .he-pill-button:hover {
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
+    color: #ffffff !important;
+}
+
+
+
+  .page-terms-and-conditions .he-page-theme .he-green-link {
+    transition: color 0.25s ease !important;
+}
+
+
+
+  .page-terms-and-conditions .he-page-theme .he-green-link:hover {
+    color: #0B3828 !important;
+}
+
+
+
+  .page-terms-and-conditions .he-legal-content {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+
+
+  .page-terms-and-conditions .he-legal-content h2 {
+    font-size: 22px;
+    color: #145C3D !important;
+    margin-top: 24px;
+}
+
+
+
+  .page-terms-and-conditions .he-legal-content h3 {
+    font-size: 18px;
+    color: #1A2A43 !important;
+    margin-top: 20px;
+}
+
+
+
+  .page-terms-and-conditions .he-legal-content p {
+    font-size: 15px;
+    color: #0B3828 !important;
+    margin: 0 0 16px 0;
+}
+
+
+
+  .page-terms-and-conditions .he-legal-content ul {
+    margin: 0 0 16px 0;
+    padding-left: 20px;
+    color: #0B3828 !important;
+}
+
+
+
+  .page-terms-and-conditions .he-legal-content li {
+    margin-bottom: 8px;
+}
+
+/* ============================================================
+ * Page: privacy-policy.php   (scope: .page-privacy-policy)
+ * ============================================================ */
+
+.page-privacy-policy .he-page-theme h1,
+  .page-privacy-policy .he-page-theme h2,
+  .page-privacy-policy .he-page-theme h3,
+  .page-privacy-policy .he-page-theme h4,
+  .page-privacy-policy .he-page-theme h5,
+  .page-privacy-policy .he-page-theme h6 {
+    color: #145C3D !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-privacy-policy .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-privacy-policy .he-page-theme .he-green-link {
+    color: #0B3828 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-privacy-policy .he-page-theme .he-pill-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 13px 26px !important;
+    border: 1px solid #1C7650 !important;
+    border-radius: 999px !important;
+    background-color: #1C7650 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+
+
+  .page-privacy-policy .he-page-theme .he-pill-button:hover {
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
+    color: #ffffff !important;
+}
+
+
+
+  .page-privacy-policy .he-page-theme .he-green-link {
+    transition: color 0.25s ease !important;
+}
+
+
+
+  .page-privacy-policy .he-page-theme .he-green-link:hover {
+    color: #0B3828 !important;
+}
+
+
+
+  .page-privacy-policy .he-legal-content {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+
+
+  .page-privacy-policy .he-legal-content h2 {
+    font-size: 22px;
+    color: #145C3D !important;
+    margin-top: 24px;
+}
+
+
+
+  .page-privacy-policy .he-legal-content h3 {
+    font-size: 18px;
+    color: #1A2A43 !important;
+    margin-top: 20px;
+}
+
+
+
+  .page-privacy-policy .he-legal-content p {
+    font-size: 15px;
+    color: #0B3828 !important;
+    margin: 0 0 16px 0;
+}
+
+
+
+  .page-privacy-policy .he-legal-content ul {
+    margin: 0 0 16px 0;
+    padding-left: 20px;
+    color: #0B3828 !important;
+}
+
+
+
+  .page-privacy-policy .he-legal-content li {
+    margin-bottom: 8px;
+}
+
+/* ============================================================
+ * Page: disclaimer.php   (scope: .page-disclaimer)
+ * ============================================================ */
+
+.page-disclaimer .he-page-theme h1,
+  .page-disclaimer .he-page-theme h2,
+  .page-disclaimer .he-page-theme h3,
+  .page-disclaimer .he-page-theme h4,
+  .page-disclaimer .he-page-theme h5,
+  .page-disclaimer .he-page-theme h6 {
+    color: #145C3D !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-disclaimer .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-disclaimer .he-page-theme .he-green-link {
+    color: #0B3828 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-disclaimer .he-page-theme .he-pill-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 13px 26px !important;
+    border: 1px solid #1C7650 !important;
+    border-radius: 999px !important;
+    background-color: #1C7650 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+
+
+  .page-disclaimer .he-page-theme .he-pill-button:hover {
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
+    color: #ffffff !important;
+}
+
+
+
+  .page-disclaimer .he-page-theme .he-green-link {
+    transition: color 0.25s ease !important;
+}
+
+
+
+  .page-disclaimer .he-page-theme .he-green-link:hover {
+    color: #0B3828 !important;
+}
+
+
+
+  .page-disclaimer .he-legal-content {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+
+
+  .page-disclaimer .he-legal-content h2 {
+    font-size: 22px;
+    color: #145C3D !important;
+    margin-top: 24px;
+}
+
+
+
+  .page-disclaimer .he-legal-content h3 {
+    font-size: 18px;
+    color: #1A2A43 !important;
+    margin-top: 20px;
+}
+
+
+
+  .page-disclaimer .he-legal-content p {
+    font-size: 15px;
+    color: #0B3828 !important;
+    margin: 0 0 16px 0;
+}
+
+
+
+  .page-disclaimer .he-legal-content ul {
+    margin: 0 0 16px 0;
+    padding-left: 20px;
+    color: #0B3828 !important;
+}
+
+
+
+  .page-disclaimer .he-legal-content li {
+    margin-bottom: 8px;
+}
+
+/* ============================================================
+ * Page: sitemap.php   (scope: .page-sitemap)
+ * ============================================================ */
+
+.page-sitemap .he-page-theme h1,
+  .page-sitemap .he-page-theme h2,
+  .page-sitemap .he-page-theme h3,
+  .page-sitemap .he-page-theme h4,
+  .page-sitemap .he-page-theme h5,
+  .page-sitemap .he-page-theme h6 {
+    color: #145C3D !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-sitemap .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-sitemap .he-page-theme .he-green-link {
+    color: #0B3828 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-sitemap .he-page-theme .he-pill-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 13px 26px !important;
+    border: 1px solid #1C7650 !important;
+    border-radius: 999px !important;
+    background-color: #1C7650 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+
+
+  .page-sitemap .he-page-theme .he-pill-button:hover {
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
+    color: #ffffff !important;
+}
+
+
+
+  .page-sitemap .he-page-theme .he-green-link {
+    transition: color 0.25s ease !important;
+}
+
+
+
+  .page-sitemap .he-page-theme .he-green-link:hover {
+    color: #0B3828 !important;
+}
+
+
+
+  .page-sitemap .he-sitemap-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+
+
+  .page-sitemap .he-sitemap-section {
+    margin: 0;
+    padding: 24px;
+    border: 1px solid #EAF5EF;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(21, 67, 45, 0.04);
+}
+
+
+
+  .page-sitemap .he-sitemap-content > .he-overline,
+  .page-sitemap .he-sitemap-content > h2,
+  .page-sitemap .he-sitemap-content > p:not(.he-overline) {
+    grid-column: 1 / -1;
+}
+
+
+
+  .page-sitemap .he-sitemap-section h2 {
+    font-size: 20px;
+    color: #145C3D !important;
+    margin: 0 0 12px 0;
+    border-bottom: 1px solid #EAF5EF;
+    padding-bottom: 8px;
+}
+
+
+
+  .page-sitemap .he-sitemap-section ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: #0B3828 !important;
+}
+
+
+
+  .page-sitemap .he-sitemap-section li {
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+
+
+  .page-sitemap .he-sitemap-section li a {
+    color: #0B3828 !important;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+
+
+  .page-sitemap .he-sitemap-section li a:hover {
+    color: #145C3D !important;
+    text-decoration: underline;
+}
+
+
+
+  .page-sitemap .he-sub-list {
+    margin-left: 20px;
+    margin-top: 8px;
+}
+
+
+
+  .page-sitemap .he-sub-list li {
+    font-size: 14px;
+    color: #6B8E79 !important;
+}
+
+
+
+  .page-sitemap .he-sub-list li a {
+    color: #6B8E79 !important;
+    font-weight: 400;
+}
+
+
+
+  .page-sitemap .he-sub-list li a:hover {
+    color: #145C3D !important;
+}
+
+/* ============================================================
+ * Page: resources.php   (scope: .page-resources)
+ * ============================================================ */
+
+.page-resources .he-page-theme h1,
+  .page-resources .he-page-theme h2,
+  .page-resources .he-page-theme h3,
+  .page-resources .he-page-theme h4,
+  .page-resources .he-page-theme h5,
+  .page-resources .he-page-theme h6 {
+    color: #145C3D !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-resources .he-page-theme h2 .he-h2-accent {
+    color: #1A2A43 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-resources .he-page-theme .he-green-link {
+    color: #0B3828 !important;
+    font-weight: 600 !important;
+}
+
+
+
+  .page-resources .he-page-theme .he-pill-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 13px 26px !important;
+    border: 1px solid #1C7650 !important;
+    border-radius: 999px !important;
+    background-color: #1C7650 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+
+
+  .page-resources .he-page-theme .he-pill-button:hover {
+    background-color: #1A2A43 !important;
+    border-color: #1A2A43 !important;
+    color: #ffffff !important;
+}
+
+
+
+  .page-resources .he-page-theme .he-green-link {
+    transition: color 0.25s ease !important;
+}
+
+
+
+  .page-resources .he-page-theme .he-green-link:hover {
+    color: #0B3828 !important;
+}
+
+
+
+  .page-resources .he-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+
+
+  .page-resources .he-type-card {
+    border: 1px solid #EAF5EF;
+    border-radius: 8px;
+    padding: 28px;
+    background: #ffffff;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+
+
+  .page-resources .he-type-card:hover {
+    transform: translateY(-2px);
+    border-color: #145C3D;
+}
+
+
+
+  .page-resources .he-type-card h3 {
+    font-size: 19px;
+    margin: 0 0 8px 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-resources .he-type-card p {
+    font-size: 15px;
+    color: #0B3828 !important;
+    line-height: 1.6;
+    margin: 0 0 16px 0;
+}
+
+
+
+  .page-resources .he-type-card a {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+
+  .page-resources .he-item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+}
+
+
+
+  .page-resources .he-item-card {
+    border: 1px solid #EAF5EF;
+    border-radius: 8px;
+    padding: 20px;
+    background: #ffffff;
+}
+
+
+
+  .page-resources .he-item-card h3 {
+    font-size: 17px;
+    margin: 0 0 8px 0;
+    color: #145C3D !important;
+}
+
+
+
+  .page-resources .he-item-card p {
+    font-size: 14px;
+    color: #6B8E79 !important;
+    margin: 0;
+}
+

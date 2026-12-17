@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Webgrowth Admin Panel & CMS.
  *
@@ -13,10 +13,10 @@ if (getenv('VERCEL')) {
     ini_set('session.cookie_secure', '1');
 }
 
-require_once __DIR__ . '/../includes/config.php';
-require_once __DIR__ . '/../includes/form-security.php';
-require_once __DIR__ . '/../includes/data/content.php';
-require_once __DIR__ . '/../includes/content-store.php';
+require_once __DIR__ . '/../frontend/includes/config.php';
+require_once __DIR__ . '/../frontend/includes/form-security.php';
+require_once __DIR__ . '/../frontend/includes/data/content.php';
+require_once __DIR__ . '/../frontend/includes/content-store.php';
 content_store_apply();
 
 header('X-Robots-Tag: noindex, nofollow');
@@ -36,41 +36,113 @@ $perPage     = 10;
 
 /* ------------------------------------------------------------------ helpers */
 
+/* Login throttling window and threshold (per client IP). */
+const CMS_LOGIN_MAX_ATTEMPTS = 5;
+const CMS_LOGIN_WINDOW_SECONDS = 900;
+
 function cms_rate_limit_key()
 {
     return isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : 'unknown';
 }
 
+/** Path to the JSON file that tracks login attempts per IP. */
+function cms_login_attempts_path()
+{
+    return __DIR__ . '/../storage/login_attempts.json';
+}
+
+function cms_login_attempts_read()
+{
+    $path = cms_login_attempts_path();
+    if (!is_file($path) || !is_readable($path)) {
+        return array();
+    }
+    $data = json_decode((string) @file_get_contents($path), true);
+    return is_array($data) ? $data : array();
+}
+
+function cms_login_attempts_write(array $data)
+{
+    $path = cms_login_attempts_path();
+    $dir = dirname($path);
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
+        return;
+    }
+    @file_put_contents($path, json_encode($data, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), LOCK_EX);
+}
+
+/** Drops expired timestamps, keeping every entry inside the current window. */
+function cms_login_prune(array $data)
+{
+    $now = time();
+    $pruned = array();
+    foreach ($data as $ip => $entry) {
+        if (!is_array($entry)) {
+            continue;
+        }
+        $recent = array_values(array_filter($entry, function ($ts) use ($now) {
+            return $now - (int) $ts < CMS_LOGIN_WINDOW_SECONDS;
+        }));
+        if (!empty($recent)) {
+            $pruned[$ip] = $recent;
+        }
+    }
+    return $pruned;
+}
+
 function cms_login_attempts()
 {
-    $key = 'cms_login_failures_' . cms_rate_limit_key();
-    if (session_status() === PHP_SESSION_NONE) {
-        @session_start();
-    }
-    return (int) ($_SESSION[$key] ?? 0);
+    $data = cms_login_prune(cms_login_attempts_read());
+    $key = cms_rate_limit_key();
+    return isset($data[$key]) ? count($data[$key]) : 0;
 }
 
 function cms_record_login_failure()
 {
-    $key = 'cms_login_failures_' . cms_rate_limit_key();
-    if (session_status() === PHP_SESSION_NONE) {
-        @session_start();
-    }
-    $_SESSION[$key] = (int) ($_SESSION[$key] ?? 0) + 1;
+    $data = cms_login_prune(cms_login_attempts_read());
+    $key = cms_rate_limit_key();
+    $times = isset($data[$key]) ? $data[$key] : array();
+    $times[] = time();
+    $data[$key] = $times;
+    cms_login_attempts_write($data);
 }
 
 function cms_clear_login_failures()
 {
-    $key = 'cms_login_failures_' . cms_rate_limit_key();
-    if (session_status() === PHP_SESSION_NONE) {
-        @session_start();
-    }
-    unset($_SESSION[$key]);
+    $data = cms_login_prune(cms_login_attempts_read());
+    unset($data[cms_rate_limit_key()]);
+    cms_login_attempts_write($data);
 }
 
 function cms_login_locked()
 {
-    return cms_login_attempts() >= 5;
+    return cms_login_attempts() >= CMS_LOGIN_MAX_ATTEMPTS;
+}
+
+/**
+ * Returns the configured admin password hash from the CMS_ADMIN_PASSWORD_HASH
+ * environment variable or the gitignored includes/.admin-pass file.
+ */
+function cms_admin_password_hash()
+{
+    $fromEnv = getenv('CMS_ADMIN_PASSWORD_HASH');
+
+    if (is_string($fromEnv) && trim($fromEnv) !== '') {
+        return trim($fromEnv);
+    }
+
+    $file = __DIR__ . '/../frontend/includes/.admin-pass';
+
+    if (is_file($file) && is_readable($file)) {
+        foreach (preg_split('/\R/', (string) @file_get_contents($file)) as $line) {
+            $line = trim($line);
+            if ($line !== '' && strpos($line, '#') !== 0) {
+                return $line;
+            }
+        }
+    }
+
+    return '';
 }
 
 function cms_posts_read()
@@ -161,8 +233,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         $error = 'Too many failed attempts. Please try again later.';
     } else {
         $password = isset($_POST['password']) ? (string) $_POST['password'] : '';
-        $hash = getenv('CMS_ADMIN_PASSWORD_HASH');
-        if ($hash !== false && $hash !== '' && password_verify($password, $hash)) {
+        $hash = cms_admin_password_hash();
+        if ($hash !== '' && password_verify($password, $hash)) {
             session_regenerate_id(true);
             $_SESSION['cms_admin'] = true;
             $_SESSION['cms_admin_id'] = 'admin';
@@ -1074,7 +1146,7 @@ Second paragraph..."></textarea>
 </div>
 <div style="min-width:260px;">
 <label>Admin Password Hash</label>
-<input type="text" value="<?php $h = getenv('CMS_ADMIN_PASSWORD_HASH'); echo $h ? substr($h, 0, 20) . '...' : 'not set'; ?>" disabled>
+<input type="text" value="<?php $h = cms_admin_password_hash(); echo $h !== '' ? substr($h, 0, 20) . '...' : 'not set'; ?>" disabled>
 <p style="font-size:11px;color:#64748b;margin-top:4px;">Set CMS_ADMIN_PASSWORD_HASH environment variable</p>
 </div>
 <div style="min-width:260px;">

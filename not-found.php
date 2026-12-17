@@ -14,7 +14,7 @@ require __DIR__ . '/bootstrap.php';
 ?>
 	
 <!-- Page Title -->
-	<?php include __DIR__ . '/components/page-title.php'; ?>
+	<?php include __DIR__ . '/frontend/components/page-title.php'; ?>
     <!-- End Page Title -->
 	
 <main class="he-page-theme he-editorial-page">
@@ -29,6 +29,6 @@ require __DIR__ . '/bootstrap.php';
 			</div>
 		</div>
 	</section>
-	<?php include __DIR__ . '/components/technology-slider.php'; ?>
+	<?php include __DIR__ . '/frontend/components/technology-slider.php'; ?>
 </main>
 <?php require __DIR__ . '/page-footer.php'; ?>

@@ -1,127 +1,159 @@
 
 Options -Indexes
 DirectoryIndex index.php
-ErrorDocument 404 /webgrowth/not-found.php
+ErrorDocument 404 /webgrowth-production/not-found.php
 
-# Local development admin password hash.
-SetEnv CMS_ADMIN_PASSWORD_HASH "$2y$12$FKsrf7bgbi4M1SHNZLJYUONU7iIZRaD1anNoVSKI6u89budQPi/M2"
+# Security headers on every response. HSTS is only sent over HTTPS.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+# The admin password hash is loaded from frontend/includes/.admin-pass (gitignored) or
+# the CMS_ADMIN_PASSWORD_HASH environment variable. It is never committed.
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /webgrowth/
+    RewriteBase /webgrowth-production/
 
     # Block direct access to private CMS storage.
-    RewriteRule ^assets/storage/ - [F,L]
+    RewriteRule ^(?:frontend/)?assets/storage/ - [F,L]
+
+    # Block the local backup archive.
+    RewriteRule ^_backups/ - [F,L]
+
+    # Block private data, tooling and documentation files.
+    RewriteRule ^(storage|database|supabase)/ - [F,L]
+    RewriteRule \.(sql|md|lock|toml|backup-[a-z0-9-]+)$ - [F,L]
+    RewriteRule ^(package\.json|package-lock\.json|\.vercelignore|\.gitignore|seo-subpage-template-review\.txt)$ - [F,L]
+
+    # Serve /assets/* from the frontend/ folder so public asset URLs stay stable.
+    RewriteRule ^assets/(.*)$ frontend/assets/$1 [END]
 
     # Homepage.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
-    RewriteRule ^index\.php$ /webgrowth/ [R=301,END]
+    RewriteRule ^index(?:\.php)?/?$ /webgrowth-production/ [R=301,END]
+
+    # Never expose the internal /frontend/pages/ directory directly.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteRule ^(?:frontend/)?pages/([a-z0-9-]+)\.php$ /webgrowth-production/$1 [R=301,END]
 
     # Public static pages.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
-    RewriteRule ^(about|blog|contact|disclaimer|faq|privacy-policy|property|resources|seo|services|sitemap|team|terms-and-conditions|web-development)\.php$ /webgrowth/$1 [R=301,END]
+    RewriteRule ^(about|blog|contact|disclaimer|faq|privacy-policy|property|resources|seo|services|sitemap|team|terms-and-conditions|web-development)\.php$ /webgrowth-production/$1 [R=301,END]
 
     # Old blog article URLs: slug first, with tracking parameters.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^slug=([^&]+)&(.+)$
-    RewriteRule ^blog-detail\.php$ /webgrowth/blog/%1?%2 [R=301,END]
+    RewriteRule ^blog-detail\.php$ /webgrowth-production/blog/%1?%2 [R=301,END]
 
     # Old blog article URLs: slug in the middle.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^(.+)&slug=([^&]+)&(.+)$
-    RewriteRule ^blog-detail\.php$ /webgrowth/blog/%2?%1&%3 [R=301,END]
+    RewriteRule ^blog-detail\.php$ /webgrowth-production/blog/%2?%1&%3 [R=301,END]
 
     # Old blog article URLs: slug last.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^(.+)&slug=([^&]+)$
-    RewriteRule ^blog-detail\.php$ /webgrowth/blog/%2?%1 [R=301,END]
+    RewriteRule ^blog-detail\.php$ /webgrowth-production/blog/%2?%1 [R=301,END]
 
     # Old blog article URLs: slug only.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^slug=([^&]+)$
-    RewriteRule ^blog-detail\.php$ /webgrowth/blog/%1 [R=301,END,QSD]
+    RewriteRule ^blog-detail\.php$ /webgrowth-production/blog/%1 [R=301,END,QSD]
 
     # Old blog detail URL without a slug.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
-    RewriteRule ^blog-detail\.php$ /webgrowth/blog [R=301,END]
+    RewriteRule ^blog-detail\.php$ /webgrowth-production/blog [R=301,END]
 
     # Old service detail URLs: slug first, with tracking parameters.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^slug=([^&]+)&(.+)$
-    RewriteRule ^service-detail\.php$ /webgrowth/services/service-%1?%2 [R=301,END]
+    RewriteRule ^service-detail\.php$ /webgrowth-production/services/service-%1?%2 [R=301,END]
 
     # Old service detail URLs: slug in the middle.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^(.+)&slug=([^&]+)&(.+)$
-    RewriteRule ^service-detail\.php$ /webgrowth/services/service-%2?%1&%3 [R=301,END]
+    RewriteRule ^service-detail\.php$ /webgrowth-production/services/service-%2?%1&%3 [R=301,END]
 
     # Old service detail URLs: slug last.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^(.+)&slug=([^&]+)$
-    RewriteRule ^service-detail\.php$ /webgrowth/services/service-%2?%1 [R=301,END]
+    RewriteRule ^service-detail\.php$ /webgrowth-production/services/service-%2?%1 [R=301,END]
 
     # Old service detail URLs: slug only.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^slug=([^&]+)$
-    RewriteRule ^service-detail\.php$ /webgrowth/services/service-%1 [R=301,END,QSD]
+    RewriteRule ^service-detail\.php$ /webgrowth-production/services/service-%1 [R=301,END,QSD]
 
     # Old service detail URL without a slug.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
-    RewriteRule ^service-detail\.php$ /webgrowth/services [R=301,END]
+    RewriteRule ^service-detail\.php$ /webgrowth-production/services [R=301,END]
 
     # Legacy project detail URLs: project first, with tracking parameters.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^project=([^&]+)&(.+)$
-    RewriteRule ^property-detail(?:\.php)?$ /webgrowth/property/%1?%2 [R=301,END]
+    RewriteRule ^property-detail(?:\.php)?$ /webgrowth-production/property/%1?%2 [R=301,END]
 
     # Legacy project detail URLs: project in the middle.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^(.+)&project=([^&]+)&(.+)$
-    RewriteRule ^property-detail(?:\.php)?$ /webgrowth/property/%2?%1&%3 [R=301,END]
+    RewriteRule ^property-detail(?:\.php)?$ /webgrowth-production/property/%2?%1&%3 [R=301,END]
 
     # Legacy project detail URLs: project last.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^(.+)&project=([^&]+)$
-    RewriteRule ^property-detail(?:\.php)?$ /webgrowth/property/%2?%1 [R=301,END]
+    RewriteRule ^property-detail(?:\.php)?$ /webgrowth-production/property/%2?%1 [R=301,END]
 
     # Legacy project detail URLs: project only.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^project=([^&]+)$
-    RewriteRule ^property-detail(?:\.php)?$ /webgrowth/property/%1 [R=301,END,QSD]
+    RewriteRule ^property-detail(?:\.php)?$ /webgrowth-production/property/%1 [R=301,END,QSD]
 
     # Legacy project detail URL without a project parameter.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} !(^|&)project=
-    RewriteRule ^property-detail(?:\.php)?$ /webgrowth/property/query-planner [R=301,END]
+    RewriteRule ^property-detail(?:\.php)?$ /webgrowth-production/property/query-planner [R=301,END]
 
     # Legacy team detail URLs.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
-    RewriteRule ^team-detail\.php$ /webgrowth/team-detail [R=301,END]
+    RewriteRule ^team-detail\.php$ /webgrowth-production/team-detail [R=301,END]
 
     # Clean blog article URLs.
-    RewriteRule ^blog/([^/]+)/?$ blog-detail.php?slug=$1 [END,QSA]
+    RewriteRule ^blog/([^/]+)/?$ frontend/pages/blog-detail.php?slug=$1 [END,QSA]
 
     # Service detail URLs.
-    RewriteRule ^services/(?:service-)?([^/]+)/?$ service-detail.php?slug=$1 [END,QSA]
+    RewriteRule ^services/(?:service-)?([^/]+)/?$ frontend/pages/service-detail.php?slug=$1 [END,QSA]
 
     # Topic and resource detail URLs.
-    RewriteRule ^web-development/(?:web-development-)?([^/]+)/?$ web-development.php?section=$1 [END,QSA]
-    RewriteRule ^seo/(?:seo-)?([^/]+)/?$ seo.php?section=$1 [END,QSA]
-    RewriteRule ^resources/(?:resource-)?([^/]+)/?$ resources.php?type=$1 [END,QSA]
+    RewriteRule ^web-development/(?:web-development-)?([^/]+)/?$ frontend/pages/web-development.php?section=$1 [END,QSA]
+    RewriteRule ^seo/(?:seo-)?([^/]+)/?$ frontend/pages/seo.php?section=$1 [END,QSA]
+    RewriteRule ^resources/(?:resource-)?([^/]+)/?$ frontend/pages/resources.php?type=$1 [END,QSA]
 
     # Sitemap.
     RewriteRule ^sitemap\.xml$ xml-sitemap.php [END]
 
     # Clean project detail URLs.
-    RewriteRule ^property/([^/]+)/?$ property-detail.php?project=$1 [END,QSA]
+    RewriteRule ^property/([^/]+)/?$ frontend/pages/property-detail.php?project=$1 [END,QSA]
+
+    # Clean team profile URLs.
+    RewriteRule ^team/([^/]+)/?$ frontend/pages/team-detail.php?author_slug=$1 [END,QSA]
+
     # Allow existing files and directories.
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [END]
 
-    # Pretty extensionless PHP pages.
-    RewriteCond %{REQUEST_FILENAME}.php -f
-    RewriteRule ^(.+?)/?$ $1.php [END]
+    # Pretty extensionless page URLs (content pages live in /frontend/pages/).
+    RewriteCond %{DOCUMENT_ROOT}/webgrowth-production/frontend/pages/$1.php -f
+    RewriteRule ^([a-z0-9-]+)/?$ frontend/pages/$1.php [END]
+
+    # Fallback for root-level entry points (for example /index).
+    RewriteCond %{DOCUMENT_ROOT}/webgrowth-production/$1.php -f
+    RewriteRule ^([a-z0-9-]+)/?$ $1.php [END]
 
     # Return a real 404 for unknown URLs.
     RewriteRule ^ - [R=404,L]

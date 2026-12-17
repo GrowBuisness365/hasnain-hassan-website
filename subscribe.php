@@ -3,8 +3,8 @@
  * Newsletter subscription handler (footer form).
  * Validates the address, appends it to a local log and mails the site owner.
  */
-require_once __DIR__ . '/includes/form-security.php';
-require_once __DIR__ . '/includes/mailer.php';
+require_once __DIR__ . '/frontend/includes/form-security.php';
+require_once __DIR__ . '/frontend/includes/mailer.php';
 
 $errors = array();
 $email = '';
@@ -16,7 +16,16 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') 
     $email = isset($_POST['email']) ? trim((string) $_POST['email']) : '';
     $honeypot = isset($_POST['website']) ? trim((string) $_POST['website']) : '';
 
-    if (!csrf_verify()) {
+    // Throttle repeated submissions from one IP to stop spam and mail flooding.
+    if (form_rate_limit_exceeded('newsletter')) {
+        $errors[] = 'Too many subscriptions sent from this connection. Please wait a few minutes and try again.';
+    } else {
+        form_rate_limit_hit('newsletter');
+    }
+
+    if (!empty($errors)) {
+        // Already throttled; skip further processing below.
+    } elseif (!csrf_verify()) {
         $errors[] = 'Your session expired. Please reload the page and try again.';
     } elseif ($honeypot !== '') {
         $errors[] = 'Your subscription could not be processed.';
@@ -31,7 +40,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') 
     if (empty($errors)) {
         // Archive the address first so a working mail transport is not a
         // prerequisite for keeping the subscription.
-        $logFile = __DIR__ . '/assets/storage/subscribers.log';
+        $logFile = __DIR__ . '/frontend/assets/storage/subscribers.log';
         @file_put_contents($logFile, gmdate('Y-m-d H:i:s') . "\t" . $email . "\n", FILE_APPEND | LOCK_EX);
 
         $subject = '[' . SITE_NAME . '] New subscriber';
