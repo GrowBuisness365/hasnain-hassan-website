@@ -13,21 +13,6 @@
             "dest": "/frontend/assets/$1"
         },
         {
-            "src": "/(.*).md",
-            "status": 404
-        },
-        {
-            "src": "/(.*).json",
-            "status": 404
-        },
-        {
-            "src": "/(.*).php",
-            "dest": "/api/index.php"
-        },
-        {
-            "handle": "filesystem"
-        },
-        {
             "src": "/(.*)",
             "headers": {
                 "X-Content-Type-Options": "nosniff",
