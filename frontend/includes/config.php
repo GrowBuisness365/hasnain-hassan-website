@@ -81,8 +81,8 @@ define('MAIL_SMTP_VERIFY_PEER', true);
  */
 $seo_pages = array(
     'index' => array(
-        'title'       => 'Web Development & SEO Services',
-        'description' => 'Webgrowth Digital provides website design, custom PHP and WordPress development, website redesign, and practical SEO services for businesses.',
+        'title'       => 'Website Development Services',
+        'description' => 'Webgrowth Digital builds custom business websites with WordPress, PHP, React and Next.js, including website redesigns and SEO-ready development.',
         'keywords'    => 'web development services, SEO services, WordPress development, PHP development, technical SEO, local SEO, Webgrowth',
         'priority'    => '1.0',
         'changefreq'  => 'weekly',
