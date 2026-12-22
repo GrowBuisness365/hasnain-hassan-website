@@ -127,8 +127,26 @@ foreach ($posts as $candidate) {
  * Page SEO information.
  */
 $pageKey = 'blog-detail';
-$pageTitle = $post['title'];
-$pageDesc = $post['excerpt'];
+
+$seoTitle = trim((string) ($post['seo_title'] ?? ''));
+$seoDescription = trim((string) ($post['seo_description'] ?? ''));
+$primaryKeyword = trim((string) ($post['primary_keyword'] ?? ''));
+$secondaryKeywords = trim((string) ($post['secondary_keywords'] ?? ''));
+
+$pageTitle = $seoTitle !== '' ? $seoTitle : $post['title'];
+$pageDesc = $seoDescription !== '' ? $seoDescription : $post['excerpt'];
+
+$keywordParts = array_filter(
+    array($primaryKeyword, $secondaryKeywords),
+    function ($value) {
+        return trim((string) $value) !== '';
+    }
+);
+
+$pageKeywords = !empty($keywordParts)
+    ? implode(', ', $keywordParts)
+    : 'web development article, SEO advice, WordPress article, PHP guide';
+
 
 $crumbs = array(
     array(
@@ -147,7 +165,11 @@ $crumbs = array(
 /**
  * Article structured-data information.
  */
-$schema_headline = $post['title'];
+$schema_headline = $pageTitle;
+$schema_keywords = $pageKeywords;
+$schema_author_type = ($post['author'] === 'Webgrowth Editorial Team')
+    ? 'Organization'
+    : 'Person';
 $schema_date = $post['date'];
 $schema_author = $post['author'];
 $schema_image = $post['image'];
@@ -164,7 +186,7 @@ require dirname(__DIR__, 2) . '/bootstrap.php';
 ?>
 
 <!-- Page Title -->
-<?php include dirname(__DIR__) . '/components/page-title.php'; ?>
+
 <!-- End Page Title -->
 
 <main class="he-page-theme he-editorial-page">
@@ -178,6 +200,28 @@ require dirname(__DIR__, 2) . '/bootstrap.php';
                 <div class="content-side col-lg-8 col-md-12 col-sm-12">
                     <div class="blog-detail">
                         <div class="blog-detail_inner">
+
+                            <header class="he-article-intro">
+                                <nav class="he-article-breadcrumb" aria-label="Breadcrumb">
+                                    <a href="<?php echo SITE_URL; ?>/">Home</a>
+                                    <span>/</span>
+                                    <a href="<?php echo SITE_URL; ?>/blog">Blog</a>
+                                    <span>/</span>
+                                    <span><?php echo htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                </nav>
+
+                                <span class="he-article-category">
+                                    <?php echo htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8'); ?>
+                                </span>
+
+                                <h1>
+                                    <?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?>
+                                </h1>
+
+                                <p class="he-article-excerpt">
+                                    <?php echo htmlspecialchars($post['excerpt'], ENT_QUOTES, 'UTF-8'); ?>
+                                </p>
+                            </header>
 
                             <div class="blog-detail_image">
                                 <img

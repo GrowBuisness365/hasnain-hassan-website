@@ -134,11 +134,11 @@ function schema_for_page($key, $meta)
                 'datePublished'    => $meta['schema_date'],
                 'dateModified'     => isset($meta['schema_modified']) ? $meta['schema_modified'] : $meta['schema_date'],
                 'author'           => array(
-                    '@type' => 'Person',
+                    '@type' => $meta['schema_author_type'] ?? 'Person',
                     'name'  => $meta['schema_author'] ?? 'Webgrowth Editorial Team',
                 ),
                 'mainEntityOfPage' => $url,
-                'keywords'         => $meta['pageKeywords'],
+                'keywords'         => $meta['schema_keywords'] ?? $meta['pageKeywords'],
                 'inLanguage'       => SITE_LANG,
             );
             return $article;

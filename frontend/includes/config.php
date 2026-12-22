@@ -82,21 +82,21 @@ define('MAIL_SMTP_VERIFY_PEER', true);
 $seo_pages = array(
     'index' => array(
         'title'       => 'Website Development Services',
-        'description' => 'Webgrowth Digital builds custom business websites with WordPress, PHP, React and Next.js, including website redesigns and SEO-ready development.',
+        'description' => 'Build a business website with WordPress, PHP, React or Next.js. Webgrowth Digital delivers custom development, redesigns and SEO-ready websites.',
         'keywords'    => 'web development services, SEO services, WordPress development, PHP development, technical SEO, local SEO, Webgrowth',
         'priority'    => '1.0',
         'changefreq'  => 'weekly',
     ),
     'about' => array(
-        'title'       => 'About Webgrowth Digital',
-        'description' => 'Learn about Webgrowth Digital, a web development company offering website design, WordPress, custom PHP development and practical SEO services for businesses.',
+        'title'       => 'Web Development Company',
+        'description' => 'Meet Webgrowth Digital, a web development company providing WordPress, custom PHP, website design and practical SEO services for businesses.',
         'keywords'    => 'Webgrowth Digital, web development company, website design and development, WordPress development, custom PHP development, SEO services',
         'priority'    => '0.8',
         'changefreq'  => 'monthly',
     ),
     'services' => array(
-        'title'       => 'Professional Website Development Services',
-        'description' => 'Professional website development for businesses, online stores, portfolios and landing pages, with WordPress development and website redesign.',
+        'title'       => 'Website Design & Development Services',
+        'description' => 'Explore website design and development services for businesses, including e-commerce websites, WordPress development, landing pages and website redesigns.',
         'keywords'    => 'web development services, WordPress, PHP, React, Next.js, technical SEO, local SEO, semantic SEO',
         'priority'    => '0.8',
         'changefreq'  => 'monthly',

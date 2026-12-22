@@ -87,6 +87,14 @@ if ($path === 'admin') {
 |--------------------------------------------------------------------------
 */
 
+// Redirect legacy PHP Development service URL to its clean detail URL.
+if (
+    $path === 'services.php' &&
+    isset($originalQuery['service']) &&
+    $originalQuery['service'] === 'php-development'
+) {
+    send_permanent_redirect('/services/service-php-development');
+}
 // Legacy public static pages.
 $legacyPages = array(
     'index.php' => '/',

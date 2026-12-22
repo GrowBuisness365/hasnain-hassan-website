@@ -5,6 +5,12 @@
 
 require_once __DIR__ . '/frontend/includes/config.php';
 require_once __DIR__ . '/frontend/includes/data/content.php';
+require_once __DIR__ . '/frontend/includes/content-store.php';
+
+// Use production-managed content when Supabase is configured.
+if (function_exists('content_store_configured') && content_store_configured()) {
+    content_store_apply();
+}
 
 $crawlerFile = isset($_SERVER['SEO_CRAWLER_FILE'])
     ? $_SERVER['SEO_CRAWLER_FILE']

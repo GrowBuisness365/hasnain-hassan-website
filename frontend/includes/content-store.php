@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Optional Supabase-backed content override for Vercel.
  *
@@ -44,8 +44,8 @@ function content_store_request($method, $query = '', $payload = null, $table = '
         CURLOPT_CUSTOMREQUEST  => $method,
         CURLOPT_HTTPHEADER     => $headers,
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_CONNECTTIMEOUT_MS => 350,
-        CURLOPT_TIMEOUT_MS        => 1200,
+        CURLOPT_CONNECTTIMEOUT_MS => 10000,
+        CURLOPT_TIMEOUT_MS        => 20000,
         CURLOPT_SSL_VERIFYPEER => true,
         CURLOPT_SSL_VERIFYHOST => 2,
     ));
@@ -127,7 +127,7 @@ function content_store_cache_read($allowStale = false)
     return $cache['content'];
 }
 
-function content_store_cache_write($content, $ttl = 15)
+function content_store_cache_write($content, $ttl = 60)
 {
     if (!is_array($content)) {
         return;
@@ -180,7 +180,7 @@ function content_store_load_all($force = false)
                 $content[$row['section_key']] = $row['payload'];
             }
         }
-        content_store_cache_write($content, 15);
+        content_store_cache_write($content, 60);
         return $content;
     }
 
@@ -275,7 +275,7 @@ function content_store_save_group($group, $payload)
                 $cached = array();
             }
             $cached[$group] = $payload;
-            content_store_cache_write($cached, 15);
+            content_store_cache_write($cached, 60);
         }
         return is_array($result);
     }

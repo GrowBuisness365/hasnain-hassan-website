@@ -17,7 +17,7 @@ $heroLabels = array(
 );
 $heroTitles = array(
     'about' => 'A Web Development Company Focused on Business Growth',
-    'services' => 'Professional Website Development Services',
+    'services' => 'Website Design and Development Services for Businesses',
     'web-development' => 'Web development guides',
     'seo' => 'Search engine optimization',
     'resources' => 'Practical resources',

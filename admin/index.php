@@ -284,6 +284,10 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']
         $featured = !empty($_POST['featured']);
         $tagsRaw  = trim((string) ($_POST['tags'] ?? ''));
         $tags     = $tagsRaw !== '' ? array_map('trim', explode(',', $tagsRaw)) : array();
+        $seoTitle = trim((string) ($_POST['seo_title'] ?? ''));
+        $seoDescription = trim((string) ($_POST['seo_description'] ?? ''));
+        $primaryKeyword = trim((string) ($_POST['primary_keyword'] ?? ''));
+        $secondaryKeywords = trim((string) ($_POST['secondary_keywords'] ?? ''));
         $bodyRaw  = isset($_POST['body']) ? (string) $_POST['body'] : '';
         $body     = array_filter(explode("\n", $bodyRaw), function ($b) { return trim($b) !== ''; });
 
@@ -304,6 +308,10 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']
                     'slug'     => $slug,
                     'title'    => $title,
                     'excerpt'  => $excerpt,
+                    'seo_title' => $seoTitle,
+                    'seo_description' => $seoDescription,
+                    'primary_keyword' => $primaryKeyword,
+                    'secondary_keywords' => $secondaryKeywords,
                     'category' => $category,
                     'author'   => $author,
                     'date'     => $date,
@@ -335,6 +343,10 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']
         $featured = !empty($_POST['featured']);
         $tagsRaw  = trim((string) ($_POST['tags'] ?? ''));
         $tags     = $tagsRaw !== '' ? array_map('trim', explode(',', $tagsRaw)) : array();
+        $seoTitle = trim((string) ($_POST['seo_title'] ?? ''));
+        $seoDescription = trim((string) ($_POST['seo_description'] ?? ''));
+        $primaryKeyword = trim((string) ($_POST['primary_keyword'] ?? ''));
+        $secondaryKeywords = trim((string) ($_POST['secondary_keywords'] ?? ''));
         $bodyRaw  = isset($_POST['body']) ? (string) $_POST['body'] : '';
         $body     = array_filter(explode("\n", $bodyRaw), function ($b) { return trim($b) !== ''; });
 
@@ -350,6 +362,10 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']
                     $allPosts[$i] = array_merge($p, array(
                         'title'    => $title,
                         'excerpt'  => $excerpt,
+                        'seo_title' => $seoTitle,
+                        'seo_description' => $seoDescription,
+                        'primary_keyword' => $primaryKeyword,
+                        'secondary_keywords' => $secondaryKeywords,
                         'category' => $category,
                         'author'   => $author,
                         'date'     => $date,
@@ -1026,6 +1042,14 @@ Set <code>CMS_ADMIN_PASSWORD_HASH</code> environment variable to enable login.
 <input type="text" name="tags" placeholder="WordPress, SEO, Tutorial">
 <label>Excerpt</label>
 <textarea name="excerpt" placeholder="Short summary of the post..."></textarea>
+<label>SEO Title</label>
+<input type="text" name="seo_title" maxlength="65" placeholder="Search-result title">
+<label>SEO Meta Description</label>
+<textarea name="seo_description" maxlength="160" placeholder="Unique search description"></textarea>
+<label>Primary Keyword</label>
+<input type="text" name="primary_keyword" placeholder="Main target search phrase">
+<label>Secondary Keywords (comma-separated)</label>
+<input type="text" name="secondary_keywords" placeholder="Related phrase 1, related phrase 2">
 <label>Body (one paragraph per line)</label>
 <textarea name="body" placeholder="First paragraph...
 Second paragraph..."></textarea>
@@ -1079,6 +1103,14 @@ Second paragraph..."></textarea>
 <input type="text" name="tags" value="<?php echo htmlspecialchars(implode(', ', $editPost['tags'] ?? array()), ENT_QUOTES, 'UTF-8'); ?>" placeholder="WordPress, SEO, Tutorial">
 <label>Excerpt</label>
 <textarea name="excerpt"><?php echo htmlspecialchars($editPost['excerpt'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
+<label>SEO Title</label>
+<input type="text" name="seo_title" maxlength="65" value="<?php echo htmlspecialchars($editPost['seo_title'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+<label>SEO Meta Description</label>
+<textarea name="seo_description" maxlength="160"><?php echo htmlspecialchars($editPost['seo_description'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
+<label>Primary Keyword</label>
+<input type="text" name="primary_keyword" value="<?php echo htmlspecialchars($editPost['primary_keyword'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+<label>Secondary Keywords (comma-separated)</label>
+<input type="text" name="secondary_keywords" value="<?php echo htmlspecialchars($editPost['secondary_keywords'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
 <label>Body (one paragraph per line)</label>
 <textarea name="body"><?php echo htmlspecialchars(implode("\n", $editPost['body'] ?? array()), ENT_QUOTES, 'UTF-8'); ?></textarea>
 <div class="a-actions">

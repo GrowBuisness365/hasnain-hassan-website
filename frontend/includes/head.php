@@ -21,7 +21,7 @@ $seo = isset($seo_pages[$pageKey]) ? $seo_pages[$pageKey] : $seo_pages['index'];
 $pageTitle    = isset($pageTitle) ? $pageTitle : $seo['title'];
 $pageDesc     = isset($pageDesc) ? $pageDesc : $seo['description'];
 $metaDesc     = isset($metaDescription) ? $metaDescription : $pageDesc;
-$pageKeywords = $seo['keywords'];
+$pageKeywords = isset($pageKeywords) ? $pageKeywords : $seo['keywords'];
 $bodyClass    = trim((isset($bodyClass) && $bodyClass !== '' ? $bodyClass . ' ' : '') . 'page-' . $pageKey);
 $crumbs       = isset($crumbs) ? $crumbs : array();
 
@@ -44,7 +44,7 @@ $meta = array(
 );
 
 // Structured data overrides supplied by the page.
-foreach (array('schema_headline', 'schema_image', 'schema_date', 'schema_modified', 'schema_author', 'schema_service_type') as $k) {
+foreach (array('schema_headline', 'schema_image', 'schema_date', 'schema_modified', 'schema_author', 'schema_author_type', 'schema_keywords', 'schema_service_type') as $k) {
     if (isset($$k)) {
         $meta[$k] = $$k;
     }

@@ -41,7 +41,11 @@ ErrorDocument 404 /webgrowth-production/not-found.php
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteRule ^(?:frontend/)?pages/([a-z0-9-]+)\.php$ /webgrowth-production/$1 [R=301,END]
 
-    # Public static pages.
+        # Legacy PHP Development service URL.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} (^|&)service=php-development(&|$) [NC]
+    RewriteRule ^services\.php$ /webgrowth-production/services/service-php-development? [R=301,END]
+# Public static pages.
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteRule ^(about|blog|contact|disclaimer|faq|privacy-policy|property|resources|seo|services|sitemap|team|terms-and-conditions|web-development)\.php$ /webgrowth-production/$1 [R=301,END]
 

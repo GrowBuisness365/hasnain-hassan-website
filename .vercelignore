@@ -13,3 +13,6 @@ _backups
 frontend/assets/css/style.css.backup
 # Protect private submission logs
 frontend/assets/storage/
+**/*.backup*
+**/*.bak
+**/*.before-*
