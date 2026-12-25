@@ -180,13 +180,13 @@ if ($pageKey === 'blog-detail') {
 <!-- Structured data -->
 <?php echo render_schema($pageKey, $meta, $crumbs); ?>
 
-<!-- Minified stylesheets -->
+<!-- Stylesheets -->
 <link href="<?php echo SITE_URL; ?>/assets/css/bootstrap.css" rel="stylesheet">
-<link href="<?php echo SITE_URL; ?>/assets/css/global.min.css" rel="stylesheet">
+<link href="<?php echo SITE_URL; ?>/assets/css/global.css" rel="stylesheet">
 
 <!-- Keep footer and icon stylesheets from blocking the first render. -->
-<link href="<?php echo SITE_URL; ?>/assets/css/footer.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="<?php echo SITE_URL; ?>/assets/css/footer.min.css" rel="stylesheet"></noscript>
+<link href="<?php echo SITE_URL; ?>/assets/css/footer.css" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="<?php echo SITE_URL; ?>/assets/css/footer.css" rel="stylesheet"></noscript>
 
 <link href="<?php echo SITE_URL; ?>/assets/css/font-awesome.min.css" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="<?php echo SITE_URL; ?>/assets/css/font-awesome.min.css" rel="stylesheet"></noscript>
@@ -194,12 +194,13 @@ if ($pageKey === 'blog-detail') {
 <link href="<?php echo SITE_URL; ?>/assets/css/flaticon_palace-icons.min.css" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="<?php echo SITE_URL; ?>/assets/css/flaticon_palace-icons.min.css" rel="stylesheet"></noscript>
 
-<link href="<?php echo SITE_URL; ?>/assets/css/style.min.css?v=20261205-minified-1" rel="stylesheet">
-<link href="<?php echo SITE_URL; ?>/assets/css/responsive.min.css" rel="stylesheet">
+<link href="<?php echo SITE_URL; ?>/assets/css/header.css" rel="stylesheet">
+<link href="<?php echo SITE_URL; ?>/assets/css/style.css" rel="stylesheet">
+<link href="<?php echo SITE_URL; ?>/assets/css/responsive.css" rel="stylesheet">
 <link href="<?php echo SITE_URL; ?>/assets/css/pages.css" rel="stylesheet">
 
 <!-- Favicons -->
-<link rel="icon" href="<?php echo SITE_URL; ?>/assets/images/<?php echo FAVICON; ?>?v=webgrowth-1" type="image/svg+xml">
+<link rel="icon" href="<?php echo SITE_URL; ?>/assets/images/<?php echo FAVICON; ?>?v=webgrowth-2" type="image/svg+xml">
 
 <!-- Responsive -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
