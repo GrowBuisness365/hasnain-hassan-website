@@ -20,7 +20,7 @@
   .page-index .he-site-home h6,
   .page-index .he-site-home p,
   .page-index .he-site-home a,
-  .page-index .he-site-home span,
+  .page-index .he-site-home span:not(.he-catalog_icon),
   .page-index .he-site-home strong,
   .page-index .he-site-home summary {
     font-family: inherit !important;

@@ -74,7 +74,7 @@ $homePosts = array_slice($posts, 0, 3);
 					<a href="<?php echo htmlspecialchars(service_url($services[0]), ENT_QUOTES, 'UTF-8'); ?>">Explore Website Development <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<article class="he-catalog-card">
-					<span class="he-catalog_icon fa fa-wordpress" aria-hidden="true"></span>
+					<span class="he-catalog_icon fab fa-wordpress" aria-hidden="true"></span>
 					<p class="he-card-step">02 / BUILD</p>
 					<h3>WordPress Development</h3>
 					<p>WordPress website development for businesses that need flexible, manageable websites tailored to their services and customers.</p>
@@ -95,7 +95,7 @@ $homePosts = array_slice($posts, 0, 3);
 					<a href="<?php echo htmlspecialchars(service_url($services[4]), ENT_QUOTES, 'UTF-8'); ?>">Explore Technical SEO <span aria-hidden="true">&#8594;</span></a>
 				</article>
 				<article class="he-catalog-card">
-					<span class="he-catalog_icon fa fa-file-text-o" aria-hidden="true"></span>
+					<span class="he-catalog_icon fas fa-file-lines" aria-hidden="true"></span>
 					<p class="he-card-step">05 / ON-PAGE</p>
 					<h3>On-Page SEO</h3>
 					<p>On-page SEO services that improve titles, meta descriptions, headings, content relevance, and internal links.</p>
