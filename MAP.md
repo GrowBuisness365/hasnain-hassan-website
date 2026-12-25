@@ -140,19 +140,23 @@ files in the matching folder.
 
 ### Stylesheets
 
-Loaded in `frontend/includes/head.php`:
+Loaded in `frontend/includes/head.php` (readable `.css` sources are served directly —
+there are no `*.min.css` duplicates of the site stylesheets anymore):
 
 | File | Purpose |
 | --- | --- |
 | `bootstrap.css` | Grid utilities. |
-| `global.min.css` | Global base styles. |
-| `footer.min.css`, `font-awesome.min.css`, `flaticon_palace-icons.min.css` | Footer + icon fonts (lazy-loaded). |
-| `style.min.css` | Main theme styles. |
-| `responsive.min.css` | Responsive/mobile rules. |
+| `global.css` | Global base styles (theme colour variables, buttons, forms). |
+| `header.css` | **Header & navigation only** (desktop nav, dropdowns, mobile panel). |
+| `style.css` | Shared theme styles: base typography, hero/banner, home & editorial sections, ticker, About/Blog/FAQ, contact, motion + responsive breakpoints. |
+| `responsive.css` | Extra responsive/mobile rules. |
 | **`pages.css`** | **All the per-page styles (one block per page).** |
+| `footer.css` | **Footer only** — vendor `.main-footer` styles + the `hassan-footer` theme overrides. |
+| `font-awesome.min.css`, `flaticon_palace-icons.min.css` | Icon fonts (lazy-loaded). |
 
-The `.css` / `.min.css` pairs are source + minified copies — edit the source and
-minify later if needed.
+Layout of the theme files: `header.css` = header/nav, `footer.css` = footer, `style.css`
+= everything shared, `pages.css` = per-page, `responsive.css` = mobile. Edit the
+relevant file directly — the site serves these `.css` sources as-is.
 
 Editing a single page's look: open `frontend/assets/css/pages.css` and search for the
 banner comment, e.g. `Page: services.php`. Everything under it is scoped to
@@ -183,6 +187,8 @@ banner comment, e.g. `Page: services.php`. Everything under it is scoped to
 | Footer links / copyright | `frontend/includes/footer.php` |
 | The hero image/title of an interior page | `frontend/components/page-title.php` |
 | The look of ONE page only | `frontend/assets/css/pages.css` (search `Page: <file>`) |
+| The look of the header / navigation | `frontend/assets/css/header.css` |
+| The look of the footer | `frontend/assets/css/footer.css` |
 | The sections on the SEO / Resources / Web Development hubs and sub pages | the page's `$…HubGuide` / `$…SectionGuide` arrays in `frontend/pages/seo.php`, `frontend/pages/resources.php`, `frontend/pages/web-development.php` (+ the shared `frontend/components/guide-sections.php`) |
 | A blog post's reading layout (table of contents, related articles) | `frontend/pages/blog-detail.php` + `frontend/assets/css/pages.css` (search `Page: blog-detail.php`) |
 | The look of ALL pages | `frontend/assets/css/style.css` (main theme) |
