@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /** Contributor directory for Webgrowth. */
 $pageKey = 'team';
 $crumbs = array(array('label' => 'Our Team'));

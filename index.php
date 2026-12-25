@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 $pageKey = 'index';
 require __DIR__ . '/bootstrap.php';
 $homePosts = array_slice($posts, 0, 3);

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Optional Supabase-backed content override for Vercel.
  *
