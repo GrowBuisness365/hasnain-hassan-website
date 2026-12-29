@@ -231,19 +231,18 @@ if (
     $targetFile = 'frontend/pages/blog-detail.php';
     $queryParams['slug'] = $rest[0];
 
-// Clean service URL: /services/<slug>
+// Clean service URL: /services/<slug> (canonical form carries the "service-" prefix)
 } elseif (
     $firstSegment === 'services'
     && !empty($rest[0])
     && count($rest) === 1
 ) {
-    $targetFile = 'frontend/pages/service-detail.php';
+    if (strpos($rest[0], 'service-') !== 0) {
+        redirect_with_original_query('/services/service-' . rawurlencode($rest[0]), $rawQuery);
+    }
 
-    $queryParams['slug'] = (
-        strpos($rest[0], 'service-') === 0
-    )
-        ? substr($rest[0], strlen('service-'))
-        : $rest[0];
+    $targetFile = 'frontend/pages/service-detail.php';
+    $queryParams['slug'] = substr($rest[0], strlen('service-'));
 
 // Clean web-development topic URL.
 } elseif (
@@ -251,13 +250,12 @@ if (
     && !empty($rest[0])
     && count($rest) === 1
 ) {
-    $targetFile = 'frontend/pages/web-development.php';
+    if (strpos($rest[0], 'web-development-') !== 0) {
+        redirect_with_original_query('/web-development/web-development-' . rawurlencode($rest[0]), $rawQuery);
+    }
 
-    $queryParams['section'] = (
-        strpos($rest[0], 'web-development-') === 0
-    )
-        ? substr($rest[0], strlen('web-development-'))
-        : $rest[0];
+    $targetFile = 'frontend/pages/web-development.php';
+    $queryParams['section'] = substr($rest[0], strlen('web-development-'));
 
 // Clean SEO topic URL.
 } elseif (
@@ -265,13 +263,12 @@ if (
     && !empty($rest[0])
     && count($rest) === 1
 ) {
-    $targetFile = 'frontend/pages/seo.php';
+    if (strpos($rest[0], 'seo-') !== 0) {
+        redirect_with_original_query('/seo/seo-' . rawurlencode($rest[0]), $rawQuery);
+    }
 
-    $queryParams['section'] = (
-        strpos($rest[0], 'seo-') === 0
-    )
-        ? substr($rest[0], strlen('seo-'))
-        : $rest[0];
+    $targetFile = 'frontend/pages/seo.php';
+    $queryParams['section'] = substr($rest[0], strlen('seo-'));
 
 // Clean resource category URL.
 } elseif (
@@ -279,13 +276,12 @@ if (
     && !empty($rest[0])
     && count($rest) === 1
 ) {
-    $targetFile = 'frontend/pages/resources.php';
+    if (strpos($rest[0], 'resource-') !== 0) {
+        redirect_with_original_query('/resources/resource-' . rawurlencode($rest[0]), $rawQuery);
+    }
 
-    $queryParams['type'] = (
-        strpos($rest[0], 'resource-') === 0
-    )
-        ? substr($rest[0], strlen('resource-'))
-        : $rest[0];
+    $targetFile = 'frontend/pages/resources.php';
+    $queryParams['type'] = substr($rest[0], strlen('resource-'));
 
 // Clean team member URL: /team/<slug>
 } elseif (

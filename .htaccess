@@ -129,13 +129,17 @@ ErrorDocument 404 /webgrowth-production/not-found.php
     # Clean blog article URLs.
     RewriteRule ^blog/([^/]+)/?$ frontend/pages/blog-detail.php?slug=$1 [END,QSA]
 
-    # Service detail URLs.
-    RewriteRule ^services/(?:service-)?([^/]+)/?$ frontend/pages/service-detail.php?slug=$1 [END,QSA]
+    # Canonical detail URLs. The type prefix is required so each page has one URL.
+    RewriteRule ^services/service-([^/]+)/?$ frontend/pages/service-detail.php?slug=$1 [END,QSA]
+    RewriteRule ^web-development/web-development-([^/]+)/?$ frontend/pages/web-development.php?section=$1 [END,QSA]
+    RewriteRule ^seo/seo-([^/]+)/?$ frontend/pages/seo.php?section=$1 [END,QSA]
+    RewriteRule ^resources/resource-([^/]+)/?$ frontend/pages/resources.php?type=$1 [END,QSA]
 
-    # Topic and resource detail URLs.
-    RewriteRule ^web-development/(?:web-development-)?([^/]+)/?$ frontend/pages/web-development.php?section=$1 [END,QSA]
-    RewriteRule ^seo/(?:seo-)?([^/]+)/?$ frontend/pages/seo.php?section=$1 [END,QSA]
-    RewriteRule ^resources/(?:resource-)?([^/]+)/?$ frontend/pages/resources.php?type=$1 [END,QSA]
+    # Consolidate prefix-less duplicate URLs onto the canonical prefixed URL.
+    RewriteRule ^services/([^/]+)/?$ /webgrowth-production/services/service-$1 [R=301,END,QSA]
+    RewriteRule ^web-development/([^/]+)/?$ /webgrowth-production/web-development/web-development-$1 [R=301,END,QSA]
+    RewriteRule ^seo/([^/]+)/?$ /webgrowth-production/seo/seo-$1 [R=301,END,QSA]
+    RewriteRule ^resources/([^/]+)/?$ /webgrowth-production/resources/resource-$1 [R=301,END,QSA]
 
     # Sitemap.
     RewriteRule ^sitemap\.xml$ xml-sitemap.php [END]
