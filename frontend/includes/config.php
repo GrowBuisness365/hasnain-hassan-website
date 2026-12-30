@@ -33,10 +33,10 @@ define('OG_IMAGE', 'assets/images/resource/story-2.optimized.jpg');
 
 /* ---------------------------------------------------------------- Contact */
 
-define('CONTACT_EMAIL', 'husnaingrowbiz365@gmail.com');
-define('CONTACT_EMAIL_TO', 'husnaingrowbiz365@gmail.com');
-define('CONTACT_PHONE', '+815-804-8928');
-define('CONTACT_PHONE_HREF', '+8158048928');
+define('CONTACT_EMAIL', 'itxhasnainh786@gmail.com');
+define('CONTACT_EMAIL_TO', 'itxhasnainh786@gmail.com');
+define('CONTACT_PHONE', '03205302727');
+define('CONTACT_PHONE_HREF', '+923205302727');
 define('CONTACT_ADDRESS', 'Peshawar, Khyber Pakhtunkhwa, Pakistan');
 define('CONTACT_ADDRESS_PLAIN', 'Peshawar, Khyber Pakhtunkhwa, Pakistan');
 define('CONTACT_MAP_QUERY', 'Peshawar, Khyber Pakhtunkhwa, Pakistan');
@@ -53,13 +53,13 @@ define('CONTACT_MAP_QUERY', 'Peshawar, Khyber Pakhtunkhwa, Pakistan');
  */
 define('MAIL_TRANSPORT', 'smtp'); // 'smtp' or 'mail' (PHP mail()).
 define('MAIL_FROM_NAME', SITE_NAME);
-define('MAIL_FROM_ADDRESS', 'husnaingrowbiz365@gmail.com');
+define('MAIL_FROM_ADDRESS', 'itxhasnainh786@gmail.com');
 define('MAIL_TO_ADDRESS', CONTACT_EMAIL_TO);
 
 define('MAIL_SMTP_HOST', 'smtp.gmail.com');
 define('MAIL_SMTP_PORT', 465); // 465 = SSL, 587 = STARTTLS.
 define('MAIL_SMTP_SECURE', 'ssl'); // 'ssl', 'tls' or ''.
-define('MAIL_SMTP_USER', 'husnaingrowbiz365@gmail.com');
+define('MAIL_SMTP_USER', 'itxhasnainh786@gmail.com');
 define('MAIL_SMTP_PASS', ''); // Google App Password (or see includes/.mail-pass).
 define('MAIL_SMTP_AUTH', true);
 
@@ -82,14 +82,14 @@ define('MAIL_SMTP_VERIFY_PEER', true);
 $seo_pages = array(
     'index' => array(
         'title'       => 'Website Development Services',
-        'description' => 'Build a business website with WordPress, PHP, React or Next.js. Webgrowth Digital delivers custom development, redesigns and SEO-ready websites.',
-        'keywords'    => 'web development services, SEO services, WordPress development, PHP development, technical SEO, local SEO, Webgrowth',
+        'description' => 'Webgrowth Digital creates professional websites for businesses. We offer WordPress development, custom website solutions, and SEO services to help your business grow online.',
+        'keywords'    => 'website development services, web development company, WordPress development, PHP development, website redesign, development and web design, user experience, technical SEO, on-page SEO, local SEO',
         'priority'    => '1.0',
         'changefreq'  => 'weekly',
     ),
     'about' => array(
-        'title'       => 'Web Development Company',
-        'description' => 'Meet Webgrowth Digital, a web development company providing WordPress, custom PHP, website design and practical SEO services for businesses.',
+        'title'       => 'About Webgrowth Digital: Website Development Company',
+        'description' => 'Meet Webgrowth Digital, a team focused on website development, WordPress solutions, and SEO services. We help businesses build a strong online presence.',
         'keywords'    => 'Webgrowth Digital, web development company, website design and development, WordPress development, custom PHP development, SEO services',
         'priority'    => '0.8',
         'changefreq'  => 'monthly',
